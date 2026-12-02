@@ -2,7 +2,7 @@
 templateKey: 'blog-post'
 title: 'Server-sent events with ASP.NET Core and Angular: a frame is a signal, never the data'
 date: 2026-09-13T09:00:00.000Z
-updated: 2026-11-07T09:00:00.000Z
+updated: 2026-12-03T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
 category: C#
@@ -21,6 +21,8 @@ tags:
   - Server-Sent Events
   - RabbitMQ
 ---
+
+> **Updated December 2026:** Blouppy Starter has since moved this stream to a SignalR hub, keeping the topics, the authorizers, the fan-out over RabbitMQ and the rule this article is built on. [From server-sent events to SignalR](https://www.blouppy.com/blog/2026-12-03-from-server-sent-events-to-signalr-in-aspnet-core-and-angular/) tells that move. Everything below still holds for a server-sent events stream.
 
 Most real-time bugs come from one decision: pushing the data itself. If the frame carries the new notification, a lost frame is a missing notification, and two frames in the wrong order are a wrong screen.
 
@@ -225,7 +227,7 @@ this._stopListening = this._serverEvents.listen(NOTIFICATIONS_CHANGED, () => thi
 ## Conclusion
 Server-sent events give us real-time updates over plain HTTP: one `GET` per tab, unbuffered, with a heartbeat for proxies and a `retry:` field for the browser. A `kind:value` topic with one fail-closed authorizer per kind keeps the endpoint generic. A queue per instance lets an in-memory registry work across replicas, and a bounded channel per connection drops frames rather than memory. Those shortcuts are safe for one reason: a frame only says "something changed", and the client re-reads through the same endpoints as a page load.
 
-This is how real-time updates work in [Blouppy Starter](https://starter.blouppy.com/), from the notification dispatcher to the bell in the Angular shell. The [real-time page of its documentation](https://docs.starter.blouppy.com/architecture/real-time/) summarizes the design.
+This is how real-time updates worked in [Blouppy Starter](https://starter.blouppy.com/) until December 2026, from the notification dispatcher to the bell in the Angular shell. It now runs the same design on a SignalR hub, described in [the follow-up article](https://www.blouppy.com/blog/2026-12-03-from-server-sent-events-to-signalr-in-aspnet-core-and-angular/).
 
 ## References
 - [Server-sent events — HTML Living Standard (WHATWG)](https://html.spec.whatwg.org/multipage/server-sent-events.html) — the `text/event-stream` format, `retry:`, comments and the reconnection model.
@@ -238,4 +240,4 @@ This is how real-time updates work in [Blouppy Starter](https://starter.blouppy.
 - [Getting started with YARP (Microsoft Learn)](https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/getting-started) — the reverse proxy the gateway is built on.
 - [Wolverine RabbitMQ transport](https://wolverinefx.net/guide/messaging/transports/rabbitmq/) — the bus that carries the broadcast.
 - [Signals (angular.dev)](https://angular.dev/guide/signals) — the state the bell reads.
-- [Blouppy Starter documentation: real time](https://docs.starter.blouppy.com/architecture/real-time/) — the design summarized for the Starter.
+- [Blouppy Starter documentation: real time](https://docs.starter.blouppy.com/architecture/real-time/) — the Starter's real time today, on SignalR.
