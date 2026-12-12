@@ -2,7 +2,6 @@
 templateKey: 'blog-post'
 title: 'The result pattern in C#: when to return an error and when to throw'
 date: 2026-12-10T09:00:00.000Z
-updated: 2026-12-12T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
 category: C#
