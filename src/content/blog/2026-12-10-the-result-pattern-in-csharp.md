@@ -2,6 +2,7 @@
 templateKey: 'blog-post'
 title: 'The result pattern in C#: when to return an error and when to throw'
 date: 2026-12-10T09:00:00.000Z
+updated: 2026-12-12T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
 category: C#
@@ -124,7 +125,46 @@ The code base still throws in a few places, and each fits the rule.
 ## Libraries and unions
 We do not have to write our own type. [ErrorOr](https://github.com/error-or/error-or), [FluentResults](https://github.com/altmann/FluentResults), [Ardalis.Result](https://github.com/ardalis/Result) and [OneOf](https://github.com/mcintyre321/OneOf) are the common ones. A small in-house type is often enough: it has exactly the failures the app needs and adds no dependency to the domain. A library pays off when we want its combinators or an exhaustive `Match`.
 
-What all of them imitate is a **discriminated union**: a type that is exactly one of a closed set of cases. C# does not have one yet. A proposal is being designed in the [csharplang repository](https://github.com/dotnet/csharplang), and its syntax may still change. What it would bring is exhaustiveness: a `switch` that forgets a case would be reported. Today, `DeletionResult` is an enum, so its `MatchAsync` needs an arm that throws `UnreachableException`.
+What all of them imitate is a **discriminated union**: a type that is exactly one of a closed set of cases. Since .NET 11, C# has one. A C# 15 `union` lists its cases, which are existing types, and the compiler turns it into a struct that holds exactly one of them.
+
+`DeletionResult` shows what that changes. Today it is a class with a `DeletionStatus` enum, and its `MatchAsync` needs an arm that throws, because the compiler cannot know the enum has only three values (simplified):
+
+```csharp
+=> deletionResult.Status switch
+{
+    DeletionStatus.Deleted => await onDeleted(),
+    DeletionStatus.NotFound => onNotFound(),
+    DeletionStatus.Refused => onRefused(deletionResult.Errors),
+    _ => throw new UnreachableException($"Unhandled {nameof(DeletionStatus)}: {deletionResult.Status}.")
+};
+```
+
+As a union, each case is a type, and only the refusal carries errors, instead of an empty dictionary on the other two:
+
+```csharp
+public sealed record Deleted;
+public sealed record NotFound;
+public sealed record Refused(IDictionary<string, string[]> Errors);
+
+public union DeletionResult(Deleted, NotFound, Refused);
+```
+
+A service returns a case directly, through the implicit conversion the compiler generates: `return new NotFound();`. And the `switch` needs no discard:
+
+```csharp
+=> deletionResult switch
+{
+    Deleted => await onDeleted(),
+    NotFound => onNotFound(),
+    Refused refused => onRefused(refused.Errors),
+};
+```
+
+If a fourth case appears one day, every `switch` that does not handle it gets a warning, and with `TreatWarningsAsErrors` the build fails. That only holds without a `_` arm: a discard accepts any new case, so the compiler has nothing to warn about. For a hierarchy we own, C# 15 also adds `closed` classes, which give the same check to a base record and the records derived from it.
+
+`ValidationResult<T>` gains much less. It has two states, already kept apart by its private constructor and its `MatchAsync`. A union pays off when there are more than two cases, or when the cases carry different data. It also makes OneOf largely unnecessary; ErrorOr and FluentResults keep their combinators.
+
+Blouppy Starter still runs on .NET 10, the long-term support release, and union types need the .NET 11 runtime. That is why the code above still uses an enum: the Starter will switch to unions when it moves to the next long-term support release.
 
 
 ## The traps
@@ -141,4 +181,6 @@ What all of them imitate is a **discriminated union**: a type that is exactly on
 - [Railway Oriented Programming](https://fsharpforfunandprofit.com/rop/) — Scott Wlaschin's talk that made the pattern popular.
 - [Best practices for exceptions](https://learn.microsoft.com/dotnet/standard/exceptions/best-practices-for-exceptions) — Microsoft Learn: when to throw, and when not to.
 - [Handle errors in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling) — Microsoft Learn: `IExceptionHandler` and problem details.
+- [Union types (C# reference)](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/union) — Microsoft Learn: declaring a union, its conversions and exhaustive `switch`.
+- [Announcing .NET 11](https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/) — the release that brought unions and closed hierarchies to C# 15.
 - [Validating requests with FluentValidation](/blog/2023-06-03-validating-requests-with-fluentvalidation/) — the validators that produce the errors.
