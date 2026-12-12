@@ -84,7 +84,7 @@ it('should greet by name', () => {
 
 A signal input has no `set` from outside. `componentRef.setInput()` goes through the same path as a parent's binding, so it works for `input()`, `input.required()` and `@Input()` alike. When the component loads data in reaction to an input, the spec adds `await fixture.whenStable()` after `detectChanges()`.
 
-A service whose state is signals is tested by reading them. One catch: `toObservable` and `effect` only run when Angular flushes them. The Starter's `WorkspaceService` reloads its list when the current organization changes, through `toObservable`. Its spec fakes the organization service with a real `signal()`, sets it, and calls `TestBed.tick()` before asserting. Without that call, the assertion runs before the effect and sees the old list. A real signal is also simpler to fake than a mocked getter.
+A service whose state is signals is tested by reading them. `toObservable` and `effect`, however, only run when Angular flushes them. The Starter's `WorkspaceService` reloads its list when the current organization changes, through `toObservable`. Its spec fakes the organization service with a real `signal()`, sets it, and calls `TestBed.tick()` before asserting. Without that call, the assertion runs before the effect and sees the old list. A real signal is also simpler to fake than a mocked getter.
 
 
 ## Mocks with vi.fn
@@ -113,7 +113,7 @@ Specs that render translated text import a shared `provideTranslocoTesting()`. I
 ## What a green suite does not prove
 jsdom does not lay anything out. `getBoundingClientRect()` returns zeros, nothing overflows and nothing scrolls. A spec can check that a button has a class. It cannot check that the button fits next to its field. The Starter once shipped a washed-out dark theme and pages that had stopped scrolling, with every spec green. That is what its [Playwright gallery](/blog/2026-08-14-visual-review-for-an-angular-app-with-playwright/) is for.
 
-The stubs are a cost too. A `matchMedia` that never matches hides a bug that only shows on a phone.
+The `matchMedia` stub that never matches also hides a bug that only shows on a phone.
 
 Not everything needs a spec either. The Starter leaves thin API clients untested on purpose: they only forward to `HttpClient`, so a test would restate them. And a large Karma suite full of `fakeAsync` on zone.js has no reason to move today. The move pays off when going zoneless, since `fakeAsync` leaves with zone.js.
 

@@ -44,7 +44,7 @@ Nothing is wrong with it at three events. The trouble is the direction it grows 
 ## A table of handlers
 The fix is the Strategy pattern picked by key, as in [picking an implementation by key with dependency injection](/blog/2026-11-10-the-strategy-pattern-pick-an-implementation-by-key/): one class per event behind one interface, and a dictionary built from every registered implementation. What follows is what webhooks add to it.
 
-A project-management app built on [Blouppy Starter](https://starter.blouppy.com/) links issues to GitHub this way. A pull request that names an issue moves it on the board. A commit is linked to the issues its message mentions. Uninstalling the GitHub App disconnects the integration. Each `X-GitHub-Event` value has one class, which names its own key, and a router indexes them (trimmed):
+Blouppy, our project-management app built on [Blouppy Starter](https://starter.blouppy.com/), links issues to GitHub this way. A pull request that names an issue moves it on the board. A commit is linked to the issues its message mentions. Uninstalling the GitHub App disconnects the integration. Each `X-GitHub-Event` value has one class, which names its own key, and a router indexes them (trimmed):
 
 ```csharp
 internal interface IGitHubEventHandler
@@ -76,7 +76,7 @@ internal sealed class GitHubEventRouter
 
 The module registers its handlers by assembly scan, so a new event is one new file and no registration line. Six exist today, from `installation` to `push`. The key is the `X-GitHub-Event` header, compared ordinally: GitHub sends event names in lower case, and the router does not guess.
 
-The lifetime matters too. The handlers depend on repositories, which are scoped, so the handlers and the router are scoped as well. A singleton router would keep the first scope's handlers, and their `DbContext`, for the life of the process. Rebuilding a six-entry dictionary per scope costs nothing.
+The handlers depend on repositories, which are scoped, so the handlers and the router are scoped as well. A singleton router would keep the first scope's handlers, and their `DbContext`, for the life of the process. Rebuilding a six-entry dictionary per scope costs nothing.
 
 
 ## The caller
@@ -84,7 +84,7 @@ GitHub deliveries are stored first and routed later. The controller checks the s
 
 An event with no handler, such as `ping`, is not an error. The delivery is marked `Ignored` and stays in the delivery history. That is what makes a missing handler visible: an event we expected to act on shows up there as ignored. A handler also returns `Ignored` itself when it understood the event and chose not to act. What every event shares, finding the integration, the transaction, the failure handling, stays in one place.
 
-The handlers do not ban the `switch`. Inside one event, GitHub sends an `action`, and `InstallationEventHandler` branches on `deleted`, `suspend` and `unsuspend`. Those branches share the handler's one dependency, each is a few lines, and GitHub closes the list. That is where a `switch` belongs. The table works at the level where each case has different dependencies.
+The handlers do not ban the `switch`. Inside one event, GitHub sends an `action`, and `InstallationEventHandler` branches on `deleted`, `suspend` and `unsuspend`. Those branches share the handler's one dependency, each is a few lines, and GitHub closes the list, so a `switch` fits there. The table works at the level where each case has different dependencies.
 
 
 ## Why not keyed services
@@ -100,7 +100,7 @@ No test builds the router over the module's real handlers, though. So the duplic
 ## When a switch stays better
 The table has costs. A missing handler is found at run time, as an ignored delivery. "Go to definition" stops at the interface, so following a `pull_request` delivery means searching for the string. And a typo in `Event` compiles.
 
-For three events that fit in a few lines and share their dependencies, a `switch` is clearer: the whole flow is on one screen. The table pays off when the cases have different dependencies, grow independently, and come from an open list, as GitHub's events do. A good test is the constructor. When it takes dependencies only one branch uses, it is time to split.
+For three events that fit in a few lines and share their dependencies, a `switch` is clearer: the whole flow is on one screen. The table pays off when the cases have different dependencies, grow independently, and come from an open list, as GitHub's events do. When the constructor takes dependencies only one branch uses, it is time to split.
 
 
 ## References

@@ -39,7 +39,7 @@ With `<input type="date">`, all of that is the browser's job: a native wheel on 
 - **The displayed format follows the browser and OS locale**, not the app's language. A French UI in an `en-GB` browser shows `13/09/2026`; in `en-US`, `09/13/2026`. That is defensible: the date format belongs to the reader's machine, and the picker spells the month out anyway.
 - **The picker icon differs per browser**, and **not every browser offers a clear button**, so add your own where it matters.
 
-If you need a range highlighted across a grid, a time component or several months side by side, the decision goes the other way. For "pick a day", it does not.
+If you need a range highlighted across a grid, a time component or several months side by side, the decision goes the other way. To pick a single day, the native control is enough.
 
 
 ## Style the field with a directive
@@ -241,7 +241,7 @@ In the filter bar it binds like any control: `<ui-date-range [showClear]="true" 
 ## Conclusion
 The native `<input type="date">` gives you the keyboard, the locale, the screen-reader announcements and the mobile wheel for free. It needs only a directive for its look, one `color-scheme` rule and a time-zone-safe conversion; a `ControlValueAccessor` joins it to forms, and a range becomes two fields that constrain each other.
 
-The date fields of [Blouppy Starter](https://starter.blouppy.com/) are built this way, as part of its [design system](https://docs.starter.blouppy.com/choices/design-system/).
+In [Blouppy Starter](https://starter.blouppy.com/), these date fields belong to its [design system](https://docs.starter.blouppy.com/choices/design-system/).
 
 
 ## References

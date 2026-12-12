@@ -59,7 +59,7 @@ The `fix:` prefix comes from [Conventional Commits](https://www.conventionalcomm
 
 
 ## Small pull requests
-A reviewer reads a 200-line diff carefully and skims a 2,000-line one. A large feature can usually be cut along its seams: the migration and the entity first, then the service and its tests, then the endpoint, then the UI. Each pull request is reviewable on its own, and the early ones can merge while the later ones are being written. A refactor that rides along with a fix is the other trap: it makes the fix hard to find and impossible to revert alone.
+A reviewer reads a 200-line diff carefully and skims a 2,000-line one. A large feature can usually be cut along its seams: the migration and the entity first, then the service and its tests, then the endpoint, then the UI. Each pull request is reviewable on its own, and the early ones can merge while the later ones are being written. A refactor that rides along with a fix makes the fix hard to find and impossible to revert alone.
 
 A pull request template, `.github/pull_request_template.md`, asks the reviewer's questions in advance. The Starter's has four headings: what changed, why and what it touches, how it was tested, and related links. The testing checklist has three boxes. A template with fifteen trains people to tick them all without reading.
 
@@ -83,7 +83,7 @@ jobs:
           && (github.event.action != 'labeled' || github.event.label.name == 'e2e 🧪'))
 ```
 
-Adding the label starts the suite, and each push runs it again while the label stays on. The second half of the condition skips the run when the label just added is a different one. The Starter also adds labels by path with `actions/labeler`, with one catch: a label added with the `GITHUB_TOKEN` starts no workflow, so the suite only runs on the next push.
+Adding the label starts the suite, and each push runs it again while the label stays on. The second half of the condition skips the run when the label just added is a different one. The Starter also adds labels by path with `actions/labeler`, but a label added with the `GITHUB_TOKEN` starts no workflow, so the suite only runs on the next push.
 
 
 ## Squash, and what stays out

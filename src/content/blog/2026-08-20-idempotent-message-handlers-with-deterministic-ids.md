@@ -75,7 +75,7 @@ if (failures is not null)
 
 Failures are aggregated, so one broken handler does not stop the others, but on a retry **every** handler runs again. An `organization.member_removed` event, for example, is handled by the Workspaces domain and by the Webhooks module: if the Workspaces handler fails once, the Webhooks handler queues its deliveries twice.
 
-> **_Note:_**  Wolverine's [durable inbox](https://wolverinefx.net/guide/durability/idempotency.html) discards a message the broker delivers twice, but a retry after a failure is meant to run the handlers again. Whatever the transport, the fix belongs in the handler.
+> **_Note:_**  Wolverine's [durable inbox](https://wolverinefx.net/guide/durability/idempotency.html) discards a message the broker delivers twice, but a retry after a failure is meant to run the handlers again. The handler itself therefore has to tolerate running again, whatever the transport.
 
 
 ## The one thing that stays the same: the message id
@@ -194,11 +194,11 @@ A webhook subscriber also lives in an at-least-once world: our sender retries, a
 
 
 ## Test it
-A pure function is trivial to test: `WebhookEventDispatcherTests` asserts that the same message and webhook give the same 32-character id, that two messages give two ids, and that no message gives a random one. The behaviour test, `Should_not_queue_a_second_delivery_when_the_same_message_is_handled_again`, mocks `IIntegrationEventContext` to return a fixed message id, dispatches twice, and asserts that a single row was added and that the second run neither published nor committed. No broker, no Wolverine, just a mocked `MessageId`.
+A pure function is trivial to test: `WebhookEventDispatcherTests` asserts that the same message and webhook give the same 32-character id, that two messages give two ids, and that no message gives a random one. The behaviour test, `Should_not_queue_a_second_delivery_when_the_same_message_is_handled_again`, mocks `IIntegrationEventContext` to return a fixed message id, dispatches twice, and asserts that a single row was added and that the second run neither published nor committed. Neither test needs a broker or Wolverine.
 
 
 ## Other ways to be idempotent
-Deterministic ids are one tool. The same code base uses two others, which show when *not* to reach for a hash.
+The same code base uses two other techniques, which show when *not* to reach for a hash.
 
 ### Store the message id itself
 The audit log records one entry per consumed fact. It keeps the message id in a `SourceMessageId` column, with a unique index on `(SourceMessageId, OrganizationId)`, and checks it before inserting. It makes the opposite choice for the "no message" case, in `AuditEntryRecorder`:
@@ -232,7 +232,7 @@ With at-least-once delivery, a handler runs again whenever *any* handler for the
 
 Hash the message id with whatever makes each row unique, keep 16 bytes as the row's id, find the existing ids in one query, write only the missing rows, and send the same id onward so the next hop can deduplicate too.
 
-This is how the webhook dispatch of [Blouppy Starter](https://starter.blouppy.com/) stays idempotent across retries; the [Webhooks module page](https://docs.starter.blouppy.com/modules/webhooks/) describes the full delivery pipeline.
+The webhook dispatch of [Blouppy Starter](https://starter.blouppy.com/) relies on these deterministic ids, and the [Webhooks module page](https://docs.starter.blouppy.com/modules/webhooks/) describes the full delivery pipeline.
 
 
 ## References

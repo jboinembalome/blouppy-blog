@@ -64,7 +64,7 @@ dotnet ef migrations add Add_Plan_AllowsSso \
   -c BillingDbContext -o Infrastructure/Database/Migrations
 ```
 
-An [`IDesignTimeDbContextFactory<T>`](https://learn.microsoft.com/ef/core/cli/dbcontext-creation#from-a-design-time-factory) in the module saves the tools from booting the whole host. One trap: the history table's schema is now written in several places, the registration, the factory and the runner. A factory that forgets `MigrationsHistoryTable` generates the same files, but `database update` records them in another table and tries to apply them again.
+An [`IDesignTimeDbContextFactory<T>`](https://learn.microsoft.com/ef/core/cli/dbcontext-creation#from-a-design-time-factory) in the module saves the tools from booting the whole host. The history table's schema is now written in several places, the registration, the factory and the runner. A factory that forgets `MigrationsHistoryTable` generates the same files, but `database update` records them in another table and tries to apply them again.
 
 
 ## No foreign key, no join
@@ -118,7 +118,7 @@ internal sealed class BillingUnitOfWork(
 
 The application's `UnitOfWork` opens the transaction inside the [execution strategy](https://learn.microsoft.com/ef/core/miscellaneous/connection-resiliency#execution-strategies-and-transactions). It lets billing save first, then saves its own context, outbox rows included, and commits.
 
-Two details carry the weight. `contextOwnsConnection: false` means billing uses the connection without closing it. `acceptAllChangesOnSuccess: false` means that if the strategy retries the whole block, the billing changes are still tracked and saved again. All of this works only because both contexts point at the **same database**. A second database would need a distributed transaction.
+`contextOwnsConnection: false` means billing uses the connection without closing it. `acceptAllChangesOnSuccess: false` means that if the strategy retries the whole block, the billing changes are still tracked and saved again. All of this works only because both contexts point at the **same database**. A second database would need a distributed transaction.
 
 
 ## When one context is better

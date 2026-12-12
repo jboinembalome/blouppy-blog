@@ -26,7 +26,7 @@ Then the domain model pushes back. A constructor guards an invariant, an ID must
 ## Anonymous data
 AutoFixture builds values whose content does not matter, only that they exist and are valid for their type. It picks a public constructor, creates an argument for each parameter, then fills the public writable properties.
 
-Two things make this more than a keystroke saver. The arrange step shrinks to the values that drive the result, so a reader sees them at once. And the data is not a constant: a test that only passes because the name is `"test"` stops passing.
+The arrange step shrinks to the values that drive the result, so a reader sees them at once. And the data is not a constant: a test that only passes because the name is `"test"` stops passing.
 
 Strongly typed IDs are usually fine out of the box. A `sealed record TeamId(int Value) : IntStrongType(Value)` has one constructor taking an `int`, and AutoFixture generates small positive integers, which pass a "positive" guard. The model tests of [Blouppy Starter](https://starter.blouppy.com/) run on a plain `new Fixture()`.
 
@@ -34,7 +34,7 @@ Strongly typed IDs are usually fine out of the box. A `sealed record TeamId(int 
 ## Where it meets a domain model
 A domain model is built to refuse bad states, and AutoFixture fills things in without knowing which states are bad. Money is the classic case. An `Amount` is a record of a value and a currency, and a plan holding a monthly and an annual price checks that both share one currency. AutoFixture picks each enum value independently, so it builds two amounts in different currencies, and the plan's constructor throws.
 
-There is a second trap in the same record. Its positional properties have `init` accessors, which AutoFixture treats as writable. Even after building an `Amount` through its constructor, it sets `Value` and `Currency` again with random values.
+The positional properties of the same record have `init` accessors, which AutoFixture treats as writable. Even after building an `Amount` through its constructor, it sets `Value` and `Currency` again with random values.
 
 The fix is to tell AutoFixture how to build the type, once, in an `ICustomization`. Here is the Starter's:
 
@@ -53,7 +53,7 @@ public sealed class AmountCustomization : ICustomization
 
 `FromFactory` asks the fixture for a `decimal` and builds the amount through the real constructor, so the non-negative guard still runs. `OmitAutoProperties` is the line that is easy to forget: without it, the fixed currency is overwritten after construction.
 
-Going through the real constructor matters for a second reason. If the rule of `Amount` changes, a customization that sets fields directly keeps building the old shape, and the tests pass on data the model would now refuse. A factory keeps the guards in the loop.
+Going through the real constructor also matters when the rule of `Amount` changes. A customization that sets fields directly would keep building the old shape, and the tests would pass on data the model now refuses.
 
 
 ## A rule about a kind of request

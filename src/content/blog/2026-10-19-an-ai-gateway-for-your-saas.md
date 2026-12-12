@@ -59,7 +59,7 @@ public interface ILlmClient
 }
 ```
 
-Why not the provider's SDK, or [`Microsoft.Extensions.AI`](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai), directly? With a shape of our own, a new provider is a new adapter, never a change in a feature. The [Anthropic SDK](https://docs.claude.com/en/api/client-sdks) is used inside the adapter (`AnthropicLlmClient`, calling the [Messages API](https://docs.claude.com/en/api/messages)) and nowhere else.
+Why not the provider's SDK, or [`Microsoft.Extensions.AI`](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai), directly? With a shape of our own, a new provider is a new adapter, and the features stay as they are. The [Anthropic SDK](https://docs.claude.com/en/api/client-sdks) is used inside the adapter (`AnthropicLlmClient`, calling the [Messages API](https://docs.claude.com/en/api/messages)) and nowhere else.
 
 A fresh clone must also start without a key and say that AI is not set up: that is `NotConfiguredLlmClient`, whose `IsConfigured` is `false` and whose `CompleteAsync` and `StreamAsync` throw `LlmNotConfiguredException`. `AddLlmClient(configuration)` registers one adapter or the other, depending on whether the provider's key is set.
 
@@ -113,7 +113,7 @@ private async Task<(ILlmClient Client, AiKeySource KeySource)> AuthorizeAsync(
 - **The client.** `ILlmClientResolver` returns the organization's own client when it has a key its plan allows, the server's otherwise, and none when that key can no longer be decrypted.
 - **The switch.** `IBuiltInAiSwitch` reads the organization's _Built-in AI_ setting on every call, so turning it off holds at once, whoever's key would pay.
 - **The allowance.** Only on the server's key: the organization's own key pays its provider directly, so it is counted against nobody.
-- **A refusal is not a call.** Nothing is written or charged; the gateway throws an `AiRefusedException`, which the Web turns into [problem details](https://learn.microsoft.com/aspnet/core/web-api/handle-errors) with a `code` (`ai.disabled`, `ai.personalLimitReached`...).
+- **The refusal.** Nothing is written or charged; the gateway throws an `AiRefusedException`, which the Web turns into [problem details](https://learn.microsoft.com/aspnet/core/web-api/handle-errors) with a `code` (`ai.disabled`, `ai.personalLimitReached`...).
 
 The same checks without a call are `GetAvailabilityAsync`, so a page never offers a call the gateway would refuse.
 
@@ -150,7 +150,7 @@ catch (Exception exception)
 
 - **It never throws.** The provider has already answered and been paid, so failing the person now gains nothing; a missing row is logged as an error.
 - **Only what the person could use is counted.** `AiUsageOutcome.IsCounted` is true for `Completed` and `Cancelled` (a stream they left was read in part), false for `Refused`, `Failed` and `Unusable`, which are recorded with their tokens and charged to nobody.
-- **Credits, not money.** `AiCreditPricing` prices the tokens from a rate table in `AiOptions.CreditRates`, based on the provider's [per-token pricing](https://docs.claude.com/en/docs/about-claude/pricing): one credit is US$0.01 of provider cost at list price, rounded up, at least one. The month is part of each counter's key, so the monthly reset is a new row, not a job.
+- **Credits.** `AiCreditPricing` prices the tokens from a rate table in `AiOptions.CreditRates`, based on the provider's [per-token pricing](https://docs.claude.com/en/docs/about-claude/pricing): one credit is US$0.01 of provider cost at list price, rounded up, at least one. The month is part of each counter's key, so a new month starts a new row and the reset needs no job.
 
 
 ## The organization's own key
@@ -200,7 +200,7 @@ Only the name leaves for the provider, inside a `<name>` element that the system
 ## Conclusion
 A port of our own keeps the provider's SDK inside one adapter, and `NotConfiguredLlmClient` lets the application run without a key. One gateway checks the client, the organization's switch and the allowance on every call, then writes a ledger row of counts, never content, and an architecture test makes the rule a build failure. The cost is a little ceremony per feature: an enum value, a configuration entry, a prompt class.
 
-This is how AI features work in [Blouppy Starter](https://starter.blouppy.com/), with the workspace description draft as the worked example. The [AI module's documentation](https://docs.starter.blouppy.com/modules/ai/) describes the allowances, the refusal codes and what is sent to the provider.
+[Blouppy Starter](https://starter.blouppy.com/) routes its AI features through this gateway, with the workspace description draft as the worked example. The [AI module's documentation](https://docs.starter.blouppy.com/modules/ai/) describes the allowances, the refusal codes and what is sent to the provider.
 
 ## References
 - [Messages API (Anthropic)](https://docs.claude.com/en/api/messages) — the endpoint the adapter calls, with its token usage fields.

@@ -86,7 +86,7 @@ Renovate still proposes every 7.x release of FluentAssertions, but never 8. The 
 
 The SDK in `global.json` is a floor, not a pin. With `"rollForward": "latestFeature"`, any newer 10.0 SDK builds the solution, and the 10.0.100 floor is what lets someone build with the SDK their Linux distribution ships. A bot that raised it on every release would lock those people out.
 
-Every rule carries a `description`. Renovate ignores the field. It is there for whoever reads the file next, because a cap without a reason stays forever: nobody dares to remove it. And a cap is not a security policy. A vulnerability fixed only in the next major will not be proposed.
+Every rule carries a `description`. Renovate ignores the field. It is there for whoever reads the file next, because a cap without a reason stays forever: nobody dares to remove it. A cap also means that a vulnerability fixed only in the next major will not be proposed.
 
 Angular majors are not disabled, but they are never automerged. `ng update` runs the migrations that come with a major, and a version bump in `package.json` does not. So Renovate's pull request is the reminder, and the upgrade itself is done with `ng update` on its own branch.
 
@@ -98,7 +98,7 @@ What led the Starter to Renovate: automerge is built in, where Dependabot needs 
 
 Renovate has costs too. It is one more GitHub app with write access. Its configuration surface is large, and when two `packageRules` set the same option, the later one wins, which can silently change what a rule does.
 
-For a small repository with one stack and no automerge, Dependabot is enough: it is already there. Renovate pays off with several stacks, packages that must move together, and versions held back for a written reason. If the CI is not trusted yet, fix that first: automerge on an unreliable build only merges breakage faster.
+For a small repository with one stack and no automerge, Dependabot is enough: it is already there. Renovate pays off with several stacks, packages that must move together, and versions held back for a written reason. If the CI is not trusted yet, fix that first: automerge on an unreliable build would merge broken updates.
 
 
 ## References

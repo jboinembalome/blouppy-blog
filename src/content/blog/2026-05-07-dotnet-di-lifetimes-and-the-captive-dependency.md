@@ -30,7 +30,7 @@ The built-in container knows three lifetimes:
 
 The choice follows from the state a service holds. A service with no state can be a singleton. A service that holds a unit of work must be scoped. `AddDbContext` registers an EF Core context as scoped by default, because a context tracks entities and is not thread safe. In [Blouppy Starter](https://starter.blouppy.com/), every repository and the unit of work are scoped, so they share the one `DbContext` of the scope and save two aggregates in one transaction.
 
-In ASP.NET Core, a scope is a request. The framework opens one when the request starts and disposes it when the response is sent. That is why "scoped" feels like "per request": the framework did the work.
+In ASP.NET Core, a scope is a request. The framework opens one when the request starts and disposes it when the response is sent. That is why "scoped" feels like "per request".
 
 
 ## The captive dependency
@@ -54,7 +54,7 @@ The singleton is built once, with the context of the first scope that resolved i
 
 The same happens with less obvious services. `IOptionsSnapshot<T>` is scoped, so a singleton that injects it keeps the snapshot of its first request; a singleton reads `IOptionsMonitor<T>` instead. A transient injected into a singleton also lives as long as the singleton.
 
-The rule: **a service may depend only on services that live as long or longer**. A transient may take anything. A scoped service may take scoped services and singletons. A singleton may take only singletons.
+A service may therefore depend only on **services that live as long or longer**. A transient may take anything. A scoped service may take scoped services and singletons. A singleton may take only singletons.
 
 
 ## Opening a scope yourself
@@ -105,7 +105,7 @@ Both have limits. `ValidateOnBuild` cannot see inside a factory registration suc
 ## Two traps validation misses
 **Disposable transients at the root.** The container keeps a reference to every disposable transient until the scope that resolved it ends, so it can dispose it. Inside a request, that is fine. Resolved from the root provider, the scope never ends: a singleton that resolves a disposable transient in a loop leaks until shutdown, and nothing reports it. Open a scope around the work, or create the object with `new` and dispose it yourself.
 
-**State in singletons.** A singleton is shared by every request at once. A `Dictionary<,>` in a singleton field is a bug waiting for load. The Starter's SSO connection lookup, a singleton, caches in a `ConcurrentDictionary` for that reason. Scoped services are safe within one request, until you run `Task.WhenAll` over two queries on the same `DbContext`.
+**State in singletons.** A singleton is shared by every request at once. A `Dictionary<,>` in a singleton field fails once requests run concurrently. The Starter's SSO connection lookup, a singleton, caches in a `ConcurrentDictionary` for that reason. Scoped services are safe within one request, until you run `Task.WhenAll` over two queries on the same `DbContext`.
 
 For most applications, the defaults are enough: scoped services, singletons for stateless helpers and caches, validation on. The care is needed at the edges: a singleton that touches data, a background service, a consumer, a job.
 

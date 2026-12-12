@@ -85,7 +85,7 @@ public async Task<ToolResult> InvokeAsync(ToolArguments arguments, CancellationT
 It goes through `IWorkspacesService` and `IUnitOfWork`, so it fires the same domain events, webhooks and audit entries as the controller, and a validation failure comes back under the model's argument names so it can correct itself.
 
 ### A tool asks, it never decides
-Who may read or manage already lives in the Web's authorization policies. The catalog cannot reference the Web, so it declares a port, `IToolAccess` (`CanReadAsync`, `CanManageAsync`, `CanWriteAsync`), and the Web answers it. If the caller can read the workspace but not manage it, the answer is _read-only_; otherwise it is _not found or not accessible_, never which of the two, so a token is not an oracle for what exists. A refusal is a `ToolResult`, not an exception: the model reads the message and can act on it.
+Who may read or manage already lives in the Web's authorization policies. The catalog cannot reference the Web, so it declares a port, `IToolAccess` (`CanReadAsync`, `CanManageAsync`, `CanWriteAsync`), and the Web answers it. If the caller can read the workspace but not manage it, the answer is _read-only_; otherwise it is _not found or not accessible_, without saying which of the two, so a token cannot be used to probe what exists. A refusal is a `ToolResult`, not an exception: the model reads the message and can act on it.
 
 
 ## The catalog: what a client sees, and what it may call
@@ -173,11 +173,11 @@ That URL serves the anonymous [Protected Resource Metadata](https://datatracker.
 ### Two scopes, a step-up, and the organization's switch
 `blouppy.read` reads; `blouppy.write` also contributes. **No token administers an organization**: `Policies.Manage` requires the browser's own scope, so through a token `rename_workspace` answers _read-only_. When a read token calls a write tool, `McpWriteScopeChallengeMiddleware` reads the JSON-RPC body and answers **403 `insufficient_scope`** naming both scopes, so a connector can ask the user for write access and retry.
 
-Each organization also has an _API & MCP access_ setting: `Off`, `Read` or `ReadWrite`. It lives in the policies (`Policies.Read` adds an `ApiAndMcpAccessRequirement` beside the role requirement) and applies to tokens only, never the browser. Because `ToolAccess` answers through the same `IAuthorizationService`, a tool is refused exactly where the same REST request would be.
+Each organization also has an _API & MCP access_ setting: `Off`, `Read` or `ReadWrite`. It lives in the policies (`Policies.Read` adds an `ApiAndMcpAccessRequirement` beside the role requirement) and applies to tokens only, leaving the browser unaffected. Because `ToolAccess` answers through the same `IAuthorizationService`, a tool is refused exactly where the same REST request would be.
 
 
 ## Rate limits
-`ApiAccessRules` sets 120 requests a minute per token (burst of 30), 300 per user, and 30 writes a minute per token, because writes notify people. Every MCP request is a `POST`, so the verb cannot tell a read from a write: on `/mcp`, the write budget is spent per write tool call through `IToolCaller.TryTakeWrite`, from the same partition as the REST writes. A refusal is a tool result ("Too many changes with this token in the last minute, and nothing was saved. Try again in N seconds."), not a 429 the model never sees.
+`ApiAccessRules` sets 120 requests a minute per token (burst of 30), 300 per user, and 30 writes a minute per token, because writes notify people. Every MCP request is a `POST`, so the verb cannot tell a read from a write: on `/mcp`, the write budget is spent per write tool call through `IToolCaller.TryTakeWrite`, from the same partition as the REST writes. A refusal comes back as a tool result ("Too many changes with this token in the last minute, and nothing was saved. Try again in N seconds."), which the model can read.
 
 
 ## Through the gateway, without the session
@@ -201,7 +201,7 @@ Chat applications run the authorization code flow with [PKCE](https://datatracke
 ## Conclusion
 An MCP server is a driving adapter like any controller. With the tools in a catalog of our own types, the MCP binding is a few lines of SDK code, and the in-app assistant runs on the same tools. The safety comes from layers that each say no on their own: audience and scope, the existing policies, the organization's switch, per-call rate limits, and a gateway route that strips the cookie and checks the origin.
 
-This is how the MCP server of [Blouppy Starter](https://starter.blouppy.com/) works; the [MCP module's documentation](https://docs.starter.blouppy.com/modules/mcp/) lists its tools, settings and limits.
+The snippets come from the MCP server of [Blouppy Starter](https://starter.blouppy.com/), whose [MCP module's documentation](https://docs.starter.blouppy.com/modules/mcp/) lists the tools, settings and limits.
 
 ## References
 - [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2025-11-25) — the protocol revision the server implements.

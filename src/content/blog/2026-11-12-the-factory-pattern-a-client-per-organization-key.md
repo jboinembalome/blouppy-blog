@@ -20,7 +20,7 @@ tags:
 
 Dependency injection builds most of our objects, as long as everything they need is known when the container builds them. Sometimes one argument only exists later. An app where each organization can bring its own API key for a language model is a good example: the key is read from the database and decrypted in the middle of a request, so the container cannot inject it.
 
-Calling `new` in the business service is not great either: the client also needs an `HttpClient`, options and a logger, and the service would have to carry all of them. That is the job of a factory.
+Calling `new` in the business service is not great either: the client also needs an `HttpClient`, options and a logger, and the service would have to carry all of them. A factory takes that construction out of the service.
 
 
 ## The shape
@@ -56,7 +56,7 @@ var apiKey = secretProtector.Unprotect(Purpose, organizationKey.ProtectedValue);
 var client = clientFactory.Create(apiKey);
 ```
 
-This is, minus the choice of provider, how the AI module of [Blouppy Starter](https://starter.blouppy.com/) builds a client for an organization's key. One more rule matters there: every call to a model must go through the AI gateway, which counts credits and writes the usage ledger. A factory anyone can inject is an easy way around that, so an architecture test fails the build if any class other than the gateway's resolver injects `ILlmClientFactory`.
+The AI module of [Blouppy Starter](https://starter.blouppy.com/) builds a client for an organization's key the same way, minus the choice of provider. There, every call to a model must also go through the AI gateway, which counts credits and writes the usage ledger. A factory anyone can inject is an easy way around that, so an architecture test fails the build if any class other than the gateway's resolver injects `ILlmClientFactory`.
 
 
 ## Testing it

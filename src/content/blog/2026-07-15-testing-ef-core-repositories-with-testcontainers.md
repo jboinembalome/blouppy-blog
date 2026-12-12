@@ -24,7 +24,7 @@ tags:
 
 A repository is mostly a conversation with the database: translated SQL, constraints, collations, sequences, transactions. The EF Core [in-memory provider](https://learn.microsoft.com/ef/core/providers/in-memory/) has none of those, and [Microsoft's own testing guidance](https://learn.microsoft.com/ef/core/testing/choosing-a-testing-strategy) discourages it: a test can be green on it and fail on PostgreSQL, and `ExecuteUpdateAsync` does not even run on it.
 
-A second trap hides even on a real database: a test that adds an entity and reads it back with the **same `DbContext`** passes because the change tracker still holds the entity, whether or not it was ever saved.
+Even on a real database, a test that adds an entity and reads it back with the **same `DbContext`** passes because the change tracker still holds the entity, whether or not it was ever saved.
 
 In this article, we will build repository tests that start a real PostgreSQL with **Testcontainers**, apply the real migrations, reset the data between tests, and use three `DbContext` instances: arrange, act, assert.
 
@@ -277,9 +277,9 @@ Docker is required wherever the tests run, the tests are slower than an in-memor
 
 
 ## Conclusion
-The in-memory provider tests a database that does not exist. A real PostgreSQL started by Testcontainers, the real migrations applied once and the rows reset with Respawn give tests that fail for the reasons production would, and an assert context that has never tracked anything reads what PostgreSQL really stored.
+Unlike the in-memory provider, a real PostgreSQL started by Testcontainers, the real migrations applied once and the rows reset with Respawn give tests that fail for the reasons production would, and an assert context that has never tracked anything reads what PostgreSQL really stored.
 
-This is how the database adapter is tested in [Blouppy Starter](https://starter.blouppy.com/).
+[Blouppy Starter](https://starter.blouppy.com/) tests its database adapter with this setup.
 
 
 ## References

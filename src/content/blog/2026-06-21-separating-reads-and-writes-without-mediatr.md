@@ -62,7 +62,7 @@ public record DetailedOrganizationMember
 }
 ```
 
-The membership comes from one table, the name, e-mail and avatar from another. No entity has this shape, and none should.
+The membership comes from one table, the name, e-mail and avatar from another. No entity has this shape.
 
 Its filter, `OrganizationMemberQueryFilter`, adds `OrganizationId` and `Search` to a base record, `OffsetAndSortQuery`, that carries `Page`, `PageSize` and `Sort`. Every list returns one of two page shapes: `OffsetPage<T>` (items, previous and next page, total count) for tables, or `CursorPage<T>` (opaque cursors) for feeds.
 
@@ -112,7 +112,7 @@ internal sealed class OrganizationMembersApiQueryRepository(
 - [`EF.Functions.ILike`](https://www.npgsql.org/efcore/mapping/translations.html) is PostgreSQL's case-insensitive `LIKE`, so the search runs in the database.
 - `ToOffsetPageAsync` counts the rows, takes one page with `Skip`/`Take` and fills the page numbers.
 
-The read service on top, `OrganizationMembersApiQueryService`, only forwards to the repository. It still earns its place: the controller never depends on a repository, so the day a read combines two queries, the change stays inside `Blouppy.ApiQuery`.
+The read service on top, `OrganizationMembersApiQueryService`, only forwards to the repository. It is kept because the controller never depends on a repository, so the day a read combines two queries, the change stays inside `Blouppy.ApiQuery`.
 
 
 ## The write side
@@ -247,7 +247,7 @@ public async Task<ActionResult<WorkspaceDto>> CreateAsync(
 }
 ```
 
-The action checks the caller's right with [resource-based authorization](https://learn.microsoft.com/aspnet/core/security/authorization/resourcebased), maps a DTO to an input record, calls **one** port and maps the result to a status code. `IUnitOfWork.CommitAsync` runs only on success, so a refused request writes nothing: one request, one commit.
+The action checks the caller's right with [resource-based authorization](https://learn.microsoft.com/aspnet/core/security/authorization/resourcebased), maps a DTO to an input record, calls **one** port and maps the result to a status code. `IUnitOfWork.CommitAsync` runs only on success, so a refused request writes nothing.
 
 `MatchAsync` is a small extension method in the Web project:
 
@@ -271,7 +271,7 @@ That is the whole "dispatch": a constructor parameter and a method call, which "
 
 
 ## Keeping the two sides apart
-A split like this erodes quietly: one day a validator injects a read repository "just for a count". So the rules are tests. `ReadSideBoundaryTests`, built on [NetArchTest](https://www.nuget.org/packages/NetArchTest.Rules), checks that only `Blouppy.ApiQuery` depends on an `IXxxApiQueryRepository`, that `Blouppy.ApiQuery.Models` depends on the domain models only, that the read contracts do not depend on the write side, and that the read services stay `internal`.
+Left unchecked, a validator could one day inject a read repository "just for a count", so the rules are tests. `ReadSideBoundaryTests`, built on [NetArchTest](https://www.nuget.org/packages/NetArchTest.Rules), checks that only `Blouppy.ApiQuery` depends on an `IXxxApiQueryRepository`, that `Blouppy.ApiQuery.Models` depends on the domain models only, that the read contracts do not depend on the write side, and that the read services stay `internal`.
 
 That leaf rule is what lets the database ports return `DetailedOrganizationMember` without referencing the read layer. The cost is more types (a projection, a filter, a service and a repository interface per list), and queries that live in `Blouppy.Infrastructure.Database`, next to `BlouppyDbContext`, rather than in the read project.
 
@@ -279,7 +279,7 @@ That leaf rule is what lets the database ports return `DetailedOrganizationMembe
 ## Conclusion
 Separating reads and writes does not need a mediator. `IXxxApiQueryService` returns projections straight from SQL, `IXxxService` validates and returns a `ValidationResult<T>`, and the controller picks one by HTTP verb and commits only on success. A few architecture tests keep the two sides apart.
 
-This is how reads and writes are separated across every domain and module of [Blouppy Starter](https://starter.blouppy.com/).
+Every domain and module of [Blouppy Starter](https://starter.blouppy.com/) separates its reads and writes along these lines.
 
 
 ## References

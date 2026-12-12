@@ -84,7 +84,7 @@ const Giscus = () => {
 };
 ```
 
-Two details. The snippet offers `preferred_color_scheme`, which follows the system, but this site has its own theme menu: the component passes the site's theme instead, and posts a `setConfig` message to the iframe whenever the `dark` class of `<html>` changes. And `transparent_dark` lets the card behind the comments show through, so the dark thread matches the page.
+The snippet offers `preferred_color_scheme`, which follows the system, but this site has its own theme menu: the component passes the site's theme instead, and posts a `setConfig` message to the iframe whenever the `dark` class of `<html>` changes. And `transparent_dark` lets the card behind the comments show through, so the dark thread matches the page.
 
 `giscus.repoId` and `giscus.categoryId` are public identifiers, not secrets: they are in every page's HTML anyway.
 

@@ -63,7 +63,7 @@ function read(): boolean {
 }
 ```
 
-Three details carry it. Every access sits in a `try`, because `getItem` and `setItem` can throw. Some browsers block storage in private browsing, and `setItem` throws `QuotaExceededError` when the origin is full. A preference is never worth a broken page.
+First, every access sits in a `try`, because `getItem` and `setItem` can throw. Some browsers block storage in private browsing, and `setItem` throws `QuotaExceededError` when the origin is full.
 
 Then the read **parses** what it finds. Storage can hold anything: a value from an older release, a typo made in the developer tools, another library's key. The parser returns a valid value or the default, so the app only sees a `boolean`. For an object, `JSON.parse` goes inside the same `try`, followed by a shape check: a successful parse is not a valid value.
 
@@ -88,7 +88,7 @@ private read(): ThemeMode | null {
 }
 ```
 
-The language has one twist: it is needed **before** the injector exists, to seed `LOCALE_ID` and Transloco. So the read is a plain function, `resolveInitialLanguage()`, called at bootstrap. It tries the stored choice, then the browser's language, then English. A type guard over the shipped languages makes a stored `de` from a removed translation fall through. `LanguageService` then starts its signal from the same function and persists only in `setLanguage`.
+The language is needed **before** the injector exists, to seed `LOCALE_ID` and Transloco. So the read is a plain function, `resolveInitialLanguage()`, called at bootstrap. It tries the stored choice, then the browser's language, then English. A type guard over the shipped languages makes a stored `de` from a removed translation fall through. `LanguageService` then starts its signal from the same function and persists only in `setLanguage`.
 
 Neither service listens to the `storage` event: a second tab picks up the change on its next load. For two values that change rarely, that is a fair trade. And on sign-out, the app's `ClientDataPurgeService` clears what the browser remembers about the user, but leaves the theme and the language. They belong to the device, and the next person on it expects them to stay.
 
@@ -102,7 +102,7 @@ The language and the theme fail the other way. Stored on the user, the phone and
 ## Never store tokens there
 Any script on the origin can read `localStorage`. One cross-site scripting hole or one compromised dependency reads every key, and nothing expires them. That is fine for `dark` and `fr`. It is not for an access token, which lets whoever holds it act as the user, nor for personal data. In the Starter, the browser holds no token at all: the gateway keeps them in an HTTP-only cookie session, as in [keeping the access token out of the browser](/blog/2026-05-10-keep-the-access-token-out-of-the-browser-bff-angular-yarp/).
 
-Two costs remain whatever the size. Storage has no schema, so a renamed key or format needs a fallback in the parser: old values stay in browsers indefinitely. And a prerendered page renders the default, so the theme flashes after hydration unless a small inline script applies it before the first paint.
+Storage has no schema, so a renamed key or format needs a fallback in the parser: old values stay in browsers indefinitely. And a prerendered page renders the default, so the theme flashes after hydration unless a small inline script applies it before the first paint.
 
 
 ## References

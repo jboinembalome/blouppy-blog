@@ -60,7 +60,7 @@ Whichever function creates it, a resource exposes the same signals:
 - `error()`, `isLoading()` and `hasValue()`, which also narrows the type.
 - `reload()`, `set()` and `update()`. Setting a value by hand moves it to `'local'`, handy for an optimistic update.
 
-The statuses are precise. `loading` happens when the parameters change, and the value goes back to the default: the old value belonged to the old parameters. `reloading` happens after `reload()`, and the previous value stays on screen. `idle` means the parameters are `undefined`, so nothing is requested.
+`loading` happens when the parameters change, and the value goes back to the default: the old value belonged to the old parameters. `reloading` happens after `reload()`, and the previous value stays on screen. `idle` means the parameters are `undefined`, so nothing is requested.
 
 One rule catches everyone once. **In the `error` state, reading `value()` throws**, even with a `defaultValue`. Check `status()` or `hasValue()` first.
 
@@ -105,7 +105,7 @@ Returning `undefined` keeps it `idle` until a parameter exists. A `parse` option
 
 
 ## When the application keeps its own cache
-A resource caches nothing between instances. Two components with the same URL make two requests. A project-management app built on the Starter reads through a `QueryCache` of its own instead. It answers a revisit at once from memory, then with the server's fresh answer. It is shared, persisted in IndexedDB for offline reads, and invalidated after writes.
+A resource caches nothing between instances. Two components with the same URL make two requests. Blouppy, a project-management app on the Starter, reads through a `QueryCache` of its own instead. It answers a revisit at once from memory, then with the server's fresh answer. It is shared, persisted in IndexedDB for offline reads, and invalidated after writes.
 
 There, `httpResource()` is the wrong tool: it calls `HttpClient` below the service where the cache lives, and gets none of that. `rxResource()` can sit on top, since each emission of the cache updates `value()`. But the status is `resolved` from the first, cached emission, and an invalidation does not reach the resource. When the application owns caching, a resource is at most a thin adapter over it.
 
@@ -113,7 +113,7 @@ There, `httpResource()` is the wrong tool: it calls `HttpClient` below the servi
 ## When not to use one
 Resources are for reads. A parameter change or the component's destruction aborts the load in progress. That is right for a `GET` and dangerous for a `POST`, so writes stay `HttpClient` calls in the service.
 
-A resource earns its place when data depends on changing parameters and the template shows loading and error states. A one-off read with nothing to show while it loads, such as the plan catalog on the pricing page, stays a `toSignal(..., { initialValue: [] })`. A stream that is not a request, like a form's `valueChanges`, is a [`toSignal` over the observable](/blog/2026-06-03-just-use-input-type-date-in-angular/). And the working `toSignal` version has no bug: the gain shows on the next component more than on this one.
+A resource earns its place when data depends on changing parameters and the template shows loading and error states. A one-off read with nothing to show while it loads, such as the plan catalog on the pricing page, stays a `toSignal(..., { initialValue: [] })`. A stream that is not a request, like a form's `valueChanges`, is a [`toSignal` over the observable](/blog/2026-06-03-just-use-input-type-date-in-angular/). The working `toSignal` version has no bug either, so a resource helps most in the next component written.
 
 The server side of caching answers other questions, covered in [caching authenticated API responses in ASP.NET Core](/blog/2026-07-27-caching-authenticated-api-responses-in-aspnet-core/).
 

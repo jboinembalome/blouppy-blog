@@ -61,7 +61,7 @@ internal sealed record GitHubPullRequest(
 }
 ```
 
-The merge is read from `merged_at` because the `pull_request_review` event sends a shorter pull request without a `merged` field. That kind of detail is exactly what the layer exists to absorb. A first translator then maps this record to a provider-neutral reference: `"open"` and a timestamp become an `ExternalItemState`, and `head.ref` becomes a plain head branch.
+The merge is read from `merged_at` because the `pull_request_review` event sends a shorter pull request without a `merged` field, and the layer is where such a detail is absorbed. A first translator then maps this record to a provider-neutral reference: `"open"` and a timestamp become an `ExternalItemState`, and `head.ref` becomes a plain head branch.
 
 
 ## Translate an action into a step
@@ -96,7 +96,7 @@ public sealed record IssueStatusChangeRequestedIntegrationEvent(
     bool MayMoveBack) : IIntegrationEvent;
 ```
 
-No pull request, no repository, no provider. And the module never writes an issue.
+The event names no pull request, repository or provider, and the module never writes an issue itself.
 
 On the other side, a handler in the Issues domain decides whether the move happens, with the issue's own rules. The issue moves forward only, unless `MayMoveBack` says the code host is the authority. A parent issue whose status follows its sub-issues is left alone. The change goes through the same service a person uses, with its validation, under a system actor, so the activity feed says who moved it. And since the handler checks the current status first, a redelivered message is harmless.
 
@@ -108,7 +108,7 @@ The layer pays off when three things are true at once. We do not control the oth
 
 When one is missing, a thinner seam is enough. The Starter's [billing module](/blog/2026-10-01-billing-module-behind-an-adapter/) hides Stripe behind one payment port that maps a few event types; a whole layer would add nothing. A service our own team owns can be called through a typed `HttpClient`. Evans also names the alternatives: **conformist** adopts the other model as it is, and **separate ways** drops the integration.
 
-The price is real. A merged pull request goes through a stored delivery, a handler, a payload record, a reference, a resolver, an integration event and a handler in Issues, where a direct call would be ten lines. Concepts are duplicated and must be kept in line. And when an issue did not move, the reason can be on either side of the layer.
+A merged pull request goes through a stored delivery, a handler, a payload record, a reference, a resolver, an integration event and a handler in Issues, where a direct call would be ten lines. Concepts are duplicated and must be kept in line. And when an issue did not move, the reason can be on either side of the layer.
 
 
 ## References

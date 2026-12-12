@@ -20,7 +20,7 @@ tags:
 
 Angular ships its own internationalization, and it builds **one application per locale**. That is fast at runtime and checked at build time. It also means that changing language loads another build, and adding a locale means a new deployment target. A person who picks French on their account page gets a full reload.
 
-For a signed-in SaaS application, where the language is a setting like the theme, that model fits badly. A runtime library such as Transloco fits better, at a price worth knowing.
+For a signed-in SaaS application, where the language is a setting like the theme, that model fits badly. A runtime library such as Transloco fits better, although it has costs of its own.
 
 
 ## Compile time or runtime
@@ -65,7 +65,7 @@ Switching is `LanguageService.setLanguage()`. It writes a signal and `localStora
 
 
 ## Strings built in TypeScript
-The pipe covers templates. A menu built in TypeScript is the classic trap. Built once with `translate()`, it keeps the language it was built in. In a zoneless app a template only updates on a signal, so the labels must be signals. `translateSignal` returns one that re-emits on a switch, and a `computed()` rebuilds the menu:
+The pipe covers templates. A menu built once in TypeScript with `translate()`, however, keeps the language it was built in. In a zoneless app a template only updates on a signal, so the labels must be signals. `translateSignal` returns one that re-emits on a switch, and a `computed()` rebuilds the menu:
 
 ```ts
 private readonly editLabel = translateSignal('common.edit');

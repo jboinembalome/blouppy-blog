@@ -77,7 +77,7 @@ public sealed class Workspace : HasDomainEventsBase
 }
 ```
 
-This is simplified: the real `Workspace` derives from an auditable base class and checks its ids before raising the event. The point holds. There is no `Attach` and no `Notify`. `Workspace` lives in a project with no reference to anything technical, so it could not call an observer even if it wanted to.
+This is simplified: the real `Workspace` derives from an auditable base class and checks its ids before raising the event. Either way, there is no `Attach` and no `Notify`. `Workspace` lives in a project with no reference to anything technical, so it could not call an observer even if it wanted to.
 
 
 ## The observers are handlers
@@ -101,15 +101,15 @@ internal sealed class CreateTeamWhenWorkspaceCreatedDomainEventHandler(
 
 The second publishes a `WorkspaceCreatedIntegrationEvent` for the modules that listen on the bus. Neither knows the other exists, and `Workspace` knows neither. The `<Action>When<Event>` name means a file search on the event lists every reaction to it.
 
-The container does the attaching. Each domain calls `AddBlouppyEvents` with its own assembly, which registers every handler it finds. Adding an observer is adding a class. The flip side: forget that call and nothing breaks at build time; the domain just stops reacting.
+The container does the attaching. Each domain calls `AddBlouppyEvents` with its own assembly, which registers every handler it finds. Adding an observer is adding a class. But if a domain forgets that call, nothing breaks at build time; the domain just stops reacting.
 
 The `Notify` loop lives in an EF Core `SaveChangesInterceptor`. Before EF Core writes anything, it collects the events of the tracked entities, clears them, and hands each one to a publisher that awaits its handlers in turn. So the team is saved in the same transaction as the workspace. [Domain events vs integration events, and the transactional outbox](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/) explains why the dispatch sits there.
 
-A project-management app built on the Starter uses the same mechanism for live boards. A handler such as `SignalProjectWhenIssueMovedDomainEventHandler` pushes a short "re-read this project" signal to the browser. The issue raises the same events it did before; the signal is one more observer. What keeps that clean is the event's name. `IssueMoved` is a fact of the domain. `RefreshTheBoard` would be a command to the UI wearing an event's name.
+The project-management app we build on the Starter uses the same mechanism for live boards. A handler such as `SignalProjectWhenIssueMovedDomainEventHandler` pushes a short "re-read this project" signal to the browser. The issue raises the same events it did before; the signal is one more observer. What keeps that clean is the event's name. `IssueMoved` is a fact of the domain. `RefreshTheBoard` would be a command to the UI wearing an event's name.
 
 
 ## The price
-**The control flow is invisible.** Reading the service shows `workspace.MarkAsCreated()` and nothing about a team. "Who reacts to this?" is answered by a search, not by following a call.
+**The control flow is invisible.** Reading the service shows `workspace.MarkAsCreated()` and nothing about a team. Only a search answers "who reacts to this?".
 
 **Nobody declared the order.** Handlers run in the order the container returns them. That is fine while they are independent. The day one needs another's result, they belong in one handler.
 
@@ -119,7 +119,7 @@ A project-management app built on the Starter uses the same mechanism for live b
 ## When a method call is clearer
 The pattern pays off when a fact has several independent reactions, or when the subject must not depend on them. Creating a workspace has both.
 
-For a single reaction that is part of the use case, a call in the service is shorter, visible and ordered. An event with one handler, written "for later", is indirection paid now for a flexibility nobody asked for. Introduce the event when the second observer arrives, or when the dependency would point the wrong way.
+For a single reaction that is part of the use case, a call in the service is shorter, visible and ordered. An event with one handler, written "for later", adds indirection before any second observer needs it. Introduce the event when the second observer arrives, or when the dependency would point the wrong way.
 
 
 ## References

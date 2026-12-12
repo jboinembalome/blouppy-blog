@@ -87,7 +87,7 @@ SELECT
     NULL                    AS avatar_url
 ```
 
-A workspace created by an erased account still renders, authored by **"Deleted user"**, who exists in no identity table and cannot sign in. It is there to be *resolved*, never *offered*: every query that lists people to act on applies `UserQueryExtensions.ExcludeSyntheticUsers()`.
+A workspace created by an erased account still renders, authored by **"Deleted user"**, who exists in no identity table and cannot sign in. It exists so that an author can be resolved, and it must not appear in a picker: every query that lists people to act on applies `UserQueryExtensions.ExcludeSyntheticUsers()`.
 
 
 ## One transaction, bulk statements
@@ -146,7 +146,7 @@ The same planner runs read-only for the privacy page, which shows each organizat
 ## A confirmation link, and thirty days
 Nothing is erased on the first click. `POST /deletion-request` records an `AccountDeletionRequest` and e-mails a token, of which only the SHA-256 hash is stored; the request expires after `GracePeriod`, 30 days.
 
-**Confirming is what erases, not the clock.** The thirty days are the window to confirm or cancel; then the request lapses. An irreversible erasure should follow a decision, not a timer nobody was watching. Every route also requires the browser session: no personal access token can export the data or delete the account.
+**Confirming is what erases, not the clock.** The thirty days are the window to confirm or cancel; then the request lapses, because an irreversible erasure should follow an explicit decision by the person. Every route also requires the browser session: no personal access token can export the data or delete the account.
 
 
 ## What the transaction cannot reach
@@ -177,13 +177,13 @@ Files follow the opposite order. The sweep returns the export archives' keys in 
 ## Keeping it complete as the code grows
 The sweep only knows the tables it names, so the rule is written down: **a table you add that names a `UserId` gets a line in `UserDataRepository`, a line in `UserErasureRepository`, a row in the policy table and a test in `UserErasureRepositoryTests`**. A module with its own `DbContext` handles `AccountErasedIntegrationEvent` instead, as Billing does.
 
-Those tests run on a real PostgreSQL. One of them makes the `beforeCommit` callback throw, then asserts that the person's membership is still there and that the row added in the callback was never written: a fact announced about an erasure that did not happen would be a lie.
+Those tests run on a real PostgreSQL. One of them makes the `beforeCommit` callback throw, then asserts that the person's membership is still there and that the row added in the callback was never written, so no event announces an erasure that was rolled back.
 
 
 ## Conclusion
 The export and the erasure both cross every domain, so they live in a module with its own two ports, and the export streams into an archive. The erasure is a policy before it is code: one decision per table, a synthetic "Deleted user" so that other people's history still renders, one transaction, a confirmation link, and the outbox to reach the other stores, the identity last.
 
-This is how the GDPR export and erasure work in [Blouppy Starter](https://starter.blouppy.com/); its [privacy module page](https://docs.starter.blouppy.com/modules/privacy/) has the full picture.
+The code above is trimmed from the privacy module of [Blouppy Starter](https://starter.blouppy.com/), and its [privacy module page](https://docs.starter.blouppy.com/modules/privacy/) gives the full policy table.
 
 ## References
 - [Regulation (EU) 2016/679, the GDPR (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) — articles 15 (access), 17 (erasure) and 20 (portability).

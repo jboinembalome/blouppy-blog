@@ -92,7 +92,7 @@ From now on, adding an ID means adding the record: no converter to write, no lin
 
 
 ## Who assigns the key? HiLo sequences
-Here is the trap. With a plain `int` key, PostgreSQL generates the value (an identity column) and EF Core reads it back. Once the key goes through a value converter, EF Core no longer configures it as [generated](https://learn.microsoft.com/ef/core/modeling/generated-properties): in a scratch model, a `TeamId` key with the converter above comes out as `ValueGenerated.Never`, so nothing assigns it.
+With a plain `int` key, PostgreSQL generates the value (an identity column) and EF Core reads it back. Once the key goes through a value converter, EF Core no longer configures it as [generated](https://learn.microsoft.com/ef/core/modeling/generated-properties): in a scratch model, a `TeamId` key with the converter above comes out as `ValueGenerated.Never`, so nothing assigns it.
 
 We could configure an identity column explicitly. Instead, we use **HiLo**: EF Core reserves a block of IDs from a PostgreSQL [sequence](https://learn.microsoft.com/ef/core/modeling/sequences) in one round trip, then hands them out on the client. The ID is known as soon as the entity is added, before `SaveChanges`, and inserting fifty rows does not cost fifty sequence calls. A helper creates one sequence per table:
 
@@ -217,7 +217,7 @@ A pagination cursor is an opaque, base64-encoded string the client hands back, s
 ## Conclusion
 Strongly typed IDs turn a category of bugs into compile errors. A one-line `sealed record` per ID on a small base is all the domain needs. One generic value converter registered in `ConfigureConventions` maps every ID, HiLo sequences decide who assigns the value, and keeping `int` at the HTTP edge avoids JSON converters and model binders.
 
-Every entity key in [Blouppy Starter](https://starter.blouppy.com/) is built this way, from `WorkspaceId` and `TeamId` to the billing module's own IDs.
+[Blouppy Starter](https://starter.blouppy.com/) uses this pattern for every entity key, from `WorkspaceId` and `TeamId` to the billing module's own IDs.
 
 
 ## References

@@ -51,19 +51,19 @@ integration-event scan all bind to the calling assembly, so
 breaks nothing at build time and silently stops the domain handling its events.
 ```
 
-This is the kind of rule worth writing down. The failure is silent, so neither the compiler nor a quick look at the code would teach it.
+The failure is silent, so neither the compiler nor a quick look at the code would teach it, which is why it is written down.
 
 
 ## What stays out
 Anything a tool already enforces does not need a paragraph. Prettier settings, ESLint rules and nullable reference types are checked on every build: the agent gets the error and fixes it. Repeating them costs context on every session, and adds one more place to update.
 
-Long prose stays out too. The Starter keeps its design notes in a docs folder and a README per app, and the `CLAUDE.md` links to them. A link stays correct when the README changes. A copy is correct on the day it is pasted.
+Long prose stays out too. The Starter keeps its design notes in a docs folder and a README per app, and the `CLAUDE.md` links to them. A link stays correct when the README changes, and a copy goes out of date with the next edit.
 
 Knowledge needed for one kind of task stays out as well. Adding an EF Core entity in the Starter means a domain class, a typed id, a configuration, a HiLo sequence, a repository and a migration. Every session would pay for that list in `CLAUDE.md`. So it lives in a **skill**, `.claude/skills/adding-ef-core-entity/SKILL.md`, whose front matter says when it applies, and the agent loads it only when the task fits. `.claude/agents/` holds narrower roles, such as a reviewer that may read and search but not write. `.claude/rules/` holds rules scoped by path, so the testing conventions come with the test files.
 
 
 ## Back the rules with tests
-An instruction is not a guarantee. The agent can miss a line in a long file, misread a rule, or copy an older pattern it found in the code. A rule that only lives in `CLAUDE.md` is a wish, like a rule that only lives in a wiki.
+An instruction is not a guarantee. The agent can miss a line in a long file, misread a rule, or copy an older pattern it found in the code.
 
 So the rules that matter in the Starter are also tests, described in [Architecture tests that fail the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/). The audit log is a good example. The `CLAUDE.md` says that a write added to an `IXxxService` needs a row in `AuditCoverage.cs`, audited or not with a reason. That file is a dictionary, and a test compares it with every write method the driving ports declare (trimmed):
 
@@ -79,7 +79,7 @@ public static readonly IReadOnlyDictionary<string, Row> Rows = new Dictionary<st
 
 An agent that adds a service method and forgets the row gets a red `AuditCoverageTests` with the method's name in it. The instruction tells the agent the rule before it writes code. The test catches it when it did not listen.
 
-A habit follows. When a rule matters enough to be written in bold, ask whether a test could hold it. If one can, write the test and keep the sentence as the explanation. If none can, as for test naming, the sentence is all there is, and review does the rest.
+When a rule matters enough to be written in bold, ask whether a test could hold it. If one can, write the test and keep the sentence as the explanation. If none can, as for test naming, the sentence is all there is, and review does the rest.
 
 
 ## A stale line is followed

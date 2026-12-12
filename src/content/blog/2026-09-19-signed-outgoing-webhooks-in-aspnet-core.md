@@ -212,7 +212,7 @@ public static readonly IReadOnlyList<TimeSpan> RetryBackoff =
 public static int MaxAttempts => RetryBackoff.Count + 1;
 ```
 
-Six attempts over almost nine hours. No timer is needed: a [Quartz.NET](https://www.quartz-scheduler.net/documentation/) job, `WebhookDeliverySweepJob`, queues the due rows every 30 seconds through the outbox, so a deploy costs a delay, never a delivery. A bus retry would not do: it lasts seconds and dies with the process.
+Six attempts over almost nine hours. No timer is needed: a [Quartz.NET](https://www.quartz-scheduler.net/documentation/) job, `WebhookDeliverySweepJob`, queues the due rows every 30 seconds through the outbox, so a deploy only delays a delivery. A bus retry would not be enough, since it lasts seconds and dies with the process.
 
 
 ## Delivery history and redelivery
@@ -230,7 +230,7 @@ public void Redeliver()
 }
 ```
 
-`TryRedeliverAsync` refuses a delivery that is still `Pending`. `RetriedFrom` records where this round started, so the redelivery gets a **full budget** without resetting `AttemptCount`: an attempt that happened is never rewritten.
+`TryRedeliverAsync` refuses a delivery that is still `Pending`. `RetriedFrom` records where this round started, so the redelivery gets a **full budget** without resetting `AttemptCount`, so the attempts already made stay recorded.
 
 
 ## Test deliveries
@@ -242,7 +242,7 @@ Data = new WebhookEventData.Test(
     Message: "This is a test delivery from Blouppy. No event occurred.")
 ```
 
-It goes through the same serialization options, signature and history: a test that took a different path would prove nothing about the real one.
+It goes through the same serialization options, signature and history, so a successful test also checks the path real deliveries take.
 
 
 ## Retention
@@ -252,9 +252,9 @@ It goes through the same serialization options, signature and history: a test th
 
 
 ## Conclusion
-A signed webhook is a small contract: a frozen envelope, an HMAC over the timestamp and the body that a subscriber checks in a dozen lines, and a secret shown once and rotated rather than recovered. Behind it, a delivery is a row, not a message, carrying its retry schedule, history and retention.
+A signed webhook is a small contract: a frozen envelope, an HMAC over the timestamp and the body that a subscriber checks in a dozen lines, and a secret shown once and rotated rather than recovered. Behind it, each delivery is a row carrying its retry schedule, history and retention.
 
-This is how outgoing webhooks work in [Blouppy Starter](https://starter.blouppy.com/); the [webhooks module's documentation](https://docs.starter.blouppy.com/modules/webhooks/) covers the configuration and how to offer a new event.
+For the configuration and how to offer a new event, see the [webhooks module's documentation](https://docs.starter.blouppy.com/modules/webhooks/) of [Blouppy Starter](https://starter.blouppy.com/).
 
 ## References
 - [`HMACSHA256` (Microsoft Learn)](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hmacsha256) — the keyed hash, including the static `HashData`.

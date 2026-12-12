@@ -54,11 +54,11 @@ There are escape hatches. `VersionOverride` lets one project use another version
 ## Settings every project shares
 CPM handles versions. The settings every project repeats belong in [`Directory.Build.props`](https://learn.microsoft.com/visualstudio/msbuild/customize-by-directory), which MSBuild imports into every project below it. In the Starter, `back/Directory.Build.props` is four properties, and that is the whole file: `TargetFramework` `net10.0`, `TreatWarningsAsErrors`, `ImplicitUsings` and `Nullable`.
 
-`TreatWarningsAsErrors` is the important one. A nullable warning nobody reads is a `NullReferenceException` waiting in production. As an error, it cannot be merged. A project with a reason to differ appends to the default rather than replacing it, like `<NoWarn>$(NoWarn);AV0029</NoWarn>`, with a comment saying why.
+With `TreatWarningsAsErrors`, a nullable warning that nobody would have read, and that could end as a `NullReferenceException` in production, cannot be merged. A project with a reason to differ appends to the default rather than replacing it, like `<NoWarn>$(NoWarn);AV0029</NoWarn>`, with a comment saying why.
 
 We leave `LangVersion` out on purpose. The compiler picks it from the target framework, so `net10.0` means C# 14.
 
-There is a trap in the import order. `Directory.Build.props` is imported **before** the content of the `.csproj`, and `Directory.Build.targets` **after** it. A test project declares `<IsTestProject>true</IsTestProject>` in its own file, so a condition on it only works in the `.targets` file:
+`Directory.Build.props` is imported **before** the content of the `.csproj`, and `Directory.Build.targets` **after** it. A test project declares `<IsTestProject>true</IsTestProject>` in its own file, so a condition on it only works in the `.targets` file:
 
 ```xml
 <!-- Directory.Build.targets -->
@@ -100,7 +100,7 @@ It also lists every accepted risk. Since .NET 10, the [NuGet audit](https://lear
 
 Versions stay exact. A floating `10.0.*` means two restores on two days can give two builds, and NuGet refuses one in a central file by default. A bot such as [Renovate](https://docs.renovatebot.com/modules/manager/nuget/) reads `Directory.Packages.props`, so one pull request edits one line and updates every project.
 
-Keep in mind that the nearest file wins and stops the search. The end-to-end suite lives in `e2e/`, outside `back/`, so it has its own three files and mirrors the versions it shares with the back end.
+The nearest file wins and stops the search. The end-to-end suite lives in `e2e/`, outside `back/`, so it has its own three files and mirrors the versions it shares with the back end.
 
 For a single-project API, CPM is a second file to open for no gain. `global.json` is different: even a one-project repository benefits from it as soon as a developer or the CI has several SDKs installed.
 

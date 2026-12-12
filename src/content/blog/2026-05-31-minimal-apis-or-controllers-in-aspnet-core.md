@@ -78,11 +78,11 @@ The **return type** is the documentation. `Results<Ok<ProductDto>, NotFound>` li
 ## What each style brings
 Minimal APIs closed most of their gaps in .NET 7 and 8. `MapGroup` shares a prefix and conventions such as `RequireAuthorization()` across its endpoints. An `IEndpointFilter` runs around a handler. `[AsParameters]` binds a whole record from several sources. In .NET 10, `builder.Services.AddValidation()` validates Data Annotations on minimal endpoints and answers `400` before the handler runs, with code generated at compile time.
 
-One difference is not a detail: **ASP.NET Core MVC does not support native AOT**, minimal APIs do. If a service must start in milliseconds or fit in a small container, controllers are out.
+**ASP.NET Core MVC does not support native AOT**, while minimal APIs do. If a service must start in milliseconds or fit in a small container, controllers are out.
 
 Controllers keep a richer pipeline. `[ApiController]` infers binding sources and turns an invalid model state into a problem details `400`. An `IModelBinder` decides how a type binds for every action; in a minimal API, a type binds through its own `TryParse` or `BindAsync`, which means owning the type. MVC filters come in stages (authorization, resource, action, exception, result), can be global, and can be built with services by an `IFilterFactory`. Endpoint filters cover "around the handler" and no more. And most versioning samples are written for controllers.
 
-On performance, minimal APIs skip action selection, model binder providers and the filter pipeline, so they do less per request. In a business API that spends its time in the database, that is noise. Measure the real endpoint rather than a `Hello World` benchmark.
+On performance, minimal APIs skip action selection, model binder providers and the filter pipeline, so they do less per request. In a business API that spends its time in the database, the difference does not show. Measure the real endpoint rather than a `Hello World` benchmark.
 
 
 ## Both, on purpose
@@ -92,7 +92,7 @@ The API is controller-based because it leans on MVC. Its `[InvalidatesCache<Orga
 
 The gateway takes the other route. It is a YARP reverse proxy that registers no MVC at all, and its three session endpoints, `/bff/login`, `/bff/logout` and `/bff/user`, are minimal handlers that redirect, challenge or sign out. The [BFF article](/blog/2026-05-10-keep-the-access-token-out-of-the-browser-bff-angular-yarp/) explains what they do. The API itself maps one minimal endpoint too: the OAuth protected resource metadata of its MCP server, at a path fixed by RFC 9728, outside the versioned routes, anonymous and excluded from the OpenAPI document.
 
-Mixing has one cost worth knowing. The two styles have separate JSON options: `AddControllers().AddJsonOptions(...)` for controllers, `ConfigureHttpJsonOptions(...)` for minimal endpoints. The Starter sets the same converters in both. Forget the second, and enums serialize as numbers on the minimal endpoints only.
+Mixing the two styles also means two sets of JSON options: `AddControllers().AddJsonOptions(...)` for controllers, `ConfigureHttpJsonOptions(...)` for minimal endpoints. The Starter sets the same converters in both. Forget the second, and enums serialize as numbers on the minimal endpoints only.
 
 
 ## How to choose

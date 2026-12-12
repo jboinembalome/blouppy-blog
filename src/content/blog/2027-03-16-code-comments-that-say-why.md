@@ -65,7 +65,7 @@ public static readonly TimeSpan FirstRunDelay = TimeSpan.FromMinutes(2);
 await Task.Delay(FirstRunDelay, stoppingToken);
 ```
 
-`// must stay idempotent` above a handler is a wish. A test that runs the handler twice and asserts one row is a guarantee. `// do not reference the database from here` is advice. An [architecture test that fails the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/) is a rule. Names, tests and rules are checked. Comments are not.
+A test that runs a handler twice and asserts one row holds what `// must stay idempotent` above it can only ask for. An [architecture test that fails the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/) does the same for `// do not reference the database from here`. Names, tests and rules are checked. Comments are not.
 
 
 ## Comments that earn their place

@@ -62,7 +62,7 @@ internal sealed class AcmeTextMessageSender(AcmeSmsClient client) : ITextMessage
 
 This is an **object adapter**: it wraps an instance. The book also has a class adapter, which inherits from the adaptee, but SDK types are often `sealed`, so in C# we wrap.
 
-Three patterns are easy to confuse here. An adapter changes one interface into one the client already expects. A facade offers a new, simpler interface over several parts. A decorator keeps the same interface and adds behaviour.
+An adapter is easy to confuse with a facade or a decorator. An adapter changes one interface into one the client already expects. A facade offers a new, simpler interface over several parts. A decorator keeps the same interface and adds behaviour.
 
 
 ## What a real adapter translates
@@ -89,17 +89,17 @@ The pattern says an adapter implements a target. It does not say which project d
 
 **A port project per technical concern.** This is what the Starter does for everything else. `ILlmClient` lives in `Blouppy.Infrastructure.Llm.Abstractions`, `IEmailSender` in `Blouppy.Infrastructure.Email.Abstractions`, and each adapter sits next door. The gain is one port for several callers. `IEmailSender` serves Notifications, Organizations, Privacy and the identity host, which is a separate application. One adapter, one set of tests, one place to fix a bug. A port can also stand alone: an architecture test holds the LLM port to `System` assemblies only.
 
-The cost is a fair objection. A shared port has no single owner, so its words drift toward the technology. `LlmRequest` speaks of output tokens and prompt caching, and no domain thinks in those terms. In the Starter, the AI module sits between the two: a feature asks for "a workspace description draft", and the module builds the `LlmRequest`. So the domain still does not see the vocabulary, but the port itself is a model client, not a domain need.
+But a shared port has no single owner, so its words drift toward the technology. `LlmRequest` speaks of output tokens and prompt caching, and no domain thinks in those terms. In the Starter, the AI module sits between the two: a feature asks for "a workspace description draft", and the module builds the `LlmRequest`. So the domain still does not see the vocabulary, but the port itself is a model client, not a domain need.
 
 **No port at all.** A small app with one caller can call the SDK directly. No interface to keep in step, no mapper. The price comes later: tests need the SDK, its exceptions reach the callers, and changing vendor touches all of them. For a prototype or an internal tool, that price may never come.
 
-The Starter picked shared port projects for technical concerns, for reuse across hexagons, and a module-owned port for billing. A team that wants every port named after a business need can pick the first option everywhere. Neither is the only right one. What matters is that the choice is written down and enforced.
+The Starter picked shared port projects for technical concerns, for reuse across hexagons, and a module-owned port for billing. A team that wants every port named after a business need can pick the first option everywhere. Either choice works as long as it is written down and enforced.
 
 
 ## Keeping the SDK inside
 An adapter only protects the callers if nobody walks around it. The Starter checks it with [architecture tests](/blog/2026-07-03-architecture-tests-that-fail-the-build/). One fails the build if any assembly other than the LLM adapter references the `Anthropic` package. Another holds each adapter to the projects it may reference, and checks that no port references an adapter.
 
-When not to write one: when the library's interface already fits (`ILogger<T>`, `IHttpClientFactory`), or when the adapter would mirror the SDK method for method with the SDK's types in its signatures. That translates nothing.
+When not to write one: when the library's interface already fits (`ILogger<T>`, `IHttpClientFactory`), or when the adapter would mirror the SDK method for method with the SDK's types in its signatures, since it would then translate nothing.
 
 
 ## References

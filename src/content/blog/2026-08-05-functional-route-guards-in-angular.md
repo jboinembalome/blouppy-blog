@@ -94,7 +94,7 @@ The sign-in guard of the Starter is even simpler. The session comes from the gat
 
 
 ## Leaving a page and composing guards
-A `CanDeactivateFn` usually delegates to the component, which knows what is unsaved. A project-management app built on the Starter types the component structurally, so one guard serves every page with a `canLeave()` method:
+A `CanDeactivateFn` usually delegates to the component, which knows what is unsaved. Blouppy, our project-management app built on the Starter, types the component structurally, so one guard serves every page with a `canLeave()` method:
 
 ```ts
 export const canLeave = (component: { canLeave(): Promise<boolean> }) => component.canLeave();
@@ -104,11 +104,11 @@ The page awaits its pending save and asks for confirmation only if some text cou
 
 The `canActivate` array takes several guards. The router runs them all and keeps the first result that is not `true`, in array order. Order decides which redirect wins; it does not stop a later guard from running. When one check must wait for another, nest the routes: a parent's guards run before its children's.
 
-A resolver has a cost worth knowing. It holds the navigation until it completes, and the previous page stays on screen with no feedback. For one fast request that is fine. For anything slow, loading in the component with a skeleton is better.
+A resolver holds the navigation until it completes, and the previous page stays on screen with no feedback. For one fast request that is fine. For anything slow, loading in the component with a skeleton is better.
 
 
 ## Testing
-A functional guard is a function, so a unit test calls it inside `TestBed.runInInjectionContext()` with mocked services and checks the result. That tests the function, not the routing. For a `CanMatchFn` that falls through to `**`, the Starter's specs use `RouterTestingHarness` with a small copy of the route table, and assert on `router.url` and the rendered component. Those tests catch an ordering mistake in the routes that a direct call never would.
+A functional guard is a function, so a unit test calls it inside `TestBed.runInInjectionContext()` with mocked services and checks the result. Such a test never goes through the route table. For a `CanMatchFn` that falls through to `**`, the Starter's specs use `RouterTestingHarness` with a small copy of the route table, and assert on `router.url` and the rendered component. Those tests catch an ordering mistake in the routes that a direct call never would.
 
 
 ## A guard is not security

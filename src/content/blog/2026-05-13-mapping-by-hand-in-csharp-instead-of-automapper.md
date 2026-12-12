@@ -22,7 +22,7 @@ Most ASP.NET Core projects reach for a mapping library on day one. A controller 
 
 
 ## What a convention hides
-AutoMapper maps by convention: properties with the same name are copied, and a profile describes the exceptions. On a large model with many look-alike classes, that saves a lot of typing. The cost comes back later.
+AutoMapper maps by convention: properties with the same name are copied, and a profile describes the exceptions. On a large model with many look-alike classes, that saves a lot of typing, but the cost comes back later.
 
 A destination property with no source is not a compile error. It stays at its default, or fails when someone calls `AssertConfigurationIsValid()` in a test. A `MapFrom` or a value resolver is business logic living in a profile, and "Find all references" on a domain property does not show where it ends up. When a value is wrong, the debugger steps into expression trees compiled at runtime.
 
@@ -81,7 +81,7 @@ internal sealed class WorkspaceDtoFactory(IUsersApiQueryService usersApiQuerySer
 }
 ```
 
-The overload for a list maps every workspace, then fetches all the owners in one call. That is exactly the decision a mapping library hides: whether fifty workspaces cost one query or fifty. Most mappers stay static; only a handful, such as workspaces, teams and members, need a factory.
+The overload for a list maps every workspace, then fetches all the owners in one call. A mapping library hides that decision: whether fifty workspaces cost one query or fifty. Most mappers stay static; only a handful, such as workspaces, teams and members, need a factory.
 
 
 ## Mapperly, and when a library pays off

@@ -45,7 +45,7 @@ A handler writes through `IProblemDetailsService` rather than serializing the ob
 
 
 ## Leaking nothing
-The rule: **`detail` only carries a message you wrote**. A `NotFoundException("Workspace", 12)` that you declare has a message meant for the caller. An `NpgsqlException` or a third-party SDK's exception has a message meant for you: a table name, a connection string fragment, an internal URL. So the last handler in the chain writes a fixed title, no `detail`, and logs the exception. This is the one in [Blouppy Starter](https://starter.blouppy.com/):
+**`detail` should only carry a message you wrote.** A `NotFoundException("Workspace", 12)` that you declare has a message meant for the caller. An `NpgsqlException` or a third-party SDK's exception has a message meant for you: a table name, a connection string fragment, an internal URL. So the last handler in the chain writes a fixed title, no `detail`, and logs the exception. This is the one in [Blouppy Starter](https://starter.blouppy.com/):
 
 ```csharp
 internal sealed class UnhandledExceptionHandler(
@@ -98,7 +98,7 @@ problem.Extensions["resetsAt"] = resetsAt;
 
 None of these refusals is a `429`, on purpose: a client or a proxy reads `429` as "retry shortly", and a monthly limit is not that. The `title` is English and for developers. The `code` is the contract, and the client translates it.
 
-Validation does not throw at all. A write service returns a `ValidationResult<T>` whose errors are a field-to-messages dictionary, and the controller answers a `ValidationProblemDetails` with it. An invalid input is an expected outcome, not an exception.
+Validation does not throw at all. A write service returns a `ValidationResult<T>` whose errors are a field-to-messages dictionary, and the controller answers a `ValidationProblemDetails` with it.
 
 
 ## Reading the code in Angular
@@ -111,7 +111,7 @@ const failure = (problem?.code ? FAILURES[problem.code] : undefined) ?? 'failed'
 
 `AiErrorCode` is a union of the server's codes and `FAILURES` is a `Record<AiErrorCode, ...>`, so the compiler asks for a mapping of every code. An unknown code, from a newer server, falls back to `'failed'`.
 
-Codes are a contract. Once a client maps `ai.personalLimitReached`, renaming it is a breaking change, and nothing but review checks that the C# table and the TypeScript union agree. Keep them few and namespaced.
+Once a client maps `ai.personalLimitReached`, renaming it is a breaking change, and nothing but review checks that the C# table and the TypeScript union agree. Keep them few and namespaced.
 
 For an internal API with one client, the three registrations alone already give every error the RFC shape, a `traceId` and no stack trace, with no handler at all. Add handlers when a domain exception deserves a status other than `500`, and codes when one status covers outcomes the client treats differently.
 

@@ -103,7 +103,7 @@ private async load(): Promise<PagefindModule | null> {
 }
 ```
 
-The index costs nothing until the reader opens search. There is no server and no third-party account. The one gap is development: the index only exists after a full build, so search fails quietly under `ng serve`.
+The index costs nothing until the reader opens search. There is no server and no third-party account. In development, though, the index only exists after a full build, so search fails quietly under `ng serve`.
 
 
 ## Angular or a generator?

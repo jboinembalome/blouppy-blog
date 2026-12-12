@@ -123,7 +123,7 @@ Tailwind 4 uses native [cascade layers](https://developer.mozilla.org/docs/Web/C
 ```
 
 ## 8. `transform` no longer lifts an element
-This one broke a feature. The search dialog has a full-screen backdrop (`fixed inset-0`), then a panel with the classes `transform scale-100`. In v3, `transform` set a real `transform` value, which creates a [stacking context](https://developer.mozilla.org/docs/Web/CSS/CSS_positioned_layout/Stacking_context) and painted the panel above the backdrop. In v4, scaling uses the [individual `scale` property](https://tailwindcss.com/docs/upgrade-guide#individual-transform-properties) and `transform` alone resolves to nothing: the backdrop covered the panel and caught every click. No screenshot of a page at rest shows it. A browser test that clicks a search result does. The fix is one class:
+This one broke a feature. The search dialog has a full-screen backdrop (`fixed inset-0`), then a panel with the classes `transform scale-100`. In v3, `transform` set a real `transform` value, which creates a [stacking context](https://developer.mozilla.org/docs/Web/CSS/CSS_positioned_layout/Stacking_context) and painted the panel above the backdrop. In v4, scaling uses the [individual `scale` property](https://tailwindcss.com/docs/upgrade-guide#individual-transform-properties) and `transform` alone resolves to nothing: the backdrop covered the panel and caught every click. A screenshot of a page at rest does not show it, but a browser test that clicks a search result does. The fix is one class:
 
 ```tsx
 <Dialog.Panel className="relative mx-auto max-w-xl transform ...">
@@ -151,7 +151,7 @@ After these fixes, the 60 page screenshots, the open dialog, the menus, keyboard
 
 
 ## Conclusion
-The upgrade tool takes care of renames. What it cannot know is how your pages relied on v3's defaults: inherited line heights, a margin that a more specific selector used to override, a stacking context created as a side effect. Half of the differences we hit are in the guide and half are not. Measuring before and after is what makes the difference between "it looks fine" and "it is the same".
+The upgrade tool takes care of renames. What it cannot know is how your pages relied on v3's defaults: inherited line heights, a margin that a more specific selector used to override, a stacking context created as a side effect. Half of the differences we hit are in the guide and half are not. Only measuring before and after showed that the site was the same.
 
 
 ## References

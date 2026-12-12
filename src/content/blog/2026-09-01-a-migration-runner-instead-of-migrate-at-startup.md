@@ -186,7 +186,7 @@ public void ShouldRun_ProductionWithDefaults_ReturnsFalse()
 }
 ```
 
-> **_Note:_**  Skipping is not failing: when the guard says no, the runner logs a warning and exits **0**. That is intended, but it means the [environment name](https://learn.microsoft.com/aspnet/core/fundamentals/environments) has to be right, as the Aspire wiring shows.
+> **_Note:_**  When the guard says no, the runner logs a warning and exits **0**, as if it had succeeded. That is intended, but it means the [environment name](https://learn.microsoft.com/aspnet/core/fundamentals/environments) has to be right, as the Aspire wiring shows.
 
 
 ## Wiring it into Aspire
@@ -210,7 +210,7 @@ if (migrations is not null)
 
 - `WaitForCompletion(migrations)` holds the API, the identity host and the gateway until the runner has exited successfully. On a non-zero exit, they never start.
 - The runner is left out of a Production graph entirely, a second guard independent of `AllowInProduction`.
-- `DOTNET_ENVIRONMENT` is the subtle line. A worker reads `DOTNET_ENVIRONMENT`, while Aspire hands a project `ASPNETCORE_ENVIRONMENT`. Without it, the runner comes up as Production, its guard skips everything, it exits 0, and every other resource starts against a database nobody migrated.
+- `DOTNET_ENVIRONMENT` is needed because a worker reads `DOTNET_ENVIRONMENT`, while Aspire hands a project `ASPNETCORE_ENVIRONMENT`. Without it, the runner comes up as Production, its guard skips everything, it exits 0, and every other resource starts against a database nobody migrated.
 
 
 ## Wiring it into Docker Compose
@@ -258,7 +258,7 @@ Development seeds and everything else does not; `Seed:Enabled` overrides it in e
 
 The cost is one more project that references every context's assembly, and one more deployment step. In return, Aspire's `WaitForCompletion` and Compose's `service_completed_successfully` do the gating, and two independent guards keep Production from changing by accident.
 
-This is how migrations are applied in [Blouppy Starter](https://starter.blouppy.com/). The [migration runner's documentation](https://docs.starter.blouppy.com/choices/migration-runner/) explains the trade-offs.
+The runner above is the one [Blouppy Starter](https://starter.blouppy.com/) ships, and the [migration runner's documentation](https://docs.starter.blouppy.com/choices/migration-runner/) explains the trade-offs.
 
 
 ## References

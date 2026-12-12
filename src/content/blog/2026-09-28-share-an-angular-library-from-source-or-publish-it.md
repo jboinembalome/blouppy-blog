@@ -30,7 +30,7 @@ The first is a monorepo choice. The second is the only one that works across rep
 
 
 ## Sharing from source
-Three small files make it work. An npm workspace at the root links the library into `node_modules`. The library gets a `package.json` of its own. And each app maps the import to the source:
+An npm workspace at the root links the library into `node_modules`, the library gets a `package.json` of its own, and each app maps the import to the source:
 
 ```json
 // package.json, at the root
@@ -96,7 +96,7 @@ steps:
 
 `--provenance` records which repository, commit and workflow built the package, so a consumer can check where it came from. With npm's trusted publishing, the workflow publishes through that same OpenID Connect token, with no long-lived secret to store.
 
-Publishing costs a build before every use: checking a component in an app means building and installing the library first. Version skew is the point, and the cost. Each app moves when it is ready, which means old versions in the wild, a changelog, deprecations before removals and backported fixes. And each consumer has its own lockfile, so two apps can end up on two CDK versions. What it gives in return is reach: any repository, any team, consumers we do not know.
+Publishing costs a build before every use: checking a component in an app means building and installing the library first. Version skew is both the reason to publish and its main cost. Each app moves when it is ready, which means old versions in the wild, a changelog, deprecations before removals and backported fixes. And each consumer has its own lockfile, so two apps can end up on two CDK versions. What it gives in return is reach: any repository, any team, consumers we do not know.
 
 
 ## Which one to choose

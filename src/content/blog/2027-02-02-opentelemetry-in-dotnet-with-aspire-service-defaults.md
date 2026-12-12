@@ -53,7 +53,7 @@ builder.AddOpenTelemetryExporters();
 
 Logs go through an OpenTelemetry logger provider, so every line written inside a request carries its trace id. Metrics come from ASP.NET Core, `HttpClient`, the runtime and every meter listed with `AddMeter`. Traces come from ASP.NET Core, `HttpClient` and every source listed with `AddSource`.
 
-The lists are the important part. Libraries create sources and meters whether or not anyone listens. OpenTelemetry subscribes **only to the names we give it**, so an unlisted one exports nothing. Wolverine names its meter after the service, hence the wildcard. MailKit's names come from its own `Telemetry` class.
+Libraries create sources and meters whether or not anyone listens. OpenTelemetry subscribes **only to the names we give it**, so an unlisted one exports nothing. Wolverine names its meter after the service, hence the wildcard. MailKit's names come from its own `Telemetry` class.
 
 `AddOpenTelemetryExporters` adds one OTLP exporter for the three signals, and only when `OTEL_EXPORTER_OTLP_ENDPOINT` is set. Without it, the host logs to the console and nothing else changes. That is what lets the same binary run under Aspire, in a test and in a container.
 
@@ -98,7 +98,7 @@ Keep metric tags bounded. `outcome` has two values. A user id as a tag creates o
 
 
 ## A meter nobody listened to
-The Starter fell into the list trap once. The identity host counts sign-ins and consents (`tokenservice.user_login`, `tokenservice.consent`) on a meter named after its assembly. At first, no `AddMeter` named it: the counters were incremented and never exported. Nothing failed, which was the problem. The fix is the `AddMeter(builder.Environment.ApplicationName)` line above, the twin of the `AddSource` line the template already had. Check each custom name in the dashboard once.
+The Starter fell into the list trap once. The identity host counts sign-ins and consents (`tokenservice.user_login`, `tokenservice.consent`) on a meter named after its assembly. At first, no `AddMeter` named it: the counters were incremented and never exported. Nothing failed, so nothing drew attention to it. The fix is the `AddMeter(builder.Environment.ApplicationName)` line above, the twin of the `AddSource` line the template already had. Check each custom name in the dashboard once.
 
 
 ## Exporting in production

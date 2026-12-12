@@ -76,7 +76,7 @@ A log is a copy of data sent to a place with other access rules and a longer lif
 - **Request and response bodies**: they hold whatever users typed.
 - **Third-party exception messages**, which often embed one of the above.
 
-The last one is the subtle one. The Starter's Anthropic adapter logs a failed call by type and status only:
+The Starter's Anthropic adapter logs a failed call by type and status only:
 
 ```csharp
 // The type and the status only: the SDK's message carries the response body.
@@ -90,7 +90,7 @@ It does not keep the SDK's exception as an inner one either: a provider may echo
 
 The Starter once had the trap in its own unhandled-exception handler: it logged `{Message}` with `exception.Message`, then the exception. That wrote the message twice, and with it whatever user input it quoted, as a structured field. It now logs the exception under a constant message.
 
-Rules like these decay unless a test holds them. The Starter's tests plug a capturing logger provider and assert what never reached it: one makes the provider echo the key in its error body and checks that no entry contains it. When personal data really must be logged, `Microsoft.Extensions.Compliance.Redaction` adds [redaction](https://learn.microsoft.com/dotnet/core/extensions/data-redaction) to `ILogger`. Not passing the value at all is simpler.
+The Starter holds these rules with tests that plug a capturing logger provider and assert what never reached it: one makes the provider echo the key in its error body and checks that no entry contains it. When personal data really must be logged, `Microsoft.Extensions.Compliance.Redaction` adds [redaction](https://learn.microsoft.com/dotnet/core/extensions/data-redaction) to `ILogger`. Not passing the value at all is simpler.
 
 
 ## Serilog or plain ILogger

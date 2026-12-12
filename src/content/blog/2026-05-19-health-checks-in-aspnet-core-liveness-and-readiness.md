@@ -50,9 +50,9 @@ app.MapHealthChecks("/alive", new HealthCheckOptions
 
 
 ## Liveness never looks outside the process
-This is the rule that prevents restart loops. If PostgreSQL is down, restarting the API does not bring it back. It only adds a cold start, a burst of reconnections when the database returns, and, in Kubernetes, a growing back-off.
+If PostgreSQL is down, restarting the API does not bring it back. It only adds a cold start, a burst of reconnections when the database returns, and, in Kubernetes, a growing back-off.
 
-So `/alive` runs one check, `self`, which always returns `Healthy`. The check proves nothing; the request does. The probe goes through Kestrel, the middleware and the routing, so a process that cannot answer an HTTP request in time fails it. That is exactly the fault a restart fixes.
+So `/alive` runs one check, `self`, which always returns `Healthy`. The probe still tests something, because it goes through Kestrel, the middleware and the routing, so a process that cannot answer an HTTP request in time fails it. That is exactly the fault a restart fixes.
 
 Readiness runs everything. A host whose database is unreachable answers `503` on `/health`, the load balancer takes it out of rotation, and it comes back by itself when the database does.
 
@@ -60,7 +60,7 @@ Readiness runs everything. A host whose database is unreachable answers `503` on
 ## Which dependencies count
 For each dependency, ask: *if it is down, should this host stop receiving traffic?*
 
-[Blouppy Starter](https://starter.blouppy.com/) answers it adapter by adapter. Each database context gets a check from Aspire's PostgreSQL integration. The messaging adapter adds a RabbitMQ check: a host that cannot reach the broker publishes into its outbox and consumes nothing. The Redis cache is the deliberate exception. It is an optimization, so its registration sets `DisableHealthChecks = true`: a slower answer beats no answer.
+[Blouppy Starter](https://starter.blouppy.com/) answers it adapter by adapter. Each database context gets a check from Aspire's PostgreSQL integration. The messaging adapter adds a RabbitMQ check: a host that cannot reach the broker publishes into its outbox and consumes nothing. The Redis cache is the deliberate exception. It is an optimization, so its registration sets `DisableHealthChecks = true`: without Redis, the host still answers, only more slowly.
 
 The same reasoning applies to an e-mail server or a payment provider. A check for each makes the host leave rotation for an outage that affects one feature. Report those as `Degraded`, which still answers `200`, or leave them out.
 

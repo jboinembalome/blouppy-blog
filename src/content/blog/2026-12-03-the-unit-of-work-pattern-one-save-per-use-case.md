@@ -44,7 +44,7 @@ public interface IUnitOfWork
 
 There is no `RegisterNew`: the change tracker does that through the repositories. `DiscardChanges` clears the tracker, so a failure can be recorded without what the failed work left half done. Two more overloads of `CommitAsync` run extra work inside the same transaction; we will meet one below.
 
-The port gives two more things. A commit becomes a word in the code: we can search for it, and see that it is called once per use case. And repositories never save. They stage changes, and whoever owns the use case decides whether they are written.
+With the port, a commit also becomes a word in the code: we can search for it, and see that it is called once per use case. And repositories never save. They stage changes, and whoever owns the use case decides whether they are written.
 
 
 ## The service stages, the controller commits
@@ -69,7 +69,7 @@ A refused request commits nothing, so it writes nothing. Outside HTTP, an integr
 
 
 ## Inside the commit
-The implementation is short. Simplified:
+Here is the implementation, simplified:
 
 ```csharp
 public async Task CommitAsync(CancellationToken cancellationToken = default)
@@ -108,7 +108,7 @@ That works only because both contexts point at the same PostgreSQL database: a t
 ## When not to bother
 The port earns its place when the code that commits must not know EF Core, and when the commit coordinates something: interceptors, an outbox, a second context. Without those, it is an extra name for `SaveChangesAsync`. An endpoint that injects the `DbContext`, changes an entity and saves already uses a unit of work, transaction included.
 
-The port has a cost too. The commit lives far from the changes, in the controller, so a reader must know the convention to see where data is written. And since interceptors do most of the work, one `CommitAsync` line can run handlers we did not write.
+With the port, though, the commit lives far from the changes, in the controller, so a reader must know the convention to see where data is written. And since interceptors do most of the work, one `CommitAsync` line can run handlers we did not write.
 
 
 ## References

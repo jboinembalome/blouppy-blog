@@ -102,7 +102,7 @@ So the repositories themselves are tested on PostgreSQL, started by Testcontaine
 ## When DbContext directly is enough
 A specific repository costs an interface, an implementation, a registration and integration tests per aggregate. A new query means editing three files instead of one. That cost is not always paid back.
 
-In a small CRUD API, an endpoint loads a row, copies fields and saves. There is no domain to protect, and a `DbContext` injected into a thin service is simpler. In vertical slices, the query is the feature, and a shared repository adds distance. Reporting screens read and enforce nothing, so a projection over `DbContext` is the shortest path. And a repository that also exposes `IQueryable<T>` "just for this case" has all the costs and none of the benefits.
+In a small CRUD API, an endpoint loads a row, copies fields and saves. There is no domain to protect, and a `DbContext` injected into a thin service is simpler. In vertical slices, the query is the feature, and a shared repository adds distance. Reporting screens read and enforce nothing, so a projection over `DbContext` is the shortest path. And a repository that also exposes `IQueryable<T>` "just for this case" pays every cost of a repository and still hands the query to the caller.
 
 The repository earns its place when there is a domain model with invariants worth protecting, several domains on one database, or a rule that the domain must not see EF Core.
 

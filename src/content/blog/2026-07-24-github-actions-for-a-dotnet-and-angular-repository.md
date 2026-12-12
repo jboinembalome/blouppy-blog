@@ -22,7 +22,7 @@ A repository that holds an ASP.NET Core back end and several Angular apps has a 
 
 
 ## The trap of one workflow per app
-The obvious layout gives each app its own workflow with a `paths` filter on its trigger. GitHub does the filtering, and it is simple. The trap comes with branch protection. A workflow filtered out by `paths` does not run at all, so its check never reports. If that check is required, the pull request shows "Expected — Waiting for status to be reported" and cannot be merged.
+The obvious layout gives each app its own workflow with a `paths` filter on its trigger. GitHub does the filtering, and it is simple. It breaks with branch protection, because a workflow filtered out by `paths` does not run at all, so its check never reports. If that check is required, the pull request shows "Expected — Waiting for status to be reported" and cannot be merged.
 
 The other layout is one workflow whose first job decides what changed, and whose other jobs run or skip on its answer. A job skipped by its `if` condition does report a status, and GitHub counts a skipped job as passing a required check.
 
@@ -85,7 +85,7 @@ The Starter requires one check, `CI`, from a final job that depends on all the o
           exit 1
 ```
 
-`if: always()` makes it run whatever happened upstream. `needs.*.result` holds `success`, `failure`, `cancelled` or `skipped` for each dependency, and the step fails on the first two. A skipped job is fine; a failed `changes` job is not. The one rule to remember: a new job goes in that `needs` list, or its failure never reaches the required check.
+`if: always()` makes it run whatever happened upstream. `needs.*.result` holds `success`, `failure`, `cancelled` or `skipped` for each dependency, and the step fails on the first two. A new job must therefore go in that `needs` list, or its failure never reaches the required check.
 
 
 ## Caches and cancelled runs
@@ -129,7 +129,7 @@ jobs:
 
 `labeled` starts the run when the label is added, and `synchronize` reruns it on each push while it stays on. The second half of the condition stops other labels from starting it again. This workflow is not a required check: as one, it would block every pull request without the label.
 
-[actions/labeler](https://github.com/actions/labeler) adds labels from the changed paths, and it can add `e2e 🧪` to a change under `e2e/`. There is a catch. Events caused by the `GITHUB_TOKEN` start no new workflow run, so that label does not fire `e2e.yml` at once. The suite first runs on the next push, when `synchronize` finds the label there. A person adding the label by hand starts it immediately.
+[actions/labeler](https://github.com/actions/labeler) adds labels from the changed paths, and it can add `e2e 🧪` to a change under `e2e/`. However, events caused by the `GITHUB_TOKEN` start no new workflow run, so that label does not fire `e2e.yml` at once. The suite first runs on the next push, when `synchronize` finds the label there. A person adding the label by hand starts it immediately.
 
 
 ## When not to bother

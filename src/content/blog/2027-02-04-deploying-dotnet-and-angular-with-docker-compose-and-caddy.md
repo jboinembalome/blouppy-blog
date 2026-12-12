@@ -47,7 +47,7 @@ The application's name goes to the gateway, which serves the SPA and holds the b
 
 Caddy sets `X-Forwarded-Proto`, and `X-Forwarded-For` to a single address. The hosts must believe those headers from Caddy alone. Each one reads the network's subnet from `ForwardedHeaders__TrustedNetworks__0` and configures ASP.NET Core's [forwarded headers](https://learn.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer) with it. Without that, every request looks like plain HTTP from `172.30.0.x`, and the sign-in's redirect URIs are wrong.
 
-Two more details matter. Caddy has no `depends_on` on the hosts: it starts at once and answers 502 for a host that is not up yet, instead of keeping the others offline. And its `caddy-data` volume keeps the certificates, so a restart does not hit Let's Encrypt's rate limits.
+Caddy has no `depends_on` on the hosts: it starts at once and answers 502 for a host that is not up yet, instead of keeping the others offline. And its `caddy-data` volume keeps the certificates, so a restart does not hit Let's Encrypt's rate limits.
 
 
 ## One Dockerfile for every .NET host
@@ -116,7 +116,7 @@ Every .NET service has `env_file: .env`, so the whole file reaches every host. A
 
 The repository ships `.env.example` with every setting documented, and the deployment starts by copying it and running `chmod 600 .env`. That is a reasonable floor for one server, not a vault. A team that needs rotation or an audit trail moves the secrets to a secret manager.
 
-A volume is not a backup. `deploy/backup.sh` runs `pg_dump --format=custom` through `docker compose exec` and keeps fourteen days of dumps. Run it nightly from cron and before every upgrade. Then copy the dumps off the server, keep the Data Protection certificate next to them (without it, a restored database cannot decrypt its own keys), and try a restore once, before the day it is needed.
+Backups need more than the PostgreSQL volume. `deploy/backup.sh` runs `pg_dump --format=custom` through `docker compose exec` and keeps fourteen days of dumps. Run it nightly from cron and before every upgrade. Then copy the dumps off the server, keep the Data Protection certificate next to them (without it, a restored database cannot decrypt its own keys), and try a restore once, before the day it is needed.
 
 The same stack runs on a laptop too. `docker-compose.local.yml`, layered over the main file, serves it on `*.localhost` with a local certificate authority.
 

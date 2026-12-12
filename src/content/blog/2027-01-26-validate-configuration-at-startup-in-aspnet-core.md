@@ -48,7 +48,7 @@ builder.Services
     .ValidateOnStart();
 ```
 
-`BindConfiguration` binds the `Smtp` section. `ValidateDataAnnotations` checks the attributes. `ValidateOnStart` is the line that matters: since .NET 8, `Host.StartAsync` calls `IStartupValidator.Validate()` before it starts the hosted services. An invalid section stops the process with an `OptionsValidationException` that lists every failure.
+`BindConfiguration` binds the `Smtp` section. `ValidateDataAnnotations` checks the attributes. `ValidateOnStart` moves the check to startup: since .NET 8, `Host.StartAsync` calls `IStartupValidator.Validate()` before it starts the hosted services. An invalid section stops the process with an `OptionsValidationException` that lists every failure.
 
 Without `ValidateOnStart`, the same validators still run, but only when something first reads `IOptions<SmtpOptions>.Value`. That is the hour-later failure again.
 
@@ -56,7 +56,7 @@ Since .NET 8, `[OptionsValidator]` on an empty `partial` class lets a source gen
 
 
 ## Rules between fields
-Attributes check one property at a time. Real configuration has rules between properties: two settings that go together, a value required only when another one is set. That is the job of `IValidateOptions<T>`:
+Attributes check one property at a time. Real configuration has rules between properties: two settings that go together, a value required only when another one is set. `IValidateOptions<T>` checks those:
 
 ```csharp
 internal sealed class SmtpOptionsValidator : IValidateOptions<SmtpOptions>
@@ -91,7 +91,7 @@ Three habits make a validator useful:
 - **Name the configuration key**, as `Smtp:Username` above. It tells an operator which environment variable to set.
 - **Never print a secret.** The message says the two must go together, never what they are.
 
-`TryAddEnumerable` matters too. `AddSingleton` adds a second descriptor on every call, and a validator registered twice runs twice.
+The registration uses `TryAddEnumerable` because `AddSingleton` adds a second descriptor on every call, and a validator registered twice runs twice.
 
 In [Blouppy Starter](https://starter.blouppy.com/), almost every rule is of this kind, so the validators are hand-written and no options class carries attributes. `AiOptionsValidator` checks that every AI feature names a model and that every model has a credit rate. A model without one would be priced at zero, so the host refuses to start rather than give away calls on the platform's key. A unit test does not need a host for this: it builds a service provider from an in-memory configuration and calls `IStartupValidator.Validate()` itself.
 
@@ -99,7 +99,7 @@ In [Blouppy Starter](https://starter.blouppy.com/), almost every rule is of this
 ## Which interface to inject
 `IOptions<T>` is a singleton built once. It is the right default for settings that only change with a deployment, and it is what the Starter's services inject. `IOptionsSnapshot<T>` is scoped and rebuilt for every request. `IOptionsMonitor<T>` is a singleton that sees reloads and serves **named options**, which is why ASP.NET Core's authentication handlers take it.
 
-Live reload has a cost worth knowing. `ValidateOnStart` checks the values the host starts with. A value reloaded later is validated when it is next built, so an invalid one throws there, inside a request.
+`ValidateOnStart` checks the values the host starts with. A value reloaded later is validated when it is next built, so an invalid one throws there, inside a request.
 
 
 ## Fail fast, or switch the integration off

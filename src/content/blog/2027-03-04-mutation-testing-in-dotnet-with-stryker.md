@@ -87,7 +87,7 @@ So the HTML report, which shows every mutant on its line, is read survivor by su
 
 
 ## Only what changed
-A full run is too slow for every pull request on a large solution. The `since` option mutates only the files that changed against a branch. On a branch changing `QuietHours.cs` only, Stryker tested 17 mutants instead of 37. One trap: a change to a non-C# file of the test project makes it test everything. In our first try, `bin/` and `obj/` were not ignored by git, so they counted as changes and the filter selected all 37.
+A full run is too slow for every pull request on a large solution. The `since` option mutates only the files that changed against a branch. On a branch changing `QuietHours.cs` only, Stryker tested 17 mutants instead of 37. A change to a non-C# file of the test project makes it test everything. In our first try, `bin/` and `obj/` were not ignored by git, so they counted as changes and the filter selected all 37.
 
 
 ## Where it pays

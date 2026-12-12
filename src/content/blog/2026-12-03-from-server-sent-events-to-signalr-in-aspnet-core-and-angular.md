@@ -36,7 +36,7 @@ The rule stays, and so does most of the code. A domain still publishes through `
 | Local connections | a registry of bounded channels | SignalR groups, one per topic |
 | An expired access token | the stream outlives it | the hub closes the connection |
 
-Two costs come with it. The browser needs the `@microsoft/signalr` client, and a connection is no longer one request: the negotiation and the transport must reach the same server, which matters once the API runs on several replicas.
+The browser now needs the `@microsoft/signalr` client, and a connection is no longer one request: the negotiation and the transport must reach the same server, which matters once the API runs on several replicas.
 
 
 ## One hub, groups as topics
@@ -148,7 +148,7 @@ internal sealed class SignalRServerEventDelivery(
 }
 ```
 
-The adapter never references SignalR, and nothing references the hub but the API. Keeping the bus rather than adding a backplane has three reasons:
+The adapter never references SignalR, and nothing references the hub but the API. We kept the bus rather than adding a backplane:
 
 - **The outbox.** The publish goes through the transactional outbox, so a signal never announces a row that is not committed yet. A backplane is called from inside the use case, outside any outbox.
 - **No new hard dependency.** Redis is a cache here: when it is down, reads go to the database. A backplane cannot degrade that way.
@@ -175,7 +175,7 @@ public static class ServerEventsHubRoute
 }
 ```
 
-The exemption is covered three ways:
+Other defences cover the exemption:
 
 - The session cookie is `SameSite=Strict`, so a page on another site cannot make the browser send it, including on a WebSocket handshake.
 - **CORS does not apply to a WebSocket handshake**, so the gateway refuses a request to `/hubs/events` whose `Origin` is not its own. That is the check a [cross-site WebSocket hijacking](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets) would otherwise slip past:
@@ -192,7 +192,7 @@ The Content Security Policy keeps `connect-src 'self'`. [CSP Level 3](https://de
 ## A token that expires under a live connection
 A WebSocket is authenticated once, at the upgrade, and the old stream happily outlived the access token it was opened with. With `CloseOnAuthenticationExpiration`, SignalR closes the connection when that token expires. The client reconnects through the gateway, which refreshes the token, and follows its topics again: each `follow` is asked of its authorizer anew, so someone removed from an organization stops hearing it at the latest one token lifetime later.
 
-If the session itself is gone, the gateway answers the negotiation with a 401, and the client must stop trying. That is the part of the client with a trap in it.
+If the session itself is gone, the gateway answers the negotiation with a 401, and the client must stop trying.
 
 
 ## In Angular: the same service, a different engine
@@ -200,7 +200,7 @@ If the session itself is gone, the gateway answers the negotiation with a 401, a
 
 **The client library is loaded on the first listener.** Imported eagerly, `@microsoft/signalr` took the application's initial bundle from 813 kB to 868 kB, past its 850 kB budget. A dynamic `import('@microsoft/signalr')` in the function that builds the connection puts it in its own chunk, and a signed-out page never loads it. The service imports only types from the library, and compares the connection's state to `'Connected'` rather than to the enum's value, so nothing pulls it back in.
 
-**Following is a call, not a reconnect.** `follow` is counted per caller and invokes `follow` on the hub when the first caller asks. After every reconnection, the service follows each topic again, then tells its listeners they may have missed something:
+**Following is a hub call.** `follow` is counted per caller and invokes `follow` on the hub when the first caller asks. After every reconnection, the service follows each topic again, then tells its listeners they may have missed something:
 
 ```typescript
 /** Up for the first time, or again: follows every topic, then says so. */
@@ -225,7 +225,7 @@ private async onConnected(): Promise<void> {
 
 A topic the hub answers `false` for is forgotten, since asking again on every reconnect would only be refused again. A `follow` lost with a dropping connection is kept and sent again on the next one.
 
-**It reconnects forever, except on a 401.** The automatic reconnection waits 0, 2, 5, 10, then 30 seconds between attempts and never gives up, because a connection that comes back late costs nothing but a re-read. A failed first start, and a connection the server closed (an expired token), are retried by the service on the same schedule, since SignalR's automatic reconnection only covers a transport that dropped. A 401 means the session is gone, and here is the trap: **SignalR does not report a 401 the same way everywhere.** During a reconnection, the retry reason is an `HttpError` carrying `statusCode`. At negotiation, the library catches that `HttpError` and rejects with a `FailedToNegotiateWithServerError` that keeps only the message. An `instanceof HttpError` check misses that path, and the client keeps knocking at a closed door every thirty seconds. So the service reads both forms:
+**It reconnects forever, except on a 401.** The automatic reconnection waits 0, 2, 5, 10, then 30 seconds between attempts and never gives up, because a connection that comes back late costs nothing but a re-read. A failed first start, and a connection the server closed (an expired token), are retried by the service on the same schedule, since SignalR's automatic reconnection only covers a transport that dropped. A 401 means the session is gone, but **SignalR does not report a 401 the same way everywhere.** During a reconnection, the retry reason is an `HttpError` carrying `statusCode`. At negotiation, the library catches that `HttpError` and rejects with a `FailedToNegotiateWithServerError` that keeps only the message. An `instanceof HttpError` check misses that path, and the client keeps knocking at a closed door every thirty seconds. So the service reads both forms:
 
 ```typescript
 /**
@@ -282,7 +282,7 @@ return new HubConnectionBuilder()
 ## Conclusion
 SignalR replaced the parts of the server-sent events stream that were plumbing: the wire format, the connection registry, the reconnection, and a stream that reopened for every new topic. The parts that were design stayed: a frame only says that something changed, a topic is opaque to the transport, one authorizer per kind fails closed, and the bus carries every signal to every replica after the commit. A few details decide whether it holds in production: a refusal that is an answer rather than an exception, a token that cannot outlive its session, a 401 recognized in both of its forms, and affinity on the hub's route before the API gets a second replica.
 
-This is how real-time updates work in [Blouppy Starter](https://starter.blouppy.com/) today. The [real-time page of its documentation](https://docs.starter.blouppy.com/architecture/real-time/) summarizes the design.
+[Blouppy Starter](https://starter.blouppy.com/) runs its real-time updates on this hub today, and the [real-time page of its documentation](https://docs.starter.blouppy.com/architecture/real-time/) summarizes the design.
 
 ## References
 - [Introduction to ASP.NET Core SignalR (Microsoft Learn)](https://learn.microsoft.com/aspnet/core/signalr/introduction) — hubs, transports and their fallback order.

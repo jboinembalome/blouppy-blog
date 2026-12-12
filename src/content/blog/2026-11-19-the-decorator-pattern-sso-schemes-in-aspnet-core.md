@@ -20,7 +20,7 @@ tags:
 
 Sooner or later, a service has to behave a little differently, and the service is not ours. It comes from ASP.NET Core or a NuGet package. We cannot edit it, a subclass ties us to one concrete class, and a copy is a fork to maintain.
 
-ASP.NET Core authentication is a good example. Its schemes are registered at startup, once, by name. A B2B SaaS where each organization brings its own OpenID Connect provider needs a scheme per organization, added any day, without a restart. The framework has no extension point for that. It does have an interface, `IAuthenticationSchemeProvider`, and an interface is all the Decorator pattern needs.
+ASP.NET Core authentication is a good example. Its schemes are registered at startup, once, by name. A B2B SaaS where each organization brings its own OpenID Connect provider needs a scheme per organization, added any day, without a restart. The framework has no extension point for that. It does have an interface, `IAuthenticationSchemeProvider`, which is enough for the Decorator pattern.
 
 
 ## The shape
@@ -119,13 +119,13 @@ Keeping the inner descriptor means the decorator wraps whatever was registered: 
 ## The decorator we already use
 Every `HttpClient` from `IHttpClientFactory` goes through a chain of `DelegatingHandler`s. Each one wraps the next handler, may change the request, and calls `base.SendAsync`. The resilience handler and service discovery that Aspire adds to every client are decorators of that kind.
 
-Being able to take a wrapper off matters as much. The Starter clears them from the SSO back-channel client. Retries would multiply every call to an issuer an administrator typed, and service discovery would resolve that host against the deployment's own services.
+The Starter also takes these wrappers off the SSO back-channel client. Retries would multiply every call to an issuer an administrator typed, and service discovery would resolve that host against the deployment's own services.
 
 
 ## When not to use it
 Inheritance could override `GetSchemeAsync` too, but it would replace the registered provider instead of wrapping it. Middleware wraps the request pipeline, far from the call that asks for a scheme by name. A decorator is the tool when the change belongs to one service, wherever it is called from.
 
-It has a cost. With several decorators, the order of registration decides the behaviour, and it is easy to change by accident. Every member must be forwarded: `SsoSchemeProvider` adds behaviour to one method and forwards the rest. And if we own the class, an `if` in the method is simpler than a wrapper.
+With several decorators, the order of registration decides the behaviour, and it is easy to change by accident. Every member must be forwarded: `SsoSchemeProvider` adds behaviour to one method and forwards the rest. And if we own the class, an `if` in the method is simpler than a wrapper.
 
 
 ## References
