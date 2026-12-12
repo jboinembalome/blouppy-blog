@@ -57,7 +57,7 @@ builder.Services.AddAuthorization(options =>
         .AddRequirements(new MinimumAgeRequirement(18))));
 ```
 
-The semantics are the part to remember. Inside a policy, requirements combine with **AND**. For one requirement, handlers combine with **OR**: one `Succeed` is enough. A handler that does nothing means *"I cannot say yes"*. `context.Fail()` means *"no, whatever the others say"*, and is rarely what we want.
+Inside a policy, requirements combine with **AND**. For one requirement, handlers combine with **OR**: one `Succeed` is enough. A handler that does nothing means *"I cannot say yes"*. `context.Fail()` means *"no, whatever the others say"*, and is rarely what we want.
 
 Handlers are registered as `IAuthorizationHandler` and may take dependencies like any service.
 
@@ -134,11 +134,11 @@ The policy names are constants, so a typo is a compile error. The weak spot is t
 ## 403 or 404
 A check that loads the workspace first, then answers `404` when it is missing and `403` when it belongs to someone else, tells any caller which ids exist. With sequential ids, that is a listing of every customer's workspaces.
 
-Authorizing on the id before reading anything gives one answer for both cases. A workspace that does not exist has no membership. A workspace of another organization gives the caller no role in it. Both fail the requirement and both return `403`. Answering `404` for both is the other valid choice. What matters is that the two cases look the same.
+Authorizing on the id before reading anything gives one answer for both cases. A workspace that does not exist has no membership. A workspace of another organization gives the caller no role in it. Both fail the requirement and both return `403`. Answering `404` for both is the other valid choice, as long as the two cases look the same.
 
 
 ## Widen by scope, never by client
-When one API serves the browser and tokens for scripts, it is tempting to write `if (clientId == "cli")`. Each new client then needs its own branch. The Starter puts a scope in each policy instead. Any token passes `Read`, a write token also passes `Contribute`, and only the browser's scope passes `Manage`. A new kind of client is just a set of scopes.
+When one API serves the browser and tokens for scripts, it is tempting to write `if (clientId == "cli")`. Each new client then needs its own branch. The Starter puts a scope in each policy instead. Any token passes `Read`, a write token also passes `Contribute`, and only the browser's scope passes `Manage`. A new kind of client then needs only a set of scopes.
 
 
 ## Default and fallback policies

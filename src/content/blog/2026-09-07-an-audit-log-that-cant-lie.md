@@ -170,7 +170,7 @@ await unitOfWork.CommitAsync(cancellationToken);
 An outbox gives **at-least-once** delivery, so the recorder checks the message id first, and a unique index on `(SourceMessageId, OrganizationId)` refuses what two concurrent deliveries might still race to insert (see [idempotent message handlers](https://www.blouppy.com/blog/2026-08-20-idempotent-message-handlers-with-deterministic-ids/)). `occurredAt` is the **event's** time, so a late delivery still sorts where it happened.
 
 `AuditEntry` has no method that changes it: it is append-only by design.
-- **A person is never a label.** The actor is an id, resolved to a name at read time: a renamed person reads under their current name, and an erased account reads as *Deleted user*.
+- **The actor is an id**, resolved to a name at read time: a renamed person reads under their current name, and an erased account reads as *Deleted user*.
 - **A target that may disappear keeps a snapshot**, such as a deleted workspace's name, in `TargetLabel`.
 - **`Changes` is JSON**, `[{ "field", "from", "to" }]`, stored as [`jsonb`](https://www.npgsql.org/efcore/mapping/json.html) in PostgreSQL.
 
@@ -231,17 +231,17 @@ A new `IWebhooksService.TryRotateSecretAsync` keeps the build red until its auth
 
 
 ## Retention and purge
-Entries are kept 13 months (`AuditRules.RetentionInMonths`). Once a day, a Quartz.NET job marked `[DisallowConcurrentExecution]` calls `IAuditLogService.PurgeExpiredAsync`, which deletes the 5,000 oldest expired rows per statement with [`ExecuteDeleteAsync`](https://learn.microsoft.com/ef/core/saving/execute-insert-update-delete) until a batch comes back short: no giant `DELETE`. Being a write of a driving port, the purge has its own `AuditCoverage` row, `NotAudited(Retention)`.
+Entries are kept 13 months (`AuditRules.RetentionInMonths`). Once a day, a Quartz.NET job marked `[DisallowConcurrentExecution]` calls `IAuditLogService.PurgeExpiredAsync`, which deletes the 5,000 oldest expired rows per statement with [`ExecuteDeleteAsync`](https://learn.microsoft.com/ef/core/saving/execute-insert-update-delete) until a batch comes back short, instead of one large `DELETE`. Being a write of a driving port, the purge has its own `AuditCoverage` row, `NotAudited(Retention)`.
 
 
 ## The export is an entry too
-The CSV export uses stable codes as headers (`occurred_at`, `event_type`, ...), since customers import it into their tools, and every cell goes through a [CSV injection](https://owasp.org/www-community/attacks/CSV_Injection) guard, `CsvCells.Neutralize`. The controller calls `auditLogService.RecordExportAsync(...)` and commits **before** it streams the file, because "an export cut short has still taken the log out": the export publishes `AuditLogExportedIntegrationEvent` with the filters set. Reading the page is not recorded; taking the data away is.
+The CSV export uses stable codes as headers (`occurred_at`, `event_type`, ...), since customers import it into their tools, and every cell goes through a [CSV injection](https://owasp.org/www-community/attacks/CSV_Injection) guard, `CsvCells.Neutralize`. The controller calls `auditLogService.RecordExportAsync(...)` and commits **before** it streams the file, because "an export cut short has still taken the log out": the export publishes `AuditLogExportedIntegrationEvent` with the filters set. Reading the page, by contrast, records nothing.
 
 
 ## Conclusion
 Publishing facts through a transactional outbox, in the same transaction as the change, means an entry exists if and only if the change committed; capturing the actor at the change and keying the entry by message id keep it correct when the consumer runs later, or twice. An architecture test that lists every write and asks for a decision turns *"we forgot to audit it"* into a red build.
 
-This is how the organization's audit log is built in [Blouppy Starter](https://starter.blouppy.com/). The [audit log's documentation](https://docs.starter.blouppy.com/modules/audit-log/) describes what it records and what it leaves out.
+The [audit log's documentation](https://docs.starter.blouppy.com/modules/audit-log/) of [Blouppy Starter](https://starter.blouppy.com/) describes what the organization's audit log records and what it leaves out.
 
 
 ## References

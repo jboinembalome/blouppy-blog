@@ -85,7 +85,7 @@ overlayRef.attach(new TemplatePortal(this.uiAnchoredOverlay(), this._viewContain
 overlayRef.updatePosition();
 ```
 
-- **Push is the last resort**, and flexible dimensions stay off: a nudged panel is readable, a shrunk one is not.
+- **Push is the last resort**, and flexible dimensions stay off, so a panel that does not fit is moved into view rather than shrunk until it is unreadable.
 - **`hasBackdrop: false`.** Dismissal comes from `outsidePointerEvents()` instead, so the click that closes a panel still reaches whatever was clicked.
 - **`updatePosition()` right after `attach()`.** The CDK places the pane in `afterNextRender`; a listbox scrolling to its selected option before that once left a select's list at the top-left of the viewport.
 - **`Escape`**, read from `overlayRef.keydownEvents()`, stops propagation, so one press closes one layer: a select inside a modal must not take the modal down with it.
@@ -101,7 +101,7 @@ The tooltip was built first, to test this layer. The position vocabulary and the
 - **`AriaDescriber`**, called from an `effect()` that removes the description on cleanup, points `aria-describedby` at a hidden copy of the message that exists whether or not the tooltip is on screen; setting the attribute only while visible races the screen reader's announcement. The visible `ui-tooltip` is therefore `aria-hidden`.
 - **No tooltip on touch.** `onPointerEnter` returns early for a `touch` pointer: there is no hover, and the long press belongs to the browser. So what a tooltip says must be reachable another way, such as an icon button's `aria-label` (see the [WAI-ARIA tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)).
 - **Only a keyboard arrival shows it**, through the `keyboard` origin of [`FocusMonitor`](https://material.angular.dev/cdk/a11y/overview): a click also focuses a button.
-- **The delay is a constant** (`UI_TOOLTIP_DELAY`, 400 ms), not an input: twenty-eight tooltips each opening on their own schedule are twenty-eight decisions nobody made. Keyboard focus does not wait.
+- **The delay is a constant** (`UI_TOOLTIP_DELAY`, 400 ms), not an input, so all twenty-eight tooltips open on the same schedule. Keyboard focus does not wait.
 
 It closes on scroll (`createCloseScrollStrategy`), and its `Escape` listener deliberately does *not* stop propagation: a tooltip is not a layer, so the same press must still close the dialog around it.
 
@@ -178,9 +178,9 @@ The `@for` lives in the caller's template, so the rows are [projected content](h
 
 
 ## Conclusion
-The Angular CDK covers the hard behaviour: positioning, focus traps, `aria-describedby`, scroll strategies and the menu keyboard contract. It leaves us the decisions: which primitive fits which overlay, one surface and one position vocabulary for all, and when *not* to reuse our own abstraction. The tooltip skips the anchored directive because it is a description, not a control; the drawer skips the dialog service because it lives in the layout; and the menu skips both because `cdk/menu` already owns its overlay.
+The Angular CDK covers the hard behaviour: positioning, focus traps, `aria-describedby`, scroll strategies and the menu keyboard contract. It leaves us the decisions: which primitive fits which overlay, one surface and one position vocabulary for all, and when *not* to reuse our own abstraction. The tooltip skips the anchored directive because it never takes focus; the drawer skips the dialog service because it lives in the layout; and the menu skips both because `cdk/menu` already owns its overlay.
 
-This is how the overlays are built in [Blouppy Starter](https://starter.blouppy.com/).
+The code above is trimmed from the overlays of [Blouppy Starter](https://starter.blouppy.com/).
 
 
 ## References

@@ -206,7 +206,7 @@ export const test = base.extend<{ page: Page; consent: Consent }>({
 });
 ```
 
-The consent tests set it to `null` to meet the banner as a new reader would, and check what matters legally, not what the banner looks like:
+The consent tests set it to `null` to meet the banner as a new reader would, and check what matters legally, which is what loads and when:
 
 ```ts
 test.describe("cookie consent", () => {

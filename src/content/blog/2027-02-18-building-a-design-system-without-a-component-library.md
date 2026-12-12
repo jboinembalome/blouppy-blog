@@ -88,7 +88,7 @@ The boundary is written down. Something moves into the library when a second app
 
 `ui-user-avatar` is the typical case. The library's `ui-avatar` already chooses between an image and initials. The app's wrapper adds product knowledge: a user has a display name, the initials come from it, and the name is the accessible label. That keeps the library usable by the landing page and the docs site.
 
-The other rule is a negative one: **a missing primitive is added to `@blouppy/ui`, never pulled from a package**. The day someone installs a slider package, the app has two theming systems again.
+The app also follows a second rule: **a missing primitive is added to `@blouppy/ui`, never pulled from a package**. The day someone installs a slider package, the app has two theming systems again.
 
 
 ## Rules hold where a tool checks them
@@ -98,7 +98,7 @@ Code does not say when to use a tag rather than a badge, or that focus lands on 
 - `npm run contrast` renders every component in both schemes and fails below the WCAG floors, 4.5:1 for body text and 3:1 for large text.
 - The migration off PrimeNG had dropped, in nine places, a stylesheet rule that made a template work, such as a `flex-shrink: 0` on a footer. Each replaced primitive now lists those rules in the playground, and the build fails on a row that names a specimen the page does not have.
 
-What no tool checks shows the point. The app's own `ui-danger-zone` used to paint its panel with Tailwind's `red-*` scale instead of the danger tokens. Nothing failed on it, so it lasted until a fix in November 2026 moved it onto `--blouppy-danger-soft` and its siblings.
+The app's own `ui-danger-zone`, which no tool checked, used to paint its panel with Tailwind's `red-*` scale instead of the danger tokens. Nothing failed on it, so it lasted until a fix in November 2026 moved it onto `--blouppy-danger-soft` and its siblings.
 
 
 ## When a ready-made library is better

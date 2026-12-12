@@ -100,7 +100,7 @@ async function stubApi(context) {
 - The real script also answers the server-sent event stream with an empty `text/event-stream` body at once, which stops the page retrying behind every shot.
 
 ### Fixtures that make layout fail
-A fixture that fits proves nothing, so the data is shaped to *break* the layout, not to look realistic:
+The fixture data is shaped to *break* the layout rather than to look realistic:
 
 ```typescript
 /** Eleven, one named past its column: the list is longer than a screen, and a long name has to be cut. */
@@ -205,15 +205,15 @@ export const REGRESSIONS = {
 };
 ```
 
-`--regression=no-scroll` injects that rule into every page with [`context.addInitScript`](https://playwright.dev/docs/api/class-browsercontext#browser-context-add-init-script) and re-captures. If the two contact sheets read the same, the scene proves nothing. `--regression=list` names the known ones.
+`--regression=no-scroll` injects that rule into every page with [`context.addInitScript`](https://playwright.dev/docs/api/class-browsercontext#browser-context-add-init-script) and re-captures. If the two contact sheets read the same, the scene does not show that regression. `--regression=list` names the known ones.
 
-> **_Note:_**  Only regressions that CSS can reproduce faithfully belong here. A bug that was a DOM change cannot be injected from outside, and a rule that only changes the screenshot proves nothing.
+> **_Note:_**  Only regressions that CSS can reproduce faithfully belong here. A bug that was a DOM change cannot be injected from outside, and a rule that only changes the screenshot does not reproduce the bug.
 
 
 ## Conclusion
 A gallery answers what jsdom specs cannot, "does this page look right?", without the brittleness of pixel diffs: serve the build, fulfil the API with `context.route`, loop over themes and widths, and put every shot on a contact sheet. Run it after any change to the shell, a theme token or a shared component, since those touch every page at once.
 
-This is how visual review works in [Blouppy Starter](https://starter.blouppy.com/). The [visual review guide](https://docs.starter.blouppy.com/guides/testing/visual-review/) describes how to run it.
+[Blouppy Starter](https://starter.blouppy.com/) reviews its layout with this gallery, and its [visual review guide](https://docs.starter.blouppy.com/guides/testing/visual-review/) describes how to run it.
 
 
 ## References

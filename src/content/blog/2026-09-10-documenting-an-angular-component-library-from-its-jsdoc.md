@@ -61,19 +61,19 @@ for (const node of program.getSourceFile(path).statements.filter(ts.isClassDecla
 }
 ```
 
-`getTypeAtLocation` returns `InputSignal<boolean>`, and `getTypeArguments` unwraps it. The same works for `ModelSignal<T>` and `OutputEmitterRef<T>`. `getDocumentationComment` returns the JSDoc the editor shows on hover. That is the point: one description, read at the call site and on the documentation page.
+`getTypeAtLocation` returns `InputSignal<boolean>`, and `getTypeArguments` unwraps it. The same works for `ModelSignal<T>` and `OutputEmitterRef<T>`. `getDocumentationComment` returns the JSDoc the editor shows on hover. So one description is read both at the call site and on the documentation page.
 
-One condition: the program must resolve the library's imports, `@angular/core` included. Otherwise the checker answers `any`, without an error.
+The program must, however, resolve the library's imports, `@angular/core` included. Otherwise the checker answers `any`, without an error.
 
 
 ## The playground of @blouppy/ui
 [Blouppy Starter](https://starter.blouppy.com/) ships its design system as a library, `@blouppy/ui`, used as source by four Angular apps. Its documentation is a fifth app, the **playground**: one page per primitive, with runnable examples and an API reference. It is never deployed, and it is not optional.
 
-Every page is an entry in `catalogue.ts`, with a `sources` list naming the library folders it documents. A page is a subject, not a folder: `form-controls` covers five folders. The sidenav, the router and the extractor, `tools/build-api.mjs`, all read that list.
+Every page is an entry in `catalogue.ts`, with a `sources` list naming the library folders it documents. A page can cover several folders: `form-controls` covers five. The sidenav, the router and the extractor, `tools/build-api.mjs`, all read that list.
 
 The extractor is the script above, grown up. It builds one program over the whole library, finds `input()`, `model()`, `output()` and their `.required` forms, and records the default as written. It prefers the written type argument to the checker's, so `input<Severity>()` reads as `Severity` rather than seven string literals; the literals are listed below it. The result is a generated `api.ts` that each page renders at its bottom.
 
-Then come the throws. A `sources` entry that is not a real folder would silently drop a page's API section, so it fails. And a member with no JSDoc fails too:
+A `sources` entry that is not a real folder would silently drop a page's API section, so the extractor fails on it. A member with no JSDoc fails too:
 
 ```js
 const undocumented = Object.entries(api).flatMap(([id, page]) =>
@@ -87,7 +87,7 @@ if (undocumented.length) {
 }
 ```
 
-The error names every offender and says where the fix goes: in the library, never in a copy inside the harness. The script runs before `build`, `dev` and `test`, so a missing comment stops all three, and CI builds the playground on every library change. It is the same idea as [architecture tests that fail the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/): a rule enforced by review holds on good days only.
+The error names every offender and says where the fix goes: in the library, never in a copy inside the harness. The script runs before `build`, `dev` and `test`, so a missing comment stops all three, and CI builds the playground on every library change. It is the same idea as [architecture tests that fail the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/), applied to documentation.
 
 The check only covers what a page claims, so a new folder no page names would escape it. Hence the project rule: **a primitive is not done until it has an entry in `catalogue.ts`**. The script prints the folders no page claims, as a reminder rather than a failure, since a few folders (`brand`, `i18n`, `url`) are infrastructure. The examples follow the same principle: their code is pulled from the showcase source at build time, so it cannot drift either.
 
@@ -99,7 +99,7 @@ The home-made generator gives something small but specific in exchange. Pages re
 
 It has limits. It matches syntax, so an aliased `import { input as signalInput }` or a decorator `@Input()` is invisible to it. Type-checking the whole library adds a few seconds to each run. And the check proves that a comment exists, not that it says anything: `/** The severity. */` passes.
 
-For a library with a handful of components and one consumer, a README and the editor's hover are enough. The generator pays off when several apps share the library and we want the build, not a reviewer, to say a member is undocumented.
+For a library with a handful of components and one consumer, a README and the editor's hover are enough. The generator pays off when several apps share the library and we want the build itself to report an undocumented member.
 
 
 ## References

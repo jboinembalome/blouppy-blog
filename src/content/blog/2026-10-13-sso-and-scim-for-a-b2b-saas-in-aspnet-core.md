@@ -47,7 +47,7 @@ The challenge is 32 random bytes in base64url (published, so not a secret), and 
 ### .NET has no TXT lookup
 `System.Net.Dns` resolves addresses, not TXT records. So the lookup is a port, `IDnsTxtResolver`, with an adapter, `DnsClientTxtResolver`, on [DnsClient.NET](https://dnsclient.michaco.net/). It queries the absolute name (with a trailing dot, so no search domain is appended), and turns a `DnsResponseException`, a `SocketException`, a timeout or a server error into `DnsTxtLookup.Unavailable`.
 
-The key distinction: **a timeout is not "record not found"**. A failed lookup becomes `503 ssoDomain.dnsUnavailable` (retry later), an answer without the value `400 ssoDomain.recordNotFound` (check your DNS). The resolvers come from `Dns:Resolvers` (1.1.1.1 and 8.8.8.8 by default), never the container's, with no cache. A record longer than 255 bytes is several strings, joined into one as [RFC 7208 §3.3](https://datatracker.ietf.org/doc/html/rfc7208#section-3.3) does.
+**A timeout is not "record not found"**. A failed lookup becomes `503 ssoDomain.dnsUnavailable` (retry later), an answer without the value `400 ssoDomain.recordNotFound` (check your DNS). The resolvers come from `Dns:Resolvers` (1.1.1.1 and 8.8.8.8 by default), never the container's, with no cache. A record longer than 255 bytes is several strings, joined into one as [RFC 7208 §3.3](https://datatracker.ietf.org/doc/html/rfc7208#section-3.3) does.
 
 `SsoDomainService.VerifyAsync` then compares the values exactly and case-sensitively (the challenge is copied, never retyped), marks the domain verified and commits. The commit can fail: two organizations may verify the same domain at the same moment, and a **unique index on `domain` filtered on `status = 'Verified'`** settles that race (`VerifiedElsewhere`).
 
@@ -139,7 +139,7 @@ The rate limit (600 requests a minute) is partitioned by the hashed `Authorizati
   "Operations": [{ "op": "Replace", "path": "active", "value": "False" }] }
 ```
 
-`"Replace"` and the string `"False"` are both accepted, Okta's whole-user `PUT` too, and an attribute we do not keep is ignored, never refused.
+`"Replace"` and the string `"False"` are both accepted, Okta's whole-user `PUT` too, and an attribute we do not keep is ignored without an error.
 
 
 ## Deactivation, not erasure
@@ -170,9 +170,9 @@ The limits: no SAML, a verified domain is never re-checked, the identity host ne
 
 
 ## Conclusion
-SSO for a B2B SaaS is not a sign-in button: a decorated `IAuthenticationSchemeProvider` builds an `OpenIdConnectHandler` scheme per connection at runtime, and every sign-in checks the e-mail against domains proven by DNS. SCIM adds a hashed per-organization token, a lenient endpoint behind a plain proxy route, and a deactivation that revokes everything without erasing anyone.
+SSO for a B2B SaaS takes more than a sign-in button: a decorated `IAuthenticationSchemeProvider` builds an `OpenIdConnectHandler` scheme per connection at runtime, and every sign-in checks the e-mail against domains proven by DNS. SCIM adds a hashed per-organization token, a lenient endpoint behind a plain proxy route, and a deactivation that revokes everything without erasing anyone.
 
-This is how single sign-on and SCIM work in [Blouppy Starter](https://starter.blouppy.com/); the [SSO and SCIM documentation](https://docs.starter.blouppy.com/modules/sso-scim/) covers the configuration.
+The [SSO and SCIM documentation](https://docs.starter.blouppy.com/modules/sso-scim/) of [Blouppy Starter](https://starter.blouppy.com/) covers the configuration, with a guide per provider.
 
 ## References
 - [RFC 7644: SCIM Protocol (IETF)](https://datatracker.ietf.org/doc/html/rfc7644) — endpoints, filtering and PATCH operations.

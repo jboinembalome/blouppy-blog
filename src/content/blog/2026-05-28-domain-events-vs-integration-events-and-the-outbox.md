@@ -90,7 +90,7 @@ workspace.MarkAsCreated();
 return ValidationResult.Success(workspace);
 ```
 
-The order matters. The workspace's key comes from a HiLo sequence, so EF Core assigns it when the entity is added; `MarkAsCreated` runs after `AddAsync`, and `ThrowIfNullOrNegativeOrZero(Id)` guarantees the event never carries an empty ID. The service saves nothing: the controller commits through `IUnitOfWork.CommitAsync`.
+The workspace's key comes from a HiLo sequence, so EF Core assigns it when the entity is added; `MarkAsCreated` runs after `AddAsync`, and `ThrowIfNullOrNegativeOrZero(Id)` guarantees the event never carries an empty ID. The service saves nothing: the controller commits through `IUnitOfWork.CommitAsync`.
 
 
 ## Dispatching before SaveChanges
@@ -142,7 +142,7 @@ await strategy.ExecuteAsync(async () =>
 });
 ```
 
-The explicit transaction matters: the outbox waits for its commit.
+The outbox waits for the commit of this explicit transaction.
 
 
 ## A handler that writes in the same transaction
@@ -222,7 +222,7 @@ Back to the two broken orders: a failed commit takes the envelope row with it, a
 ## Conclusion
 A domain event is recorded by an entity and handled in process, inside the transaction. An integration event is a separate contract, published from a domain event handler and handled after the commit by whoever subscribed. Dispatching domain events in `SavingChangesAsync` puts the handlers' writes in the same transaction, and writing the outbox rows to the same `DbContext` makes an integration event exist if and only if the change committed.
 
-Events in [Blouppy Starter](https://starter.blouppy.com/) are built this way, with the outbox on PostgreSQL.
+[Blouppy Starter](https://starter.blouppy.com/) handles both kinds of event with this design, its outbox on PostgreSQL.
 
 
 ## References

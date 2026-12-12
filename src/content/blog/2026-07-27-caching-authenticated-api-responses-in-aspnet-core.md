@@ -75,7 +75,7 @@ internal sealed class ApiCacheControlMiddleware(RequestDelegate next)
 }
 ```
 
-It is a [middleware](https://learn.microsoft.com/aspnet/core/fundamentals/middleware/), not an MVC filter, so it also lands on redirects, 404s and error bodies, and `OnStarting` runs just before the headers are sent, after the endpoint has had its say. "Unless it already has one" is the whole opt-in: an endpoint that says `public, max-age=60` keeps it, and a controller written next year that says nothing is not cacheable. There is no route list to keep in sync.
+It is a [middleware](https://learn.microsoft.com/aspnet/core/fundamentals/middleware/), not an MVC filter, so it also lands on redirects, 404s and error bodies, and `OnStarting` runs just before the headers are sent, after the endpoint has had its say. An endpoint opts in simply by setting its own header: an endpoint that says `public, max-age=60` keeps it, and a controller written next year that says nothing is not cacheable. There is no route list to keep in sync.
 
 
 ## Tier 1: one shared response, because there is exactly one
@@ -182,7 +182,7 @@ await cache.SetAsync(key, CacheScope.For(scopeId), payload, cancellationToken);
 - **The payload is serialized with MVC's own `JsonSerializerOptions`**: with a `JsonStringEnumConverter` registered, the defaults would make a hit answer `"colour": 3` where a miss answers `"colour": "Red"`.
 
 ### A plain read on HybridCache
-HybridCache is built around `GetOrCreateAsync`. To get a plain "read, never produce", the adapter passes a factory that returns `null` and makes it unreachable with [`HybridCacheEntryFlags.DisableUnderlyingData`](https://learn.microsoft.com/dotnet/api/microsoft.extensions.caching.hybrid.hybridcacheentryflags). The call is wrapped in a `try`/`catch` that logs and returns `null`: a cache is an optimization, never a dependency. `SetAsync` stores the payload with the scope (for example `workspace:12`) as a **tag**, a 60-second `Expiration` and a 15-second `LocalCacheExpiration` for the in-process copy.
+HybridCache is built around `GetOrCreateAsync`. To get a plain "read, never produce", the adapter passes a factory that returns `null` and makes it unreachable with [`HybridCacheEntryFlags.DisableUnderlyingData`](https://learn.microsoft.com/dotnet/api/microsoft.extensions.caching.hybrid.hybridcacheentryflags). The call is wrapped in a `try`/`catch` that logs and returns `null`, so a failing cache only costs a miss. `SetAsync` stores the payload with the scope (for example `workspace:12`) as a **tag**, a 60-second `Expiration` and a 15-second `LocalCacheExpiration` for the in-process copy.
 
 
 ## Invalidation
@@ -216,13 +216,13 @@ Every failure degrades to "read from the source". Redis unreachable on a read or
 
 
 ## What not to cache
-Keying by subject is necessary, not sufficient. A route is a candidate only if its body derives from data inside its scope alone: a live counter (workspaces used against a plan limit) or names owned by another service have writers no `[InvalidatesCache]` will see. Cursor-paged lists over moving data, like notifications, are out too.
+Keying by subject does not make every route cacheable. A route is a candidate only if its body derives from data inside its scope alone: a live counter (workspaces used against a plan limit) or names owned by another service have writers no `[InvalidatesCache]` will see. Cursor-paged lists over moving data, like notifications, are out too.
 
 
 ## Conclusion
 Caching an authenticated API safely comes down to a few decisions: `no-store` by default; a shared output cache only for the response that is the same for everyone, closed to credentials and placed after authorization; and otherwise a key that cannot be built without its subject, with the authorization replayed before each hit. Invalidate after the commit, coarsely, and keep the expiry short as the backstop.
 
-This is how response caching is built in [Blouppy Starter](https://starter.blouppy.com/), where the per-caller tier waits, already wired, for a product's first reference list.
+[Blouppy Starter](https://starter.blouppy.com/) builds its response caching on these three tiers; there, the per-caller tier waits, already wired, for a product's first reference list.
 
 
 ## References

@@ -50,7 +50,7 @@ public sealed class PlanReader(HybridCache cache, IPlanRepository plans)
 }
 ```
 
-`GetOrCreateAsync` looks in L1, then in L2, and only then calls the factory and stores its result in both. A few behaviours matter more than the signature.
+`GetOrCreateAsync` looks in L1, then in L2, and only then calls the factory and stores its result in both.
 
 **Stampede protection is per instance.** For a given key, only one concurrent caller runs the factory, and the others wait for its result. Three replicas can still run it three times.
 
@@ -85,7 +85,7 @@ public interface IResponseCache
 
 The payload is a `string`, the rendered body, so no serializer is involved. The key type has a private constructor and one factory, `ResponseCacheKey.ForUser(userId, requestSignature)`. A key shared between two users cannot be written at all. The signature is hashed with SHA-256, so the key has a fixed length and raw query strings never reach Redis.
 
-The tag is the other half. `CacheScope.For(new OrganizationId(12))` is `organization:12`, and the kind is derived from the id's type, so a scope cannot say "workspace" while carrying an organization id. The key is per user, the tag is per tenant: one invalidation drops the entries of every member at once.
+`CacheScope.For(new OrganizationId(12))` is `organization:12`, and the kind is derived from the id's type, so a scope cannot say "workspace" while carrying an organization id. The key is per user, the tag is per tenant: one invalidation drops the entries of every member at once.
 
 There is no `GetOrCreateAsync`, on purpose. The response cache's filter must replay authorization before a hit and store only a `200`, which a factory cannot express ([caching authenticated API responses](/blog/2026-07-27-caching-authenticated-api-responses-in-aspnet-core/) covers that side). The price is the stampede protection: a hundred concurrent misses on one key do a hundred reads.
 

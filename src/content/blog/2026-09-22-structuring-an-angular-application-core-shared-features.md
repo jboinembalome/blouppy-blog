@@ -82,7 +82,7 @@ The UI primitives (button, select, dialog) are not in the app at all. They come 
 
 
 ## ESLint holds the boundaries
-A folder convention nothing checks lasts until the first deadline. The Starter turns the main rule into an error with the built-in `no-restricted-imports`:
+The Starter turns the main rule into an error with the built-in `no-restricted-imports`:
 
 ```js
 {
@@ -106,11 +106,11 @@ The lint does **not** forbid a feature importing another feature. `WorkspaceServ
 ## Do we need a store?
 Many Angular projects put a store at the centre: [NgRx Store](https://ngrx.io/guide/store), NGXS or Elf. It answers the same question as the folders: where does state live? It brings real benefits. Every piece of shared state has an address. The devtools show each action and the state before and after, so a bug report becomes a replayable sequence. Side effects are written apart from components.
 
-It also costs. A classic NgRx feature is an action file, a reducer, selectors and effects. Following one click means opening four files. And the team learns a vocabulary on top of signals and RxJS.
+On the other hand, a classic NgRx feature is an action file, a reducer, selectors and effects. Following one click means opening four files. And the team learns a vocabulary on top of signals and RxJS.
 
-There is a middle ground. A **service with signals** (private writable signals, read-only views, `computed()` for derived state) is already a small store. **NgRx SignalStore** gives that same shape a structure, with `withState`, `withComputed` and `withMethods`, and no actions or reducers.
+Between the two, a **service with signals** (private writable signals, read-only views, `computed()` for derived state) is already a small store. **NgRx SignalStore** gives that same shape a structure, with `withState`, `withComputed` and `withMethods`, and no actions or reducers.
 
-The Starter has no store library. State lives in signal-based services, `providedIn: 'root'` when the shell needs it, and in component signals otherwise. RxJS stays at the edges, for HTTP and cancellation. A project-management app built on the Starter, with boards and offline reads, grew a query cache instead: most of its state is the server's, and a cache of server answers fits that better than a store of actions.
+The Starter has no store library. State lives in signal-based services, `providedIn: 'root'` when the shell needs it, and in component signals otherwise. RxJS stays at the edges, for HTTP and cancellation. The project-management app we build on the Starter, with boards and offline reads, grew a query cache instead: most of its state is the server's, and a cache of server answers fits that better than a store of actions.
 
 A store is the better choice for large teams where conventions matter more than lines, for complex client state such as an editor with undo, and when "what happened before this broke" is the usual question. When most state is the server's, signal services are enough, and moving one feature to a SignalStore later is a local change.
 

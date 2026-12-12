@@ -61,7 +61,7 @@ In [Blouppy Starter](https://starter.blouppy.com/), the code base this article c
 - `Blouppy.Workspaces.PublicData`: the contract **other domains** call, with its own DTOs.
 - `Blouppy.Workspaces`: the implementation. Everything is `internal sealed` except `AddWorkspacesDomain()`.
 
-The implementation's project references tell the whole story:
+The implementation's project references show what it may reach:
 
 ```xml
 <ItemGroup>
@@ -77,7 +77,7 @@ The implementation's project references tell the whole story:
 - **One** peer, and only through its `.PublicData`: `Blouppy.Organizations` itself is out of reach.
 - The two driven ports it uses, database and messaging: their `.Abstractions` projects, never the adapters.
 
-No EF Core, no Wolverine, no RabbitMQ: the compiler does not let the domain see them. The model is plain C#: `Workspace` checks its invariants in its constructor with `Exceptions.ThrowIfNullOrWhiteSpace(name)` and the like, and carries an `OrganizationId`, not an `Organization`. A model never holds another domain's entity.
+No EF Core, no Wolverine, no RabbitMQ: the compiler does not let the domain see them. The model is plain C#: `Workspace` checks its invariants in its constructor with `Exceptions.ThrowIfNullOrWhiteSpace(name)` and the like, and carries an `OrganizationId`, not an `Organization`.
 
 
 ## Driving ports: the `.Abstractions` project
@@ -163,7 +163,7 @@ else
 - `FileStorage:Provider` picks `LocalDiskFileStorage` (the default) or `S3FileStorage`, which works with AWS S3 and S3-compatible stores such as Cloudflare R2 or MinIO.
 - Only `Blouppy.Infrastructure.FileStorage` references [`AWSSDK.S3`](https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/welcome.html). The Privacy module references the `.Abstractions` project and never sees the SDK.
 
-Moving from a disk to a bucket is a configuration change, not a change to any caller.
+Moving from a disk to a bucket is then a configuration change that no caller sees.
 
 
 ## `.PublicData`: the door between domains
@@ -207,7 +207,7 @@ public sealed record OrganizationEntitlementsPublicDataDto(
 `.Abstractions` carries writes: handing `IOrganizationMembersService` to a peer would let Workspaces remove someone from an organization. `.PublicData` exposes only what peers need.
 
 ### Why a copy instead of the entity?
-Repositories return entities **tracked** by a scoped `DbContext` that every domain shares within a request, and the unit of work saves the whole context. A peer could change a tracked entity (`entitlements.Update(...)` compiles), and the next commit would save it, whoever makes it. A copy cannot leak a change. And since `Blouppy.Organizations.PublicData` references the `SharedKernel` alone, no transitive reference leads from Workspaces to an Organizations entity.
+Repositories return entities **tracked** by a scoped `DbContext` that every domain shares within a request, and the unit of work saves the whole context. A peer could change a tracked entity (`entitlements.Update(...)` compiles), and the next commit would save it, whoever makes it. A change made to a copy is never saved. And since `Blouppy.Organizations.PublicData` references the `SharedKernel` alone, no transitive reference leads from Workspaces to an Organizations entity.
 
 Workspaces has its own `.PublicData`, and it is tiny on purpose: one method, `TryGetOrganizationIdAsync(WorkspaceId)`, added the day the AI module needed to know which organization pays for a workspace's description.
 
@@ -256,7 +256,7 @@ Some of it can be relaxed: a domain no peer consults needs no `.PublicData` (Not
 
 
 ## Conclusion
-Hexagonal architecture keeps Clean Architecture's dependency rule and changes where we cut: each domain gets a driving port for the Web, a small contract for its peers and driven ports for everything technical. In front of new code, ask "whose rule is this, and is it a port or an adapter?". The answer names the project, and the compiler keeps the code there. The back end of [Blouppy Starter](https://starter.blouppy.com/) is built this way, with Workspaces as the example domain.
+Hexagonal architecture keeps Clean Architecture's dependency rule and changes where we cut: each domain gets a driving port for the Web, a small contract for its peers and driven ports for everything technical. In front of new code, ask "whose rule is this, and is it a port or an adapter?". The answer names the project, and the compiler keeps the code there. The back end of [Blouppy Starter](https://starter.blouppy.com/) follows this layout, with Workspaces as its example domain.
 
 
 ## References

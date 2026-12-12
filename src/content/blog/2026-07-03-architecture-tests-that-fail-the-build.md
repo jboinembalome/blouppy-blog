@@ -21,7 +21,7 @@ tags:
   - Testing
 ---
 
-Every team that splits a solution into domains, ports and adapters writes the rules down: "a domain never references another domain". Then a deadline arrives, someone adds one project reference "just this once", and the rule in the wiki becomes a wish.
+Every team that splits a solution into domains, ports and adapters writes the rules down: "a domain never references another domain". Then a deadline arrives, someone adds one project reference "just this once", and the rule in the wiki is quietly broken.
 
 The compiled assemblies already know what references what, and a unit test can read them. When a boundary is a test, breaking it is a red build, not a comment in a pull request.
 
@@ -130,7 +130,7 @@ result.IsSuccessful
     .BeTrue($"{domain.Name} must not read another domain's data through its repository, but these types do: {FormatFailures(result)}");
 ```
 
-The important line is the `NotBeEmpty`. An architecture test that bans an empty list always passes: rename a namespace, and the rule silently checks nothing. That is why almost every test in the project guards its scan ("the rule is meaningless if …") or asserts that it finds the one thing it expects. `ReadSideBoundaryTests.cs` uses the same two-phase form: collect every interface whose name ends with `ApiQueryRepository`, check the list is not empty, then ban it from the Web and the domains.
+The `NotBeEmpty` is there because an architecture test that bans an empty list always passes: rename a namespace, and the rule silently checks nothing. That is why almost every test in the project guards its scan ("the rule is meaningless if …") or asserts that it finds the one thing it expects. `ReadSideBoundaryTests.cs` uses the same two-phase form: collect every interface whose name ends with `ApiQueryRepository`, check the list is not empty, then ban it from the Web and the domains.
 
 The same trap hides in NetArchTest's filters. The rule that keeps a domain's types `internal` excludes the DI entry point with `DoNotHaveName(...)`, not `DoNotResideInNamespace(...)`: the latter matches by prefix, would exclude every type of the assembly, and would pass vacuously.
 
@@ -138,7 +138,7 @@ The compiler also allows a cycle between public contracts (`Workspaces → Organ
 
 
 ## A new adapter without a row fails the build
-A hand-written list of projects has the same weakness as a wiki: nobody updates it. So the adapters are **found**, not listed. `HostComposition.cs` walks the references of the API's and the identity host's `Startup` assemblies breadth first (a `Queue<Assembly>`, `GetReferencedAssemblies()` filtered to the solution's projects, `Assembly.Load` on each new one). From that set, `InfrastructureAdapters` keeps every `Blouppy.Infrastructure.<Concern>` that does not end with `.Abstractions`. A project added next year is covered the day a host references it.
+Nobody keeps a hand-written list of projects up to date, so the adapters are **found** instead. `HostComposition.cs` walks the references of the API's and the identity host's `Startup` assemblies breadth first (a `Queue<Assembly>`, `GetReferencedAssemblies()` filtered to the solution's projects, `Assembly.Load` on each new one). From that set, `InfrastructureAdapters` keeps every `Blouppy.Infrastructure.<Concern>` that does not end with `.Abstractions`. A project added next year is covered the day a host references it.
 
 `InfrastructureBoundaryTests.cs` then holds one row per adapter, listing the Blouppy projects it may reference:
 
@@ -165,9 +165,9 @@ The rows are keyed by **name**, not by `typeof`, because "a row exists before it
 
 
 ## Beyond references: who injects what
-Some boundaries are about types, not projects. Every model call must go through one class, the AI gateway, because it checks a switch and writes a usage ledger. `LlmBoundaryTests.cs` scans the constructor parameters of every type the host composes, generics and arrays included (so `Lazy<ILlmClient>` cannot slip through), and asserts that the types injecting `ILlmClient` are exactly `["Blouppy.Ai.Gateway.AiGateway"]`. Note the shape: `BeEquivalentTo([GatewayName])`, not "is empty". Finding the expected type is what proves the scan sees anything.
+Some boundaries are about types, not projects. Every model call must go through one class, the AI gateway, because it checks a switch and writes a usage ledger. `LlmBoundaryTests.cs` scans the constructor parameters of every type the host composes, generics and arrays included (so `Lazy<ILlmClient>` cannot slip through), and asserts that the types injecting `ILlmClient` are exactly `["Blouppy.Ai.Gateway.AiGateway"]`. The assertion is `BeEquivalentTo([GatewayName])` rather than "is empty", because finding the expected type proves that the scan sees anything.
 
-`BusLibraryBoundaryTests.cs` does the same with packages: only the messaging adapter may reference an assembly whose name starts with `Wolverine`, `JasperFx`, `Weasel` or `MassTransit`. The payoff is in its comment: the library can be swapped (MassTransit already was, for Wolverine) by rewriting one project.
+`BusLibraryBoundaryTests.cs` does the same with packages: only the messaging adapter may reference an assembly whose name starts with `Wolverine`, `JasperFx`, `Weasel` or `MassTransit`. Its comment gives the reason: the library can be swapped (MassTransit already was, for Wolverine) by rewriting one project.
 
 
 ## Coverage tables: a decision per member
@@ -185,13 +185,13 @@ The last pattern forces a **decision**. Every write method of a driving port (an
 
 
 ## Change the rule deliberately
-Sooner or later, a rule will be in the way. Routing around it (a type made public "temporarily", a string comparison that skips one project) leaves the build green and the boundary gone, without anybody deciding it. Changing the rule (a reference added to the adapter's row with a comment that says why, a `NotAudited` reason) puts the decision in the diff, in one file, where the reviewer sees it. The Starter's README says it in one line: "change the rule deliberately rather than routing around it". The tests do not make the architecture rigid; they make every exception visible.
+Sooner or later, a rule will be in the way. Routing around it (a type made public "temporarily", a string comparison that skips one project) leaves the build green and the boundary gone, without anybody deciding it. Changing the rule (a reference added to the adapter's row with a comment that says why, a `NotAudited` reason) puts the decision in the diff, in one file, where the reviewer sees it. The Starter's README says it in one line: "change the rule deliberately rather than routing around it".
 
 
 ## Conclusion
 Rules in a wiki depend on reviewers remembering them. Rules written as tests over the compiled assemblies do not: `GetReferencedAssemblies()` for the exact project graph, NetArchTest for type-level rules, and a `because` text that tells the next developer why the build is red. A few habits make them hold: anchor names on `typeof`, guard every scan against an empty result, find projects by walking the host, and keep tables whose keys must match reality in both directions.
 
-This is how the boundaries of [Blouppy Starter](https://starter.blouppy.com/) are kept across its domains, modules and adapters.
+[Blouppy Starter](https://starter.blouppy.com/) holds the boundaries of its domains, modules and adapters with these tests.
 
 
 ## References

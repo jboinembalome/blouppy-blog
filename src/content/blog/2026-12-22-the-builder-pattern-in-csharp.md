@@ -83,7 +83,7 @@ return new EmailTemplateBuilder()
     .Build();
 ```
 
-A caller with no reason to give skips that step. That is the point: an optional value costs nothing at the call site.
+A caller with no reason to give skips that step, so an optional value costs nothing at the call site.
 
 The price is that the check moves to run time. A missing subject is an exception when the message is built, not a compile error. The `EmailMessage` record still declares its main properties `required`, so code that skips the builder keeps the compile-time rule.
 
@@ -101,7 +101,7 @@ A copy per step is nothing for a policy built at startup, but it would matter in
 ## Builders in tests
 Tests are where builders pay off most. An authorization handler test needs an `AuthorizationHandlerContext`: requirements, a resource, and a `ClaimsPrincipal` with the right claims. Writing the claims by hand in every test buries what the test is about. So the Starter's Web tests have an `AuthorizationHandlerContextBuilder`, and a test states only what matters to it: `.For(requirement).OnResource(resource).WithSubject(s => s.WithId(userId)).Build()`.
 
-Nat Pryce called this a **test data builder**: sensible defaults, and only the values the test cares about are set. When the context's construction changes, one class changes, not every test.
+Nat Pryce called this a **test data builder**: sensible defaults, and only the values the test cares about are set. When the context's construction changes, only the builder has to follow.
 
 
 ## When it is too much

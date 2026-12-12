@@ -68,13 +68,13 @@ A webhook delivery is a database row with its own retry budget: `WebhookRules.Re
 With the standard handler, a subscriber that answers `500` (or answers too slowly) receives the same `POST` again a couple of seconds later, then again, although it may already have acted on the first one. The history records one attempt; the subscriber received several, outside the budget the row is supposed to control.
 
 ### One circuit breaker for every tenant
-The resilience pipeline belongs to the client, not to the destination. One organization with a dead endpoint makes enough requests fail to open the breaker, and from then on the deliveries of **every other organization** are rejected without being sent. One customer's broken server becomes everyone's outage.
+The resilience pipeline belongs to the client, not to the destination. One organization with a dead endpoint makes enough requests fail to open the breaker, and from then on the deliveries of **every other organization** are rejected without being sent.
 
 ### Timeouts we did not choose
 `HttpWebhookSender` bounds each attempt itself, with a linked `CancellationTokenSource` cancelled after `WebhookRules.SendTimeout` (ten seconds). The delivery's claim lease (two minutes) is designed to outlast it, so an attempt still running is never queued a second time. The standard handler's own timeouts sit inside the pipeline and would decide instead.
 
 ### Service discovery on a user's host
-This one is the most surprising. The webhook client is protected against server-side request forgery: its primary handler resolves the host itself, checks every address against private and reserved ranges, and connects to the address it has just checked. Service discovery runs **before** that, as a delegating handler. If a customer registers `https://webapi/hooks` as their endpoint, discovery rewrites it to the internal address of our own API: a second resolver in front of the one the security relies on.
+The webhook client is protected against server-side request forgery: its primary handler resolves the host itself, checks every address against private and reserved ranges, and connects to the address it has just checked. Service discovery runs **before** that, as a delegating handler. If a customer registers `https://webapi/hooks` as their endpoint, discovery rewrites it to the internal address of our own API: a second resolver in front of the one the security relies on.
 
 > **_Note:_**  We could tune the standard handler instead: `options.Retry.DisableForUnsafeHttpMethods()` stops it retrying a `POST`, and `SelectPipelineByAuthority()` gives each host its own breaker. The timeouts and the discovery handler would still be there. For a client that talks to someone else's server, the simplest correct pipeline has no extra handler at all.
 
@@ -103,10 +103,10 @@ services
 - `ConfigurePrimaryHttpMessageHandler` installs the handler that resolves and checks addresses (`PublicOnlyHttpHandler`), now with nothing in front of it.
 - `client.Timeout` is a safety net at twice the per-attempt budget.
 
-The result: **one attempt is exactly one request**, and the only retry policy is the row's.
+**One attempt is then exactly one request**, and the only retry policy is the row's.
 
 ### Why not RemoveAllResilienceHandlers()?
-`Microsoft.Extensions.Http.Resilience` also has a [`RemoveAllResilienceHandlers()`](https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.resiliencehttpclientbuilderextensions.removeallresiliencehandlers) extension, which looks like the obvious choice. It has two problems here. It is still marked experimental (diagnostic `EXTEXP0001` in version 10.11.0), and it does what its name says: it removes resilience handlers. The service discovery handler is not one of them, and it is the one with security consequences. With the two defaults above, a client that calls it still ends up with a `ResolvingHttpDelegatingHandler` in its chain.
+`Microsoft.Extensions.Http.Resilience` also has a [`RemoveAllResilienceHandlers()`](https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.resiliencehttpclientbuilderextensions.removeallresiliencehandlers) extension, which looks like the obvious choice. But it is still marked experimental (diagnostic `EXTEXP0001` in version 10.11.0), and it does what its name says: it removes resilience handlers. The service discovery handler is not one of them, and it is the one with security consequences. With the two defaults above, a client that calls it still ends up with a `ResolvingHttpDelegatingHandler` in its chain.
 
 > **_Note:_**  `Clear()` removes every additional handler, including any you added earlier in the same registration. If the client needs one, add it **after** the `ConfigureAdditionalHttpMessageHandlers` call.
 
@@ -174,7 +174,7 @@ webhookHandlers
     .NotContain(name => name.Contains("Resolving"));
 ```
 
-The **control** is the important part. Without it, "no resilience handler" would also pass if the setup forgot `ConfigureHttpClientDefaults`, or if a package update renamed the handlers.
+Without the **control**, "no resilience handler" would also pass if the setup forgot `ConfigureHttpClientDefaults`, or if a package update renamed the handlers.
 
 A third test maps `Services:webapi:https:0` to `https://10.0.0.5:5001` and sends to `https://webapi/hooks` with both clients: the ordinary one reaches `10.0.0.5`, while the webhook client must keep the host the user typed.
 
@@ -184,7 +184,7 @@ A third test maps `Services:webapi:https:0` to `https://10.0.0.5:5001` and sends
 
 For a client that calls a URL somebody else chose, it causes retried `POST`s that nobody records, a circuit breaker shared by all tenants, timeouts that override our own, and a user-typed host that may resolve to an internal service. One line, `ConfigureAdditionalHttpMessageHandlers((handlers, _) => handlers.Clear())`, removes them, and a unit test with a control client keeps them removed.
 
-This is how the outgoing webhooks are built in [Blouppy Starter](https://starter.blouppy.com/), where every attempt is one request and the retry budget lives in the delivery row.
+The outgoing webhooks of [Blouppy Starter](https://starter.blouppy.com/) use this registration, so every attempt is one request and the retry budget lives in the delivery row.
 
 
 ## References

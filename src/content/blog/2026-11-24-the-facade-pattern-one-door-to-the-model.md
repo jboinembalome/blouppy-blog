@@ -102,7 +102,7 @@ public void Only_the_gateway_should_inject_a_model_client()
 
 `Injects` also catches the client wrapped in a `Lazy<T>`, a `Func<T>` or a collection. The expected list contains the gateway itself, which proves the scan sees something: a test that found nothing would pass for the wrong reason. Sibling tests close the side doors, such as the factory that builds a client from an organization's key. The technique is explained in [architecture tests that fail the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/).
 
-With that test, the facade is no longer a convenience. A feature added next year gets the checks because it has no other way in.
+With that test, a feature added next year gets the checks because it has no other way in.
 
 
 ## Facade, adapter, mediator
@@ -112,7 +112,7 @@ The three sit between classes, and are often confused. An **adapter** changes on
 ## When a facade becomes a god service
 A facade turns into a god service when the rules move into it. `AiGateway` stays small because it owns no rule of its own. The switch, the allowance, the price and the key each belong to their own service. The gateway decides when each one is asked.
 
-Watch for the drift. A method for one caller, such as `CompleteForWorkspaceAsync`, belongs in a service on top of the facade. A price table inline is a rule that left its part. And a caller that needs an option to skip a step means the facade is no longer the door.
+A method for one caller, such as `CompleteForWorkspaceAsync`, belongs in a service on top of the facade. A price table inline is a rule that left its part. And a caller that needs an option to skip a step means the facade is no longer the door.
 
 
 ## References

@@ -56,7 +56,7 @@ public sealed class Result<T>
 
 The constructor is private, so a result is a success or a failure, never both. Reading `Value` on a failure throws, because that is a bug in the caller, and bugs are what exceptions are for.
 
-That gives the rule:
+So a failure falls on one side or the other:
 
 - **Expected failures are results**: invalid input, a missing resource, an action a business rule refuses. The caller is meant to handle them.
 - **Bugs and broken invariants are exceptions**: a `null` the type forbids, a database that does not answer. No caller can fix them. They reach one handler that logs and answers 500.
@@ -118,7 +118,7 @@ The code base still throws in a few places, and each fits the rule.
 
 **A refusal deep under many features.** The AI gateway throws `AiRefusedException` when it will not call a model: AI disabled, paused, monthly limit reached. That is a business refusal, so it could be a result. But the gateway sits under every AI feature, and each would have to pass the refusal up unchanged. Instead, one `IExceptionHandler` maps each reason to a status code and a `code` the page understands. Where a caller must keep going, it converts: the assistant catches the exception and ends its stream cleanly.
 
-**A missing resource during an update.** `TryUpdateAsync` throws `NotFoundException`, which the handler turns into a 404. `TryDeleteAsync` returns `DeletionResult.NotFound()` instead. Both are fine. Mixing styles is not a problem as long as each one has a reason.
+**A missing resource during an update.** `TryUpdateAsync` throws `NotFoundException`, which the handler turns into a 404. `TryDeleteAsync` returns `DeletionResult.NotFound()` instead. Mixing the two styles is fine as long as each one has a reason.
 
 
 ## Libraries and unions
@@ -167,7 +167,7 @@ Blouppy Starter still runs on .NET 10, the long-term support release, and union 
 
 
 ## The traps
-**An ignored result raises no warning.** `await workspacesService.TryAddAsync(...)` alone on a line compiles, and the failure disappears. The `Try` prefix and code review help; the compiler does not.
+**An ignored result raises no warning.** `await workspacesService.TryAddAsync(...)` alone on a line compiles, and the failure disappears. Only the `Try` prefix and code review catch it.
 
 **Results inside results.** A `ValidationResult<SearchResult<Workspace>>` means two layers have not agreed on who handles what. Pick one type per boundary.
 

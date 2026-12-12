@@ -94,7 +94,7 @@ Each branch is narrowed to its own properties. The Starter's AI assistant stream
 
 A class can `implements` an interface or an object type alias, but not a union: there is no single set of members to check. In practice nearly every `implements` in Angular targets a framework interface (`ControlValueAccessor`, `PipeTransform`), so our own keyword plays no part.
 
-One more difference bites now and then. A type alias of an object literal gets an implicit index signature, an interface does not. So a value typed with an interface is not assignable to `Record<string, unknown>`. Interfaces stay open to merging, so TypeScript cannot promise that no other key will appear.
+A type alias of an object literal also gets an implicit index signature, which an interface does not. So a value typed with an interface is not assignable to `Record<string, unknown>`. Interfaces stay open to merging, so TypeScript cannot promise that no other key will appear.
 
 
 ## What the Starter uses, and why
@@ -106,7 +106,7 @@ A team that prefers aliases sets the rule to `['error', 'type']`. The fixer then
 
 
 ## A rule of thumb
-For a model used by a service and a few components, the choice changes nothing at runtime: both keywords are erased. What a rule buys is the end of the review conversation. So:
+For a model used by a service and a few components, the choice changes nothing at runtime: both keywords are erased. A rule mainly ends the review conversation, so:
 
 - An object shape (an API model, a component's options, a config) is an `interface`, built with `extends`.
 - Anything else (a union, a set of options, a mapped or derived type) is a `type`.

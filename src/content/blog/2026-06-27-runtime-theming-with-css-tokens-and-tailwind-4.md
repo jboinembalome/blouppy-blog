@@ -66,7 +66,7 @@ Components only read the role layer. Here is the primary variant of the button d
 primary: 'border-transparent bg-(--blouppy-primary-fill) text-(--blouppy-primary-contrast) hover:bg-(--blouppy-primary-fill-hover)',
 ```
 
-`bg-(--my-var)` is Tailwind 4's shorthand for `bg-[var(--my-var)]`. The button does not know which colour it is.
+`bg-(--my-var)` is Tailwind 4's shorthand for `bg-[var(--my-var)]`.
 
 
 ## The dark scheme swaps the neutrals
@@ -175,7 +175,7 @@ The ramps are a TypeScript table, `PRIMARY_RAMPS`, with Tailwind's [`oklch()`](h
 
 
 ## A fill is not always the 500
-This is where contrast comes in. Each ramp records three measured light-scheme choices next to its steps:
+Each ramp records three measured light-scheme choices next to its steps:
 
 ```typescript
 emerald: {
@@ -197,11 +197,11 @@ Hover follows from that choice: a ramp carrying dark text gets **lighter** on ho
 
 
 ## What stays neutral: the surface
-The colour never repaints the page. An accent marks *which* workspace you are in; the neutral pair (zinc in light, slate in dark) is a scheme decision, not a brand one. And every role is measured against the surface behind it, so a themeable surface would turn 22 × 2 contrast combinations into 22 × 22 × 2.
+The colour never repaints the page. An accent marks *which* workspace you are in; the neutral pair (zinc in light, slate in dark) belongs to the scheme. And every role is measured against the surface behind it, so a themeable surface would turn 22 × 2 contrast combinations into 22 × 22 × 2.
 
 
 ## Measuring contrast in a browser
-Those ratios would rot without a check. The design-system playground has `npm run contrast`, a [Playwright](https://playwright.dev/) script that renders every component in both schemes and sweeps all twenty-two ramps. It measures in the browser, not over the token file, because the tints are `color-mix(… transparent)` over whatever is behind them. The theme is set before the app boots with [`addInitScript`](https://playwright.dev/docs/api/class-page#page-add-init-script), by seeding the `localStorage` keys the two services read:
+The design-system playground keeps those ratios checked with `npm run contrast`, a [Playwright](https://playwright.dev/) script that renders every component in both schemes and sweeps all twenty-two ramps. It measures in the browser, not over the token file, because the tints are `color-mix(… transparent)` over whatever is behind them. The theme is set before the app boots with [`addInitScript`](https://playwright.dev/docs/api/class-page#page-add-init-script), by seeding the `localStorage` keys the two services read:
 
 ```javascript
 await page.addInitScript(
@@ -224,7 +224,7 @@ Inside the page, each element's text colour is compared with the colour actually
 ## Conclusion
 Runtime theming needs no theming library. Two layers of CSS custom properties, a `.dark` class on the root element and Tailwind 4's `@theme` pointing at `var()`s are enough: change eleven properties on the document element and everything follows, without a rebuild. Keeping it legible takes measured role choices per colour, a decision on what stays neutral, and a check that renders the real page for every colour in both schemes.
 
-This is how runtime theming is built in [Blouppy Starter](https://starter.blouppy.com/), where a workspace's colour repaints the application's accent.
+In [Blouppy Starter](https://starter.blouppy.com/), this is what lets a workspace's colour repaint the application's accent.
 
 
 ## References

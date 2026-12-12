@@ -56,7 +56,7 @@ With the typed expectation, the build breaks first: `new Customer("Ada", "ada@ex
 Expected property customer.Locale to be "fr-FR", but "en-US" differs near "en-".
 ```
 
-That failure is the point. Every new member becomes a decision for the test: check it, or exclude it with a reason.
+So every new member becomes a decision for the test: check it, or exclude it with a reason.
 
 It is not a full guarantee. A property set from a default inside the type, with no constructor parameter, gets the same default on both sides, and nobody decides anything. But it is still compared, so the day the code sets it differently, the test fails.
 
@@ -85,7 +85,7 @@ The exclusion is an expression, so renaming the property renames it and deleting
 
 The good reasons are few: randomness (a secret, a token hash), the clock (an event's `OccurredAt`, a measured duration) and identifiers the code generates. "Not what this test is about" is not one of them. A test that excludes half the members has gone back to an anonymous expectation, with more typing.
 
-One exclusion is needed everywhere. The Starter's aggregates raise domain events in their constructors, so an expected entity built in the Arrange step carries its own events, with their own timestamps. Each test project excludes `DomainEvents` once, from a `[ModuleInitializer]` that runs when the assembly loads. Tests that care about the events assert on them directly, as the webhook test does.
+The Starter's aggregates raise domain events in their constructors, so an expected entity built in the Arrange step carries its own events, with their own timestamps. Each test project excludes `DomainEvents` once, from a `[ModuleInitializer]` that runs when the assembly loads. Tests that care about the events assert on them directly, as the webhook test does.
 
 
 ## Keeping the expectation cheap
@@ -99,7 +99,7 @@ xUnit's own `Assert.Equivalent(expected, actual)` has the same trap: with the de
 ## When it is not worth it
 A test about one rule, "the e-mail is stored in lower case", is clearer as one targeted assertion: `customer.Email.Should().Be("ada@example.com")`. The typed expected object is for tests that claim to check the whole result of an operation: the created entity, the published event, the written record. There, a missing member is a missing check.
 
-The cost is real. A new property on a widely used type fails every test that compares it, and the easy fix for a red test is one more `.Excluding`. Review has to treat each exclusion as a claim that needs a reason.
+A new property on a widely used type fails every test that compares it, and the easy fix for a red test is one more `.Excluding`. Review has to treat each exclusion as a claim that needs a reason.
 
 
 ## References

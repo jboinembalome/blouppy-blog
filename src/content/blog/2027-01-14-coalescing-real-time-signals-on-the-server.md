@@ -103,13 +103,13 @@ public sealed class Coalescer<TKey>(Func<TKey, Task> send, TimeSpan window, Time
 }
 ```
 
-Three details matter. The leading send happens **outside the lock**, so a slow transport never blocks other keys. `Close` re-arms the timer before the trailing send, so a signal that arrives meanwhile waits for the next window instead of being lost. A steady stream thus goes out once at the start, then once per window. And the timer comes from `TimeProvider`, so a test can move time by hand.
+The leading send happens **outside the lock**, so a slow transport never blocks other keys. `Close` re-arms the timer before the trailing send, so a signal that arrives meanwhile waits for the next window instead of being lost. A steady stream thus goes out once at the start, then once per window. And the timer comes from `TimeProvider`, so a test can move time by hand.
 
-One thing is missing: the trailing send runs on a timer thread, with no caller to report a failure to. A real version catches and logs it there.
+The trailing send runs on a timer thread, with no caller to report a failure to, so a real version catches and logs it there.
 
 
 ## In a real app
-A project-management app built on [Blouppy Starter](https://starter.blouppy.com/) runs this shape as its `ServerEventCoalescer`. The key is a topic, such as `project:12`, plus an event name. It holds back the last event rather than a flag, and it logs a trailing delivery that fails. The window is 500 ms: short enough to feel live, long enough to fold a drag's or an import's writes into one re-read. It is a singleton, since its windows are the state that folds a burst.
+Blouppy, a project-management app on [Blouppy Starter](https://starter.blouppy.com/), runs this shape as its `ServerEventCoalescer`. The key is a topic, such as `project:12`, plus an event name. It holds back the last event rather than a flag, and it logs a trailing delivery that fails. The window is 500 ms: short enough to feel live, long enough to fold a drag's or an import's writes into one re-read. It is a singleton, since its windows are the state that folds a burst.
 
 Where it sits matters more than how it works. Publishing a signal goes onto the bus, and every replica consumes every signal on a queue of its own. The coalescer runs in that consumer, on the delivery side, not when publishing. There, each replica sees the bursts of all replicas, which is what its readers actually receive. And nothing on the write path waits for a timer: a request that moves a card publishes and returns.
 
@@ -128,7 +128,7 @@ _delivered.Should().BeEquivalentTo(["project:12 board.changed", "project:12 boar
 
 Five signals, one leading and one trailing. A test about a 500 ms window runs in microseconds and never flakes. The same file pins the other rules: a lone signal goes at once, each topic gets its own window, and a failing trailing delivery does not escape the timer.
 
-The browser folds too, with a plain 300 ms trailing debounce before it re-reads. The two layers do different jobs. The server bounds what goes over the wire; the page folds what is left.
+The browser folds too, with a plain 300 ms trailing debounce before it re-reads. The server bounds what goes over the wire, and the page folds what is left.
 
 [Rx.NET](https://github.com/dotnet/reactive) has operators for this, but with care over names: its `Throttle` is a trailing debounce, and none of them is the leading-and-trailing throttle without composing several. For one class with one rule, the hand-written version reads better.
 

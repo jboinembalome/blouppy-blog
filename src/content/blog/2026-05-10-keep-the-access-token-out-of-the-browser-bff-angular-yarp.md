@@ -240,7 +240,7 @@ export const csrfHeaderInterceptor: HttpInterceptorFn = (req, next) =>
   next(req.clone({ withCredentials: true, headers: req.headers.set('X-CSRF', '1') }));
 ```
 
-An `AuthService` turns `/bff/user` into a signal with `toSignal(...)`. Signing in sets `window.location.href` to `/bff/login?returnUrl=...`; signing out navigates to the session's `bff:logout_url`. The sign-out link comes from the server, `sid` included: Angular never builds it.
+An `AuthService` turns `/bff/user` into a signal with `toSignal(...)`. Signing in sets `window.location.href` to `/bff/login?returnUrl=...`; signing out navigates to the session's `bff:logout_url`. The sign-out link, `sid` included, comes from the server.
 
 On a **401** from the API, the error interceptor calls `AuthService.handleUnauthorized()`, which re-reads `/bff/user` **once**, however many calls fail together, and sends the user to sign in only if the session is gone. It skips `bff/` requests, where a 401 is the normal answer for an anonymous visitor.
 
@@ -249,12 +249,12 @@ During development, open the gateway's address, not `ng serve`'s.
 
 ## Before going to production
 - **Persist the cookie's keys.** [Data Protection](https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview) encrypts the cookie; keys left in the container sign everyone out on each redeploy and differ between replicas. Use `AddDataProtection().SetApplicationName("Gateway").PersistKeysToDbContext<GatewayDbContext>()`, encrypt the keys at rest with a certificate, and never change the name afterwards.
-- **Send a Content Security Policy** (`script-src 'self'`, `connect-src 'self'`, `frame-ancestors 'none'`): a script can no longer steal a token, so make it hard to inject one.
+- **Send a Content Security Policy** (`script-src 'self'`, `connect-src 'self'`, `frame-ancestors 'none'`). A script can no longer steal a token, but it can still act in the page, so make it hard to inject one.
 - **Add [`Clear-Site-Data: "storage"`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Clear-Site-Data)** to the logout redirect, to wipe the origin's storage even for a logout the application never saw.
 
 
 ## Conclusion
-With a BFF, the Angular application never holds a token: the browser has an HTTP-only, `SameSite=Strict` cookie, and the gateway runs the OpenID Connect flow, attaches, refreshes and revokes the tokens, and guards every call with one header. It is ordinary ASP.NET Core and YARP code; the cost is one more service and one more hop per call. The gateway of [Blouppy Starter](https://starter.blouppy.com/) is built this way, as its [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) explains.
+With a BFF, the Angular application never holds a token: the browser has an HTTP-only, `SameSite=Strict` cookie, and the gateway runs the OpenID Connect flow, attaches, refreshes and revokes the tokens, and guards every call with one header. It is ordinary ASP.NET Core and YARP code; the cost is one more service and one more hop per call. [Blouppy Starter](https://starter.blouppy.com/) builds its gateway on this design; the [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) covers the parts this article abridged.
 
 
 ## References

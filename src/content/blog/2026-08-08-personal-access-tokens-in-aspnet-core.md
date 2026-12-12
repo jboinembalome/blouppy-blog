@@ -50,7 +50,7 @@ private static OpenIddictApplicationDescriptor PersonalAccessTokens()
     };
 ```
 
-What matters is what is **missing**: no `Permissions`, so no endpoint and no grant type. The only way to get a token for this client is to mint one in process, behind endpoints that require a browser session.
+The descriptor has no `Permissions`, so no endpoint and no grant type. The only way to get a token for this client is to mint one in process, behind endpoints that require a browser session.
 
 The API is a client too, `blouppy_api`: confidential, with a secret, and a single permission, `Permissions.Endpoints.Introspection`.
 
@@ -89,7 +89,7 @@ await serverDispatcher.DispatchAsync(context);
 return context.Token;
 ```
 
-The `identity` comes from the factory that builds the browser's access token, minus the name, e-mail and picture claims: the API needs the subject and the roles, not a profile. With `IsReferenceToken` and `PersistTokenPayload`, the signed payload is stored in OpenIddict's tokens table and `context.Token` is only a **handle**, so introspecting it later is introspecting any other reference token.
+The `identity` comes from the factory that builds the browser's access token, minus the name, e-mail and picture claims, since the API needs only the subject and the roles. With `IsReferenceToken` and `PersistTokenPayload`, the signed payload is stored in OpenIddict's tokens table and `context.Token` is only a **handle**, so introspecting it later is introspecting any other reference token.
 
 
 ## One authorization per token
@@ -121,7 +121,7 @@ Revoking one token then takes two calls: `authorizationManager.TryRevokeAsync(au
 ## A prefix and fixed rules
 What the user copies is the handle behind a prefix, `PersonalAccessTokenRules.Prefix + handle`, which reads `blp_pat_...`: recognisable in an issue or a commit, teachable to a [secret scanner](https://docs.github.com/code-security/concepts/secret-security/secret-scanning), and the API's cue for which scheme to use. The fixed numbers live in the same `PersonalAccessTokenRules` class:
 - **Two scopes**, `blouppy.read` or `blouppy.read` and `blouppy.write`: its `Normalize` method makes `write` imply `read`.
-- **An expiry is mandatory**, within `MaxLifetime` (366 days: a year, and the day a date picker in another time zone may round up to). A leaked token must not be a permanent account.
+- **An expiry is mandatory**, within `MaxLifetime` (366 days: a year, and the day a date picker in another time zone may round up to), so a leaked token cannot stay valid forever.
 - **At most 20 active tokens** per user (`MaxActiveTokensPerUser`), so a loop creating tokens stops early. Each creation also sends the user an e-mail.
 
 
@@ -194,14 +194,14 @@ Token requests go through a global partitioned [rate limiter](https://learn.micr
 
 ## The trade-off
 - **An introspection call** per token and per minute: cheap, but a dependency. If the identity server is down, uncached tokens are refused.
-- **A revoked token may keep working for up to 60 seconds**, the cache duration. That is the explicit bound.
+- **A revoked token may keep working for up to 60 seconds**, the cache duration.
 - **A shared secret** between the two hosts for the API's client. Without it, the API refuses every token with a 401 and logs a warning at startup.
 
 
 ## Conclusion
 With reference tokens, OpenIddict mints each token through its own pipeline, one ad-hoc authorization makes it revocable alone, and the API introspects it, caches the answer for a minute and widens its policies by scope. The identity server stays the single authority, and a future OAuth client goes through the same door.
 
-This is how personal access tokens work in [Blouppy Starter](https://starter.blouppy.com/), where the same tokens also reach its MCP server. The [identity documentation](https://docs.starter.blouppy.com/architecture/identity/) describes the server they come from.
+In [Blouppy Starter](https://starter.blouppy.com/), the same tokens also reach its MCP server, and the [identity documentation](https://docs.starter.blouppy.com/architecture/identity/) describes the server they come from.
 
 
 ## References

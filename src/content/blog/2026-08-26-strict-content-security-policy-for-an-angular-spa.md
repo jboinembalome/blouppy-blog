@@ -165,7 +165,7 @@ options
     .DisableDefaultFonts();
 ```
 
-`WithNonce()` publishes a per-request nonce in `HttpContext.Items` under `ScalarOptions.NonceHttpContextItemKey`, the key passed to `UseContentSecurityPolicy`, and the middleware appends `'nonce-…'` to `script-src` on that response only. This page is rendered per request, which is why a nonce works here and not for the SPA.
+`WithNonce()` publishes a per-request nonce in `HttpContext.Items` under `ScalarOptions.NonceHttpContextItemKey`, the key passed to `UseContentSecurityPolicy`, and the middleware appends `'nonce-…'` to `script-src` on that response only. This page is rendered per request, which is why a nonce works here, unlike for the SPA's unchanged `index.html`.
 
 
 ## What the front end had to give up
@@ -202,9 +202,9 @@ A directive change goes in the host's `ContentSecurityPolicies` class, with a co
 
 - **Development runs report-only** on both hosts (`appsettings.Development.json` sets `"ReportOnly": true`), because the Angular dev server the gateway proxies has its own live-reload machinery. Every other environment enforces.
 - `ReportUri` sends violation reports to a collector; without it, they only show in the browser console. CSP Level 3 deprecates [`report-uri`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri) in favour of [`report-to`](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-to), but browsers still honour it.
-- `Enabled: false` is the break-glass switch, not a configuration choice.
+- `Enabled: false` switches the policy off entirely, for an emergency.
 
-Every change follows the same path: report-only, watch the reports, enforce.
+A change goes out in report-only first, and is enforced once the reports are clean.
 
 
 ## How to verify
@@ -214,7 +214,7 @@ Unit tests cover the type and the middleware (a response the pipeline never reac
 ## Conclusion
 A strict CSP for an Angular SPA locks scripts, connections, frames and forms to one origin and is honest about the two exceptions, which cannot execute code. On the server side, a small immutable policy type, a middleware that writes from `OnStarting` without overwriting an existing header, registered first, and a report-only switch are enough to send a policy on every response and change it safely.
 
-This is how the gateway and the API send their policies in [Blouppy Starter](https://starter.blouppy.com/); the [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) describes the host the SPA is served from.
+Both policies above come from [Blouppy Starter](https://starter.blouppy.com/), whose [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) describes the host the SPA is served from.
 
 
 ## References

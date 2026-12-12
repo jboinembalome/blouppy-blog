@@ -64,7 +64,7 @@ public sealed record ServerEventTopic
 }
 ```
 
-`Kind` is the family (`user` today, `workspace` tomorrow) and `Value` the identifier inside it, kept as a string. `ToString()` gives the wire form that the client sends and that keys the registry; `TryParse` and `ForUser(UserId)` are not shown. A new kind of push teaches the transport nothing new.
+`Kind` is the family (`user` today, `workspace` tomorrow) and `Value` the identifier inside it, kept as a string. `ToString()` gives the wire form that the client sends and that keys the registry; `TryParse` and `ForUser(UserId)` are not shown. A new kind of push needs no change to the transport.
 
 Publishing goes through a port, `IServerEventPublisher.PublishAsync(topic, @event, cancellationToken)`. A `ServerEvent` is a name (the SSE `event:` field) and a payload **already serialized** to JSON, because the frame crosses RabbitMQ and a message contract that carries `object` is hard to deserialize safely.
 
@@ -192,7 +192,7 @@ public IMessagingConfigurator AddRealTimeConsumers()
         .AddInstanceScopedConsumer<ServerEventBroadcastConsumer>();
 ```
 
-A regular consumer shares one queue, so each message reaches one replica: right for work, wrong for a broadcast. `AddInstanceScopedConsumer` gives each process its own queue, deleted when the process stops, so **every replica receives a copy** and calls `hub.Deliver`. The consumer never throws: a redelivery would reach a process that still has no such connection. The bus itself ([Wolverine over RabbitMQ](https://wolverinefx.net/guide/messaging/transports/rabbitmq/)) has [its own article](https://www.blouppy.com/blog/2026-06-09-replacing-masstransit-with-wolverine/).
+A regular consumer shares one queue, so each message reaches one replica, which suits work but not a broadcast. `AddInstanceScopedConsumer` gives each process its own queue, deleted when the process stops, so **every replica receives a copy** and calls `hub.Deliver`. The consumer never throws: a redelivery would reach a process that still has no such connection. The bus itself ([Wolverine over RabbitMQ](https://wolverinefx.net/guide/messaging/transports/rabbitmq/)) has [its own article](https://www.blouppy.com/blog/2026-06-09-replacing-masstransit-with-wolverine/).
 
 
 ## Through the gateway
@@ -221,13 +221,13 @@ The consumer, `NotificationService`, re-reads:
 this._stopListening = this._serverEvents.listen(NOTIFICATIONS_CHANGED, () => this.refresh());
 ```
 
-`refresh()` calls the same two endpoints as a page load and writes the results into [signals](https://angular.dev/guide/signals) that the bell reads. A lost frame costs a stale badge until the next read, never a wrong one.
+`refresh()` calls the same two endpoints as a page load and writes the results into [signals](https://angular.dev/guide/signals) that the bell reads. A lost frame leaves the badge stale until the next read.
 
 
 ## Conclusion
 Server-sent events give us real-time updates over plain HTTP: one `GET` per tab, unbuffered, with a heartbeat for proxies and a `retry:` field for the browser. A `kind:value` topic with one fail-closed authorizer per kind keeps the endpoint generic. A queue per instance lets an in-memory registry work across replicas, and a bounded channel per connection drops frames rather than memory. Those shortcuts are safe for one reason: a frame only says "something changed", and the client re-reads through the same endpoints as a page load.
 
-This is how real-time updates worked in [Blouppy Starter](https://starter.blouppy.com/) until December 2026, from the notification dispatcher to the bell in the Angular shell. It now runs the same design on a SignalR hub, described in [the follow-up article](https://www.blouppy.com/blog/2026-12-03-from-server-sent-events-to-signalr-in-aspnet-core-and-angular/).
+Until December 2026, [Blouppy Starter](https://starter.blouppy.com/) delivered its real-time updates this way, from the notification dispatcher to the bell in the Angular shell. It now runs the same design on a SignalR hub, described in [the follow-up article](https://www.blouppy.com/blog/2026-12-03-from-server-sent-events-to-signalr-in-aspnet-core-and-angular/).
 
 ## References
 - [Server-sent events — HTML Living Standard (WHATWG)](https://html.spec.whatwg.org/multipage/server-sent-events.html) — the `text/event-stream` format, `retry:`, comments and the reconnection model.

@@ -116,7 +116,7 @@ await unitOfWork.CommitAsync(cancellationToken);
 return due.Count;
 ```
 
-Each due row is claimed, and an event carrying the **new** `ClaimId` is published. The publish does not reach RabbitMQ yet: it joins the [Wolverine transactional outbox](https://wolverinefx.net/guide/durability/efcore/), as a row in the same PostgreSQL transaction as the claims. If a redelivery claimed one of these rows in between, its `UPDATE ... AND xmin = ...` matches nothing, EF Core throws, and the **whole** transaction rolls back: the claims *and* the outbox messages. A losing writer leaves nothing behind.
+Each due row is claimed, and an event carrying the **new** `ClaimId` is published. The publish does not reach RabbitMQ yet: it joins the [Wolverine transactional outbox](https://wolverinefx.net/guide/durability/efcore/), as a row in the same PostgreSQL transaction as the claims. If a redelivery claimed one of these rows in between, its `UPDATE ... AND xmin = ...` matches nothing, EF Core throws, and the **whole** transaction rolls back: the claims *and* the outbox messages.
 
 **Redeliver** follows the same shape: `TryRedeliverAsync` calls `delivery.Redeliver()`, which calls `Claim()`, publishes, and the controller commits through `IUnitOfWork`. Whichever commits first wins.
 
@@ -157,7 +157,7 @@ if (!delivery.IsClaimedBy(claimId))
 }
 ```
 
-A message is stale when the broker delivered it twice or the row was re-claimed since; either way, a newer message holds the current token, and the stale copy costs one read, not one HTTP request.
+A message is stale when the broker delivered it twice or the row was re-claimed since; either way, a newer message holds the current token, and the stale copy is dropped after one read, without sending any HTTP request.
 
 After the attempt, `MarkAsSucceeded` or `MarkAsFailed` clears `ClaimId`, and the result is committed with the same `xmin` check, so a writer that touched the row in between makes this commit fail instead of being overwritten.
 
@@ -211,7 +211,7 @@ private static bool IsAssistantProposalDecidedTwice(Exception exception)
 ## Conclusion
 With PostgreSQL, the row version already exists: map a `uint` shadow property to `xmin` with `IsRowVersion()`, name the column explicitly, and the database picks one winner at commit time. When the winner acts later through a message, add a claim token the consumer checks, a lease that lets a forgotten claim be taken back, and one transaction for the claims and the outbox.
 
-This is how webhook deliveries are claimed and sent in [Blouppy Starter](https://starter.blouppy.com/). The [webhooks documentation](https://docs.starter.blouppy.com/modules/webhooks/) covers the rest of the delivery pipeline.
+[Blouppy Starter](https://starter.blouppy.com/) claims and sends its webhook deliveries this way, and its [webhooks documentation](https://docs.starter.blouppy.com/modules/webhooks/) covers the rest of the delivery pipeline.
 
 
 ## References

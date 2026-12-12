@@ -43,7 +43,7 @@ internal sealed class NotificationPurge(IServiceScopeFactory scopeFactory) : Bac
 }
 ```
 
-None of its problems shows on one machine. It runs on **every replica**: three replicas, three purges a day. For a delete that is waste; for a job that sends e-mails, it is a bug. The schedule restarts from zero on every deployment, so a pod that restarts every few hours may never reach its daily run. And if every replica is down when the job was due, nothing knows it was due.
+None of its problems shows on one machine. It runs on **every replica**: three replicas, three purges a day. A duplicated delete only wastes work, but a duplicated e-mail job is a bug. The schedule restarts from zero on every deployment, so a pod that restarts every few hours may never reach its daily run. And if every replica is down when the job was due, nothing knows it was due.
 
 `PeriodicTimer` fixes the drift, not the rest. What is missing is a shared store that says when each job last ran, and a lock so that only one process acts on it.
 
@@ -88,7 +88,7 @@ services.AddQuartz(quartz =>
 services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);
 ```
 
-`InstanceName` is the cluster's identity, so every replica must use the same one. `GenerateInstanceId` gives each process a unique id inside it. The table prefix carries a schema, so Quartz's tables sit in their own `quartz` schema of the application database. `WaitForJobsToComplete` lets a running job finish during a graceful shutdown. One thing Quartz cannot fix: the nodes' clocks must be synchronised, since it compares timestamps written by different machines.
+`InstanceName` is the cluster's identity, so every replica must use the same one. `GenerateInstanceId` gives each process a unique id inside it. The table prefix carries a schema, so Quartz's tables sit in their own `quartz` schema of the application database. `WaitForJobsToComplete` lets a running job finish during a graceful shutdown. The nodes' clocks must still be synchronised, since it compares timestamps written by different machines.
 
 
 ## A job is a thin door
@@ -119,9 +119,9 @@ For work tied to the calendar, a **cron trigger** replaces the simple one. Quart
 
 
 ## The tables are ours
-Quartz can create its tables itself. The Starter refuses: `SchemaProvisioning.Validate` makes the scheduler check the tables at startup and never create or alter one. They come from an EF Core migration that embeds Quartz's own PostgreSQL script, applied by the migration runner before the API starts. The consequence is that a Quartz upgrade that changes the schema needs a migration of its own. The startup check fails loudly if the two drift, which is the point.
+Quartz can create its tables itself. The Starter refuses: `SchemaProvisioning.Validate` makes the scheduler check the tables at startup and never create or alter one. They come from an EF Core migration that embeds Quartz's own PostgreSQL script, applied by the migration runner before the API starts. The consequence is that a Quartz upgrade that changes the schema needs a migration of its own. The startup check fails loudly if the two drift.
 
-Two more traps. Triggers are stored by name, so renaming a job class without keeping its identity leaves an old trigger pointing at a type that no longer exists. And the API's integration tests remove `QuartzHostedService`, otherwise the jobs would purge rows underneath the tests.
+Triggers are also stored by name, so renaming a job class without keeping its identity leaves an old trigger pointing at a type that no longer exists. And the API's integration tests remove `QuartzHostedService`, otherwise the jobs would purge rows underneath the tests.
 
 
 ## When a BackgroundService is still right
@@ -129,7 +129,7 @@ Two more traps. Triggers are stored by name, so renaming a job class without kee
 
 And sometimes neither is needed. The Starter's identity host prunes OpenIddict's expired tokens with a plain `BackgroundService` on a `PeriodicTimer`. Each replica prunes on its own timer, and that is harmless: the delete matches a fixed condition, so a second replica finds nothing left to delete.
 
-The test is simple. If running the job twice, late, or not at all after a restart is harmless, a `BackgroundService` is enough. If any of those is a bug, use a scheduler with a shared store.
+If running the job twice, late, or not at all after a restart is harmless, a `BackgroundService` is enough. If any of those is a bug, use a scheduler with a shared store.
 
 
 ## References

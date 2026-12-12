@@ -108,15 +108,15 @@ internal sealed class RemoveTeamMembershipsWhenOrganizationMemberRemovedIntegrat
 }
 ```
 
-The two mechanisms work together. The event can arrive late, so the handler asks the current fact instead of trusting the message. How the event leaves with the transaction that removed the member is the subject of [domain events, integration events and the outbox](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/).
+The event can arrive late, so the handler asks the current fact instead of trusting the message. How the event leaves with the transaction that removed the member is the subject of [domain events, integration events and the outbox](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/).
 
 `GetReadersAmongAsync` also shows how to avoid N calls in a loop: the method takes a set of users, not one.
 
 
 ## Keeping the line
-A convention that only review enforces erodes. `DomainBoundaryTests` reads the compiled assemblies and fails the build when a domain references another domain or its models, injects a repository another domain owns, or when a `.PublicData` references more than the SharedKernel.
+Review alone does not keep such a convention for long, so `DomainBoundaryTests` reads the compiled assemblies and fails the build when a domain references another domain or its models, injects a repository another domain owns, or when a `.PublicData` references more than the SharedKernel.
 
-One more rule is easy to forget. Splitting the contract out makes mutual dependencies legal: Workspaces can reference `Organizations.PublicData` while Organizations references `Workspaces.PublicData`, and it builds. So the test collects the edges from `Assembly.GetReferencedAssemblies()` and fails on a cycle. With a mediator, it would have nothing to read. The other rules are in [architecture tests that fail the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/).
+Splitting the contract out makes mutual dependencies legal: Workspaces can reference `Organizations.PublicData` while Organizations references `Workspaces.PublicData`, and it builds. So the test collects the edges from `Assembly.GetReferencedAssemblies()` and fails on a cycle. With a mediator, it would have nothing to read. The other rules are in [architecture tests that fail the build](/blog/2026-07-03-architecture-tests-that-fail-the-build/).
 
 All of this pays off from a few modules and more than one team. With two or three modules and one small team, folders and `internal` in one project may be enough.
 

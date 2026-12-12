@@ -74,17 +74,17 @@ The book names a trade-off every Composite has to settle: where does `Add` live?
 - **Safety.** On the composite only, as above. Nobody can add a child to a product, because `Product` has no `Add`. Code that edits the tree has to check the type, with `is Bundle bundle`.
 - **Transparency.** On the component. Every node has `Add` and a list of children; a leaf returns an empty list and throws on `Add`. The client never checks a type, but the compiler no longer stops it from adding a child to a leaf.
 
-In C#, safety is the usual choice. A pattern-matching check is cheap, and a method that throws `NotSupportedException` on half the implementations is a contract that lies. The uniform interface still holds where it matters: `Price()`.
+In C#, safety is the usual choice. A pattern-matching check is cheap, and a method that throws `NotSupportedException` on half the implementations promises what it does not deliver. The uniform interface still holds where it matters: `Price()`.
 
 TypeScript data shapes tend to go the other way. The design-system library of [Blouppy Starter](https://starter.blouppy.com/), `@blouppy/ui`, has one type for a menu row, `UiMenuItem`. A row is an action, a separator when `separator` is `true`, or a group when `items` is set. One recursive type, so it is the transparent variant.
 
 The type check does not disappear, though. It moves to the template. The library does not render a menu model itself, so the caller loops over the rows and asks `@if (item.separator)` to pick a separator or a button. Transparency only moves the branch to the code that produces different markup for different nodes.
 
-The data shape also allows any depth, but the rendering stops at one. The doc comment on `items` says so: nested rows are drawn inline, as a labelled group, "not as a fly-out submenu", because nothing in the app has one. That is a degenerate composite, and an honest one. One level is what a menu panel should have; a fly-out submenu is a different widget with its own keyboard rules.
+The data shape also allows any depth, but the rendering stops at one. The doc comment on `items` says so: nested rows are drawn inline, as a labelled group, "not as a fly-out submenu", because nothing in the app has one. That makes it a degenerate composite, on purpose. One level is what a menu panel should have; a fly-out submenu is a different widget with its own keyboard rules.
 
 
 ## Recursion goes wrong deep down
-A project-management app built on the Starter keeps its workspace sidenav as a tree of the same shape, patched as projects are created and renamed. Finding a node is a depth-first search:
+The project-management app we build on the Starter keeps its workspace sidenav as a tree of the same shape, patched as projects are created and renamed. Finding a node is a depth-first search:
 
 ```ts
 private tryGetMenuItemById(menuItems: WorkspaceSidenavItem[], menuItemId: string): WorkspaceSidenavItem | null {

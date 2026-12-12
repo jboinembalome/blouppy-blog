@@ -152,7 +152,7 @@ The third parties are blocked in those tests, so we also loaded the deploy previ
 
 
 ## Conclusion
-On a static Astro site, `security.csp` gives a hash-based policy for free. What remains is to make the page fit it: no inline handlers, no `set:html` scripts, styles left open on purpose, and the CMS kept apart. `'strict-dynamic'` sounds stricter, but on a site made of islands, check that the islands still load before keeping it. A test that fails on any `securitypolicyviolation` is what keeps the policy honest as the site changes.
+On a static Astro site, `security.csp` gives a hash-based policy for free. What remains is to make the page fit it: no inline handlers, no `set:html` scripts, styles left open on purpose, and the CMS kept apart. `'strict-dynamic'` sounds stricter, but on a site made of islands, check that the islands still load before keeping it. A test that fails on any `securitypolicyviolation` then catches a page the policy breaks as the site changes.
 
 
 ## References

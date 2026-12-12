@@ -56,13 +56,13 @@ else
 }
 ```
 
-The callers inject `ISmsSender` and call it. No `ISmsSender?`, no `if`, nothing to forget. This works because skipping a text message is acceptable. That is the question every null object has to answer.
+The callers inject `ISmsSender` and call it. No `ISmsSender?`, no `if`, nothing to forget. This works because skipping a text message is acceptable, and every null object has to answer whether doing nothing is.
 
 
 ## Doing nothing, or refusing
 The no-op is the textbook version, and it is the dangerous one. It is right when the caller does not care whether the work happened: a log line, a metric, an optional notification. It is wrong when the caller goes on as if something happened that did not: a payment taken, a model answer received, a message verified.
 
-[Blouppy Starter](https://starter.blouppy.com/) runs two integrations without a key, the model provider and payments. A project-management app built on it adds two more for GitHub. Each sits behind a port with a `NotConfigured…` adapter, and none of them is a no-op.
+[Blouppy Starter](https://starter.blouppy.com/) runs two integrations without a key, the model provider and payments. The project-management app we build on it adds two more for GitHub. Each sits behind a port with a `NotConfigured…` adapter, and none of them is a no-op.
 
 `NotConfiguredLlmClient` throws `LlmNotConfiguredException` from every call. There is no sensible empty answer to "draft a description for this workspace": an empty string would be saved, shown and charged for as if it were real. The payment gateway does the same, as told in [a billing module behind an adapter](/blog/2026-10-01-billing-module-behind-an-adapter/).
 
@@ -77,19 +77,19 @@ internal sealed class NotConfiguredGitHubWebhookVerifier : IGitHubWebhookVerifie
 }
 ```
 
-This is **failing closed**. The tempting "do nothing" version of a check is `return true`: nothing to verify, so let it through. On an anonymous endpoint, that turns a missing setting into an open door for forged events. A null object that stands in for a security check gives the answer that denies access. Forgetting a secret then costs a feature, never a breach.
+This is **failing closed**. The tempting "do nothing" version of a check is `return true`: nothing to verify, so let it through. On an anonymous endpoint, that turns a missing setting into an open door for forged events. A null object that stands in for a security check gives the answer that denies access, so a forgotten secret disables the feature and leaves the endpoint closed.
 
 
 ## Asking before calling
 A null object that throws is only safe if callers rarely reach it. So the ports carry an `IsConfigured` property, and each layer reads it. The AI gateway checks it before every call and answers `503` with `ai.unavailable`. The UI reads the same flag from the API and hides every AI entry point. The GitHub validators refuse to connect an installation with a validation error rather than an exception.
 
-The exception in the null object is then the last resort, not the normal path. And the question "is this integration here?" has one answer, computed once from the options.
+The exception in the null object is then a last resort. And the question "is this integration here?" has one answer, computed once from the options.
 
 
 ## Keeping a missing key visible
 A null object makes a missing key a supported state. That is the goal in a fresh clone, and a risk in Production. A deployment that lost its secret starts cleanly, every health check is green, and the feature is just gone.
 
-Two habits keep that visible. First, half a configuration is an error: the GitHub App's options validator accepts all six values empty, and refuses a section where only some are set, with `ValidateOnStart`. A typo stops the host instead of falling back to the null object. Second, an empty configuration is announced: billing registers a hosted service, `StripeConfigurationReport`, that logs a warning at startup outside Development when `Stripe:SecretKey` is empty. One warning line per missing integration means the state is read in the logs, not discovered by a customer.
+To keep it visible, half a configuration is treated as an error: the GitHub App's options validator accepts all six values empty, and refuses a section where only some are set, with `ValidateOnStart`. A typo stops the host instead of falling back to the null object. An empty configuration, for its part, is announced: billing registers a hosted service, `StripeConfigurationReport`, that logs a warning at startup outside Development when `Stripe:SecretKey` is empty. With one warning line per missing integration, the state shows up in the logs before a customer runs into it.
 
 
 ## When a plain null is better

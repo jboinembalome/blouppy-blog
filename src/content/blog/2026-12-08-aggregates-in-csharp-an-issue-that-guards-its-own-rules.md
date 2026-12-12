@@ -69,7 +69,7 @@ public sealed class Order
 
 
 ## An issue that guards its own rules
-A project-management app built on [Blouppy Starter](https://starter.blouppy.com/) applies the same shape to its `Issue`. The constructor refuses an issue that could not exist, and every property has a private setter. Changes are methods named after what happens on the board: `Update`, `Move`, `Reparent`, `MarkAsDeleted`.
+Blouppy, a project-management app on [Blouppy Starter](https://starter.blouppy.com/), applies the same shape to its `Issue`. The constructor refuses an issue that could not exist, and every property has a private setter. Changes are methods named after what happens on the board: `Update`, `Move`, `Reparent`, `MarkAsDeleted`.
 
 Each method decides what is announced. `Move` raises an `IssueMovedDomainEvent` only when the position or the status changed. `Update` raises an event that carries the old and new value of every field. The activity feed, the notifications and the webhooks read those events, so no caller can change a field and skip them. How the events are dispatched in the same transaction is covered in [domain events vs integration events](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/).
 
@@ -95,7 +95,7 @@ public void Reparent(IssueId? parentIssueId)
 }
 ```
 
-The other rules about a parent, "a root in the same project" and "this issue has no children", need other rows. The caller checks them. Only the invariant that needs no lookup lives in the method, and saying so is the most useful thing an aggregate can tell its reader.
+The other rules about a parent, "a root in the same project" and "this issue has no children", need other rows. The caller checks them. Only the invariant that needs no lookup lives in the method.
 
 
 ## Where the boundary runs
@@ -113,7 +113,7 @@ Automatic writes are where setters usually come back. When a merged pull request
 
 **Ceremony.** `Update` takes nine arguments, and a caller that changes only the status passes the other fields back unchanged. Each new field touches the constructor, `Update`, the event and every caller.
 
-**Loading the whole aggregate.** Changing one field means loading the issue and its labels. For bulk changes, the code base steps outside with `ExecuteUpdateAsync`: one SQL statement, no entity loaded, no domain event. That is right when nothing listens, and a silent hole when something later starts to.
+**Loading the whole aggregate.** Changing one field means loading the issue and its labels. For bulk changes, the code base steps outside with `ExecuteUpdateAsync`: one SQL statement, no entity loaded, no domain event. That is fine while nothing listens, but a handler added later will never hear of those changes.
 
 
 ## When getters and setters are enough

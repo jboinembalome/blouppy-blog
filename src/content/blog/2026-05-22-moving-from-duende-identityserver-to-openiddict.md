@@ -127,7 +127,7 @@ OpenIddict reads applications from the database, so on every start an `Applicati
 
 
 ## The authorize and token endpoints
-This is the biggest difference. IdentityServer runs the authorize endpoint itself and calls your login pages. With passthrough, OpenIddict validates the request (client, redirect URI, PKCE, scopes) and then calls **your** action. Here is the authorize endpoint, trimmed to its main path (consent and `max_age` left out):
+IdentityServer runs the authorize endpoint itself and calls your login pages. With passthrough, OpenIddict validates the request (client, redirect URI, PKCE, scopes) and then calls **your** action. Here is the authorize endpoint, trimmed to its main path (consent and `max_age` left out):
 
 ```csharp
 [HttpGet("connect/authorize")]
@@ -226,7 +226,7 @@ Roles go into the access token, for the API's policies; the profile and e-mail i
 
 
 ## Share the keys across replicas
-OpenIddict expects you to provide the keys IdentityServer managed for you. Ephemeral keys differ between replicas and lose every refresh token on a restart; development certificates live in a user's certificate store. Neither fits production.
+OpenIddict expects you to provide the keys IdentityServer managed for you. Ephemeral keys differ between replicas and lose every refresh token on a restart; development certificates live in a user's certificate store.
 
 The Starter's answer is a `ServerKeyRing`, an `IConfigureOptions<OpenIddictServerOptions>` that creates one RSA signing key and one RSA encryption key on first start (`RSA.Create`, then `ExportPkcs8PrivateKey()`). It stores them in a `server_keys` table, protected by Data Protection, whose own key ring is in the same database, and adds them to `SigningCredentials` and `EncryptionCredentials` as `RsaSecurityKey`s.
 
@@ -242,7 +242,7 @@ It runs hourly on a `PeriodicTimer`, two minutes after start, with both retentio
 ## Conclusion
 Moving from Duende IdentityServer to OpenIddict is less about the protocol than about ownership. The issuer, the endpoints, the client IDs, the scopes and the claims stay the same, so the gateway and the API do not notice. The login decision and the claims become an ordinary controller and a small factory you test like the rest of the code. The cost is what IdentityServer did for you: client sync, a shared key ring and a pruning job, each a few dozen lines. Keycloak was the other option, at the price of a separate Java container and sign-in pages rewritten as Keycloak themes.
 
-The identity host of [Blouppy Starter](https://starter.blouppy.com/) is built this way, behind a YARP gateway and in front of an ASP.NET Core API.
+[Blouppy Starter](https://starter.blouppy.com/) runs its identity host on OpenIddict along these lines, behind a YARP gateway and in front of an ASP.NET Core API.
 
 
 ## References

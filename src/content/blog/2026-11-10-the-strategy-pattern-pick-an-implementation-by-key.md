@@ -100,10 +100,10 @@ internal sealed class ReportExportService(IEnumerable<IReportExporter> exporters
 }
 ```
 
-Adding a format is a new value in the enum, a new class and a registration line; `ReportExportService` does not change, and its callers only know `IReportExportService`. The strategies and the service are scoped: a strategy can then take any dependency, a `DbContext` included, and the service never holds one beyond its request (see [the captive dependency](/blog/2026-05-07-dotnet-di-lifetimes-and-the-captive-dependency/)). Three details are worth keeping:
+Adding a format is a new value in the enum, a new class and a registration line; `ReportExportService` does not change, and its callers only know `IReportExportService`. The strategies and the service are scoped: a strategy can then take any dependency, a `DbContext` included, and the service never holds one beyond its request (see [the captive dependency](/blog/2026-05-07-dotnet-di-lifetimes-and-the-captive-dependency/)).
 
 - **`ToDictionary` throws on a duplicate key.** Two classes claiming `Pdf` fail as soon as the service is built, instead of one being silently ignored.
-- **What happens when no strategy matches is a decision.** Here an exception is right: a format without an exporter is a bug. [Blouppy Starter](https://starter.blouppy.com/) makes the opposite choice for its real-time topics, where each kind of topic has an authorizer picked the same way: when no authorizer matches, the request is refused, so a kind whose authorizer was forgotten is closed rather than open. Silently doing nothing is rarely the right answer.
+- **What happens when no strategy matches is a decision.** Here an exception is right: a format without an exporter is a bug. [Blouppy Starter](https://starter.blouppy.com/) makes the opposite choice for its real-time topics, where each kind of topic has an authorizer picked the same way: when no authorizer matches, the request is refused, so a kind whose authorizer was forgotten is closed rather than open. Silently doing nothing would hide the missing strategy.
 - **The discriminant does not have to be an enum.** A `string` works the same way when the key comes from outside, such as a file extension or a route value.
 
 
@@ -114,7 +114,7 @@ That saves the dictionary, but the key moves from the class to the registration,
 
 
 ## When a switch is enough
-A class, a registration and a test per variant is real weight. When the variants are a few lines, need no dependency and are unlikely to grow, the `switch` above reads better. A strategy pays off when each variant has its own collaborators, its own edge cases and its own tests.
+A class, a registration and a test per variant is real weight. When the variants are a few lines, need no dependency and are unlikely to grow, the `switch` above reads better. That weight is worth carrying once each variant needs its own dependencies, handles its own corner cases and is tested on its own.
 
 Not every Strategy picks one implementation, either. In an [issue activity log](/blog/2026-11-10-the-strategy-pattern-an-issue-activity-log/), every field has its own strategy and all of them run on each change, chosen by generic type rather than by key.
 

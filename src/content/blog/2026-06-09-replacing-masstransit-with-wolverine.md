@@ -195,7 +195,7 @@ Each delivery gets its own scope, primed with Wolverine's `MessageContext` befor
 
 
 ## A test that keeps the library inside
-A boundary that only lives in a README does not survive the next deadline, so the rule is a test (abridged):
+An architecture test holds the rule (abridged):
 
 ```csharp
 private static readonly string[] BusLibraryPrefixes = ["Wolverine", "JasperFx", "Weasel", "MassTransit"];
@@ -226,9 +226,9 @@ The ports duplicate concepts the library already has, and each new event needs a
 
 
 ## Conclusion
-Switching message bus is painful when the library's types are everywhere. With ports and adapters, a domain publishes through `IIntegrationEventPublisher<T>` and reacts through `IIntegrationEventHandler<T>`, a module or adapter declares itself through `IMessagingConfigurator`, and Wolverine appears in one project. The hard part is not the domains but the leaks around them; closing them and locking the result with an architecture test makes the next switch one adapter to rewrite.
+Switching message bus is painful when the library's types are everywhere. With ports and adapters, a domain publishes through `IIntegrationEventPublisher<T>` and reacts through `IIntegrationEventHandler<T>`, a module or adapter declares itself through `IMessagingConfigurator`, and Wolverine appears in one project. Most of the work lies in the leaks around the domains. Closing them and locking the result with an architecture test makes the next switch one adapter to rewrite.
 
-Messaging in [Blouppy Starter](https://starter.blouppy.com/) is built this way: Wolverine over RabbitMQ behind the messaging adapter, with the outbox in each host's own database.
+[Blouppy Starter](https://starter.blouppy.com/) runs its messaging on this design: Wolverine over RabbitMQ behind the messaging adapter, with the outbox in each host's own database.
 
 
 ## References

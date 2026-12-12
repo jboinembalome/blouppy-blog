@@ -64,7 +64,7 @@ The lambdas inside each `SetProperty` are still translated to SQL. Only the oute
 
 
 ## What we give up
-`SaveChanges` is where EF Core does its work. Bypassing it bypasses all of it.
+Bypassing `SaveChanges` also bypasses the work EF Core does there.
 
 **The change tracker goes stale.** If the context already tracks one of the rows, its entity keeps the old values. If that entity is then modified, the next `SaveChanges` writes the stale values back over the bulk change. Run bulk statements in a context that has not loaded those rows.
 

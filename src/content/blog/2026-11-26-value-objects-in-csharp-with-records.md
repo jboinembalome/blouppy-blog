@@ -25,7 +25,7 @@ A value object puts the rule in one constructor.
 
 
 ## Entity or value
-The pattern comes from Eric Evans' *Domain-Driven Design*. An **entity** has an identity that lasts while its attributes change. A **value object** is defined entirely by its attributes: two amounts of 10 EUR are the same amount. Three properties follow. Two instances with the same attributes are equal. Changing a value means building a new one. And the constructor refuses what the concept cannot be, so once we hold an instance, we no longer check it.
+The pattern comes from Eric Evans' *Domain-Driven Design*. An **entity** has an identity that lasts while its attributes change. A **value object** is defined entirely by its attributes: two amounts of 10 EUR are the same amount. So two instances with the same attributes are equal. Changing a value means building a new one. And the constructor refuses what the concept cannot be, so once we hold an instance, we no longer check it.
 
 
 ## A record does most of the work
@@ -46,7 +46,7 @@ public sealed record Amount(decimal Value, Currency Currency)
 
 
 ## The `with` trap
-Notice that `Value` is declared `{ get; }`, not `{ get; init; }`. That is on purpose. Here is the version most of us would write first:
+`Value` is declared `{ get; }`, not `{ get; init; }`, on purpose. Here is the version most of us would write first:
 
 ```csharp
 public sealed record Amount(decimal Value, Currency Currency)
@@ -64,7 +64,7 @@ There are three fixes. Make the property get-only, as the Starter does: `price w
 
 
 ## Equality stops at collections
-A record compares each field with `EqualityComparer<T>.Default`. For an array or a `List<T>`, that is reference equality, so `new Tags(["a"]) == new Tags(["a"])` is `false`. A value object holding a collection either overrides `Equals` and `GetHashCode`, or the collection is compared explicitly where it matters. A project-management app built on the Starter does the latter: when an issue's labels change, the handler compares the old and new label IDs as sets.
+A record compares each field with `EqualityComparer<T>.Default`. For an array or a `List<T>`, that is reference equality, so `new Tags(["a"]) == new Tags(["a"])` is `false`. A value object holding a collection either overrides `Equals` and `GetHashCode`, or the collection is compared explicitly where it matters. Blouppy, our project-management app built on the Starter, does the latter: when an issue's labels change, the handler compares the old and new label IDs as sets.
 
 
 ## Storing it with EF Core 10
@@ -96,7 +96,7 @@ The Starter's organization slug is a plain `string`. A static class, `Organizati
 
 A guarded primitive is enough when one aggregate owns the value, when nothing computes with it, and when it crosses many edges that would each need a conversion. A value object pays off when the value travels inside the domain, has more than one field, or has operations of its own: an amount with its currency, quiet hours that wrap midnight.
 
-One cost stays either way: a value object throws at construction. That is right inside the domain, but user input still needs a validator that returns a readable error before the constructor is reached.
+Either way, a value object throws at construction. That is right inside the domain, but user input still needs a validator that returns a readable error before the constructor is reached.
 
 
 ## References

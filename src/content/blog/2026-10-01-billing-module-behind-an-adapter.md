@@ -162,7 +162,7 @@ public ProviderSubscriptionState? TryReadNotification(
 
 What comes out is a `ProviderSubscriptionState` in the module's vocabulary. The organization and plan are read back from the **metadata** the adapter wrote on the checkout session.
 
-The Web controller knows even less: its anonymous `NotifyAsync` action reads the raw body and the headers into a case-insensitive dictionary and hands both to `IPaymentNotificationEndpoint`, the module's only public contract that speaks HTTP. The endpoint is anonymous because the signature is the credential. It acknowledges every authentic notification, since the provider retries anything it does not see accepted. An unauthenticated payload throws and becomes a `400`, never a silently accepted subscription state.
+The Web controller knows even less: its anonymous `NotifyAsync` action reads the raw body and the headers into a case-insensitive dictionary and hands both to `IPaymentNotificationEndpoint`, the module's only public contract that speaks HTTP. The endpoint is anonymous because the signature is the credential. It acknowledges every authentic notification, since the provider retries anything it does not see accepted. An unauthenticated payload throws and becomes a `400`, so its subscription state is never recorded.
 
 
 ## Stripe that runs unconfigured
@@ -187,7 +187,7 @@ internal sealed class NotConfiguredPaymentGateway : IPaymentGateway
 }
 ```
 
-It is not a fake: every payment is refused, and the reads that have a sensible empty answer return it, so the billing page opens. The global exception handler maps `BillingNotConfiguredException` to a `503`: the host's state, not the caller's mistake.
+It is not a fake: every payment is refused, and the reads that have a sensible empty answer return it, so the billing page opens. The global exception handler maps `BillingNotConfiguredException` to a `503`, since the cause is the host's configuration rather than the request.
 
 The module registers it by default, and `AddStripePaymentGateway` replaces it only when a key exists:
 
@@ -216,7 +216,7 @@ public IServiceCollection AddStripePaymentGateway(IConfiguration configuration)
 }
 ```
 
-- Without `Stripe:SecretKey`, billing is **disabled**: a supported state, not a crash.
+- Without `Stripe:SecretKey`, billing is **disabled**, and the application still starts.
 - `GET /api/v1/billing/status` exposes `IBillingAvailability` as `{ "paymentsEnabled": false }`, and the SPA hides every upgrade, portal and cancel button.
 - With a key in Production, `StripeOptionsValidator` refuses to start without a `whsec_` webhook secret and the four price ids ([options validation](https://learn.microsoft.com/dotnet/core/extensions/options) with `ValidateOnStart`), so a half-configured provider fails at startup, not at the first customer.
 
@@ -250,7 +250,7 @@ Billing knows the product's published contracts; the product never references Bi
 ## Conclusion
 Stripe leaks when the code asks the wrong question. Asking *"what is this organization entitled to?"* makes the product depend on a projection, and billing becomes a module with its own schema. Inside it, `StripePaymentGateway` is the only class that knows the provider, and `NotConfiguredPaymentGateway` makes "no key" a supported state: the app starts, the pricing page works, and anything that would charge answers `503`.
 
-This is how billing works in [Blouppy Starter](https://starter.blouppy.com/); the [billing module page](https://docs.starter.blouppy.com/modules/billing/) has the configuration details.
+[Blouppy Starter](https://starter.blouppy.com/) ships its billing on this design, and its [billing module page](https://docs.starter.blouppy.com/modules/billing/) lists the configuration keys.
 
 ## References
 - [Receive Stripe events in your webhook endpoint (Stripe)](https://docs.stripe.com/webhooks) — signature verification with `Stripe-Signature` and the webhook secret.

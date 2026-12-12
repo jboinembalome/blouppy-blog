@@ -24,9 +24,9 @@ The first paged endpoint of an API is almost always `Skip((page - 1) * size).Tak
 ## Why OFFSET gets slow and wrong
 `Skip(5000).Take(50)` becomes `ORDER BY occurred_at DESC LIMIT 50 OFFSET 5000`. The database cannot jump to row 5,001. It walks the order, reads the 5,000 rows before it and throws them away. Page 100 reads a hundred times more than page 1, even with an index.
 
-The second problem is correctness. An offset is a position counted from the top, and the top moves. If a row is inserted at the head between page 1 and page 2, every row shifts down by one. The last row of page 1 comes back as the first row of page 2. A deletion does the opposite, and one row is never shown. On a feed or an audit log, this is the normal case.
+An offset is also a position counted from the top, and the top moves. If a row is inserted at the head between page 1 and page 2, every row shifts down by one. The last row of page 1 comes back as the first row of page 2. A deletion does the opposite, and one row is never shown. On a feed or an audit log, this is the normal case.
 
-There is a quieter issue too. If the `ORDER BY` is not unique, PostgreSQL may return tied rows in a different order on each query. Offset then repeats or skips rows even on a table that does not move.
+If the `ORDER BY` is not unique, PostgreSQL may return tied rows in a different order on each query. Offset then repeats or skips rows even on a table that does not move.
 
 
 ## Continue after the last row
@@ -96,7 +96,7 @@ The client should not build `(occurred_at, id)` itself. The server writes the di
 - **Values round-trip exactly.** A `DateTimeOffset` travels as its `UtcTicks`, under the invariant culture. A key rounded to the millisecond would name a row that does not exist.
 - **A bad cursor is the client's error.** Anything that fails to decode, from the base64 to a value of the wrong type, becomes an `InvalidCursorException`, and an action filter answers it with a 400 validation problem instead of a 500.
 
-"Opaque" means the client must not depend on the format, not that it is secret. Anyone can forge a cursor, which is fine: it is only a position, and the organization filter is applied on the server for every request.
+"Opaque" only means that the client must not depend on the format. Anyone can forge a cursor, which is fine: it is only a position, and the organization filter is applied on the server for every request.
 
 On the Angular side, a cursor page fits a "load more" button. The audit log screen keeps the entries and the next cursor in signals, and appends each new page. When the filters change, it resets the cursor first: an old cursor with new filters would ask for "rows after this position" in a different list.
 

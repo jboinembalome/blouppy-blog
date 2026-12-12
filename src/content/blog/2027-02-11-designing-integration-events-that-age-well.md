@@ -54,13 +54,13 @@ What an event leaves out matters too. A message sits in an outbox table, a broke
 ## The name of the type is part of the contract
 The Starter's events live in the messaging port, `Blouppy.Infrastructure.Messaging.Abstractions`, which depends on the shared kernel only. An event can carry a typed id, never a domain model.
 
-There is a trap here. The Starter names each RabbitMQ exchange after the message type, with Wolverine's `ToMessageTypeName()`, which by default is the type's full name. **The namespace and the class name are part of the contract.** Moving the record to a tidier folder, with a namespace to match, creates a new exchange on the next deploy. A consumer still bound to the old one stops receiving messages, with no error anywhere.
+The Starter names each RabbitMQ exchange after the message type, with Wolverine's `ToMessageTypeName()`, which by default is the type's full name. **The namespace and the class name are part of the contract.** Moving the record to a tidier folder, with a namespace to match, creates a new exchange on the next deploy. A consumer still bound to the old one stops receiving messages, with no error anywhere.
 
 Between the API and the identity host, deployed separately, the Starter adds a wire shape: a record of primitives, declared on both sides under the same full name. Neither host references the other's code.
 
 
 ## Add, never rename
-During a rolling update, the outbox and the queues still hold messages written by the previous version. A change to an event must be readable in both directions. The rules:
+During a rolling update, the outbox and the queues still hold messages written by the previous version. A change to an event must be readable in both directions:
 
 - **Add fields at the end, with a default.** An older message still deserializes, and gets the default.
 - **Choose the default for safety.** It is what an old message means from now on.
@@ -81,7 +81,7 @@ public sealed record OrganizationEntitlementsChangedIntegrationEvent(
     bool AllowsSso = false) : IIntegrationEvent;
 ```
 
-In this event, `null` means unlimited. For `MonthlyAiCredits`, an old message reading as `null` is acceptable, since each person's own allowance still bounds the use. For `MonthlyAutomationAiCredits`, the pool for AI work that runs on its own, unlimited would be an open tap. So an old message reads as `0`, nothing automatic, until the next event sets the real figure. Two defaults, each chosen for what it does to an old message.
+In this event, `null` means unlimited. For `MonthlyAiCredits`, an old message reading as `null` is acceptable, since each person's own allowance still bounds the use. For `MonthlyAutomationAiCredits`, the pool for AI work that runs on its own, unlimited would be an open tap. So an old message reads as `0`, nothing automatic, until the next event sets the real figure.
 
 
 ## Late, twice, or out of order

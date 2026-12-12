@@ -45,11 +45,11 @@ var response = await httpClient.PostAsync(uri, content, cancellationToken);
 
 There are **two** DNS resolutions here: ours, and the socket's when `HttpClient` connects. We inspected the first; the connection uses the second. This time-of-check to time-of-use (TOCTOU) race is what **DNS rebinding** exploits: the attacker's DNS server answers our check with a public address and a very short TTL, then answers the socket's lookup with `127.0.0.1`. The same happens over days: a URL saved today with a public address can be repointed tomorrow.
 
-So the rule is: **resolve, check, then connect to the address we checked**. Never hand the hostname back to the socket.
+So we **resolve, check, then connect to the address we checked**, and never hand the hostname back to the socket.
 
 
 ## Judge address ranges, not hostnames
-A deny-list of hostnames cannot work: `localhost`, `127.0.0.1`, `[::ffff:127.0.0.1]` and any DNS name pointed at `127.0.0.1` are the same request. Only the **address** tells the truth, so the [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) recommends judging the resolved IP. Here is the core of `PublicAddressGuard` (`Blouppy.Aspire.ServiceDefaults/Security/Outbound/PublicAddressGuard.cs`):
+A deny-list of hostnames cannot work: `localhost`, `127.0.0.1`, `[::ffff:127.0.0.1]` and any DNS name pointed at `127.0.0.1` are the same request. The [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) recommends judging the resolved **address** instead. Here is the core of `PublicAddressGuard` (`Blouppy.Aspire.ServiceDefaults/Security/Outbound/PublicAddressGuard.cs`):
 
 ```csharp
 public static class PublicAddressGuard
@@ -109,7 +109,7 @@ The unit tests, `PublicAddressGuardTests`, read like a list of known escapes (`6
 
 
 ## Layer 1: refuse the URL at save time
-The first layer does not protect us; it helps the user. When someone saves a webhook, the form should say *why* the URL is refused. Here is `WebhookUrlPolicy` (`Blouppy.Infrastructure.Webhooks/WebhookUrlPolicy.cs`), trimmed:
+The first layer is for the user: when someone saves a webhook, the form should say *why* the URL is refused. Here is `WebhookUrlPolicy` (`Blouppy.Infrastructure.Webhooks/WebhookUrlPolicy.cs`), trimmed:
 
 ```csharp
 public async Task<string?> TryGetRejectionReasonAsync(
@@ -148,7 +148,7 @@ It refuses anything that is not an absolute `https` URL (which rules out `file:/
 
 
 ## Layer 2: check the address the socket connects to
-Now the layer that matters. [`SocketsHttpHandler.ConnectCallback`](https://learn.microsoft.com/dotnet/api/system.net.http.socketshttphandler.connectcallback) lets us open the TCP connection ourselves, so we can resolve, check and connect in one place. Here is the heart of `PublicOnlyHttpHandler.Create` (`Blouppy.Aspire.ServiceDefaults/Security/Outbound/PublicOnlyHttpHandler.cs`):
+[`SocketsHttpHandler.ConnectCallback`](https://learn.microsoft.com/dotnet/api/system.net.http.socketshttphandler.connectcallback) lets us open the TCP connection ourselves, so we can resolve, check and connect in one place. Here is the heart of `PublicOnlyHttpHandler.Create` (`Blouppy.Aspire.ServiceDefaults/Security/Outbound/PublicOnlyHttpHandler.cs`):
 
 ```csharp
 ConnectCallback = async (context, cancellationToken) =>
@@ -236,13 +236,13 @@ services
     });
 ```
 
-> **_Note:_**  `handlers.Clear()` matters. If your host adds `AddStandardResilienceHandler()` and `AddServiceDiscovery()` to every client through `ConfigureHttpClientDefaults`, as the Aspire service defaults do, the webhook client inherits them. Service discovery would resolve a user-typed host against your own service names, a second resolver in front of ours, and the resilience handler would retry a `POST` the subscriber may already have acted on.
+> **_Note:_**  If your host adds `AddStandardResilienceHandler()` and `AddServiceDiscovery()` to every client through `ConfigureHttpClientDefaults`, as the Aspire service defaults do, the webhook client inherits them unless `handlers.Clear()` removes them. Service discovery would resolve a user-typed host against your own service names, a second resolver in front of ours, and the resilience handler would retry a `POST` the subscriber may already have acted on.
 
 
 ## Conclusion
 An outgoing call to a URL a user chose must be checked where the connection is made, not where the URL is saved. With `SocketsHttpHandler.ConnectCallback`, we resolve the name once, filter the addresses by **range** (IPv4 as a deny-list, IPv6 as an allow-list of global unicast) and connect to exactly those. No redirects, no proxy, no cookies, short-lived pooled connections and a bounded response body close the side doors.
 
-This is how outgoing webhooks, and the identity host's fetches of client metadata documents and SSO configuration, are built in [Blouppy Starter](https://starter.blouppy.com/): one shared handler in the service defaults, so the next feature that calls a URL somebody else chose reuses it rather than a copy.
+In [Blouppy Starter](https://starter.blouppy.com/), outgoing webhooks and the identity host's fetches of client metadata documents and SSO configuration all go through this one handler, shared in the service defaults, so the next feature that calls a URL somebody else chose reuses it rather than a copy.
 
 
 ## References

@@ -41,11 +41,11 @@ chunk-ruWW7kYx.js   | organization-routes              | 211.07 kB |            
 
 The table says how big a chunk is, not what is in it. `ng build --stats-json` writes `dist/stats.json`, an esbuild metafile listing every input of every output. [esbuild's bundle analyzer](https://esbuild.github.io/analyze/) turns it into a treemap.
 
-That is how the Starter found a dependency it did not use. The analyzer showed `@angular/animations` among the largest inputs of `main`. `provideAnimations()` registered it in `app.config.ts`, but nothing in the app declared an animation trigger. Removing both took the initial total from 864 kB to 800 kB raw, and `main` from 272 kB to 208 kB. Guessing would not have found it.
+That is how the Starter found a dependency it did not use. The analyzer showed `@angular/animations` among the largest inputs of `main`. `provideAnimations()` registered it in `app.config.ts`, but nothing in the app declared an animation trigger. Removing both took the initial total from 864 kB to 800 kB raw, and `main` from 272 kB to 208 kB.
 
 
 ## A budget that fails the build
-Measuring once is a snapshot. A **budget** turns the number into a check on every build. It lives in the production configuration of `angular.json`. Here are the Starter's:
+A **budget** turns the number into a check on every build. It lives in the production configuration of `angular.json`. Here are the Starter's:
 
 ```json
 "budgets": [
@@ -82,7 +82,7 @@ Some heavy code sits inside a page that is already loaded. The Starter's assista
 
 That is the 941 kB `assistant-conversation-component` chunk, larger than the whole initial load. Preloading does not fetch deferred chunks, so a visitor who never opens the assistant never downloads it. The trigger is `on immediate` because the `@if` already guards it. `on viewport`, `on interaction` and `prefetch on idle` fit other cases.
 
-The split needs two conditions. The deferred components must be standalone. And they must not be used anywhere else in the file outside the block: a `viewChild()` query on one of them silently makes it eager again.
+For the split to happen, the deferred components must be standalone, and they must not be used anywhere else in the file outside the block: a `viewChild()` query on one of them silently makes it eager again.
 
 
 ## Libraries loaded on demand

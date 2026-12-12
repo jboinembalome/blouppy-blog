@@ -71,7 +71,7 @@ Zoneless was experimental in Angular 18, became stable as `provideZonelessChange
 ## A library that knows nothing about Angular
 The front end of [Blouppy Starter](https://starter.blouppy.com/) does not even install zone.js. Its toast timer and its server-sent events stream follow the greeting's rule: the callback writes a signal, and the screen follows. No component injects `ChangeDetectorRef`.
 
-The rich-text editor was the instructive case. It wraps tiptap, whose state is not a signal, and its toolbar asks the editor `isActive('bold')` straight from the template. The first version only copied the current heading level into a signal on tiptap's events. A click on the toolbar's Bold button refreshed the view, since a template listener ran. Ctrl+B or a paste did not: the mark changed, nothing notified Angular, and the button stayed inactive. The fix is a revision counter that every tiptap event bumps, and that `isActive` reads (simplified):
+The rich-text editor wraps tiptap, whose state is not a signal, and its toolbar asks the editor `isActive('bold')` straight from the template. The first version only copied the current heading level into a signal on tiptap's events. A click on the toolbar's Bold button refreshed the view, since a template listener ran. Ctrl+B or a paste did not: the mark changed, nothing notified Angular, and the button stayed inactive. The fix is a revision counter that every tiptap event bumps, and that `isActive` reads (simplified):
 
 ```ts
 private readonly _editorState = signal(0);
@@ -93,7 +93,7 @@ public isActive(name: string): boolean {
 }
 ```
 
-Reading the signal makes the template depend on it. The value itself is meaningless; only the change matters.
+Reading the signal makes the template depend on it. The counter's value is never used for anything else.
 
 
 ## What breaks

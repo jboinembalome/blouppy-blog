@@ -54,7 +54,7 @@ The project reference generates the `Projects.Blouppy_Aspire_AppHost` type that 
 
 
 ## Build the graph from the real AppHost
-The key decision is to **not** describe the system a second time. The AppHost's `Program.cs` already says what the system is; the suite reads it.
+The suite does **not** describe the system a second time: the AppHost's `Program.cs` already says what the system is, and the suite reads it.
 
 ```csharp
 public async ValueTask InitializeAsync()
@@ -92,7 +92,7 @@ public async ValueTask InitializeAsync()
 }
 ```
 
-This is a trimmed version of `BlouppyGraph` (`e2e/Blouppy.E2E.Fixtures/BlouppyGraph.cs`). Each adjustment has a reason:
+This is a trimmed version of `BlouppyGraph` (`e2e/Blouppy.E2E.Fixtures/BlouppyGraph.cs`), adjusted as follows:
 - **Fixed ports.** The testing builder [randomizes ports by default](https://learn.microsoft.com/dotnet/aspire/testing/overview). Here every host reads the others' URLs from configuration, and the gateway's redirect URI is registered at the identity host, so the graph keeps the ports the AppHost declares.
 - **Parameters.** The secret parameters normally come from user secrets; `AppHostParameters.Defaults` supplies throwaway values, which a `Parameters__<name>` variable can override.
 - **Session containers.** Development keeps PostgreSQL, RabbitMQ and the others in persistent containers on named volumes, and reusing them would sign in with whatever password first created the volume. `ContainerLifetime.Session` gives the run its own containers (the real fixture also makes each volume anonymous).
@@ -242,7 +242,7 @@ It does not replace the integration tests, which stay the fast, precise net for 
 ## Conclusion
 `Aspire.Hosting.Testing` starts the very graph the AppHost describes, with fixed ports, the run's own containers and a pinned environment. Readiness comes from the resource states Aspire reports, a scripted OpenID Connect flow gives a genuine session without a browser, and Reqnroll keeps the scenarios readable. The suite reaches what integration tests cannot: the cookie exchanged for a token, the token accepted by the API, and an event crossing RabbitMQ.
 
-This is how the end-to-end suite of [Blouppy Starter](https://starter.blouppy.com/) is built. Its [end-to-end guide](https://docs.starter.blouppy.com/guides/testing/end-to-end/) lists what each feature file proves.
+The fixtures and steps above are trimmed from [Blouppy Starter](https://starter.blouppy.com/), whose [end-to-end guide](https://docs.starter.blouppy.com/guides/testing/end-to-end/) lists what each feature file proves.
 
 ## References
 - [Aspire testing overview (Microsoft Learn)](https://learn.microsoft.com/dotnet/aspire/testing/overview) — `DistributedApplicationTestingBuilder`, and disabling port randomization.

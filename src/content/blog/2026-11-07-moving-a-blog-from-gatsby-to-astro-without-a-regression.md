@@ -31,7 +31,7 @@ Before touching anything, we built the Gatsby site one last time and kept the ou
 2. **Pixel diffs**: what a reader sees, in both themes and at three widths.
 3. **Interaction scripts**: what a reader does, such as searching, filtering and copying code.
 
-A difference is either a bug or an intended change. Nothing is left unexplained.
+Each difference had to be explained, as a bug or as an intended change.
 
 
 ## Keep the URLs
@@ -142,7 +142,7 @@ A few lines of Pillow compare the images and report the bounding box of what dif
 
 - **CSS order**: Gatsby loaded Prism's styles after the site's. Loading them before shifted line numbers by a fraction of a pixel.
 - **A crop**: the About portrait used a 4:5 ratio that Gatsby's image wrapper applied implicitly.
-- **Minifiers**: the new CSS minifier wrote `30.0001px` where the old one wrote `30px`, which moved antialiasing but nothing visible. A diff is not always a bug, but it always deserves a look.
+- **Minifiers**: the new CSS minifier wrote `30.0001px` where the old one wrote `30px`, which moved antialiasing but nothing visible.
 
 When a diff is hard to read, comparing the bounding box and computed style of every element (`getBoundingClientRect()` and `getComputedStyle()`) on both builds points at the first one that moved.
 

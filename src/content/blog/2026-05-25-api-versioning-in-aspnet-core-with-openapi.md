@@ -20,7 +20,7 @@ tags:
 
 An API has clients we do not control. The day we rename a field or remove an endpoint, a mobile app released six months ago starts failing, and its users cannot fix it. Versioning lets the contract change while the old one keeps answering.
 
-It has a price: two code paths, two documents, a deprecation to announce. Many APIs pay it for nothing.
+It has a price: two code paths, two documents, a deprecation to announce, and many APIs pay it without needing to.
 
 
 ## When you do not need a version
@@ -77,7 +77,7 @@ A request for an undeclared version gets a problem details response. Once more t
 ## Deprecating a version
 A deprecated `1.0` keeps working. Its responses now also carry `api-deprecated-versions: 1.0`. That tells a client it should move. A **sunset policy** tells it when it must: `options.Policies.Sunset(1.0).Effective(date).Link(url)` adds a `Sunset` header and a `Link` to a human-readable page.
 
-Headers are read by tools, rarely by people. A deprecation still needs an announcement, a date, and a look at the logs before that date to see who still calls the old version.
+Since tools read these headers far more often than people do, a deprecation still needs an announcement, a date, and a look at the logs before that date to see who still calls the old version.
 
 The built-in OpenAPI generator does not read the `Deprecated` flag by itself. An operation transformer copies it: when `context.Description.IsDeprecated()` is true, it sets `operation.Deprecated = true`.
 
