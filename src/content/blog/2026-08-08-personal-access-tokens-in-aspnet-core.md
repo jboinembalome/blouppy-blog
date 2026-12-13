@@ -196,7 +196,7 @@ Token requests go through a global partitioned [rate limiter](https://learn.micr
 ## Conclusion
 With reference tokens, OpenIddict mints each token through its own pipeline, one ad-hoc authorization makes it revocable alone, and the API introspects it, caches the answer for a minute and widens its policies by scope. The identity server stays the single authority, and a future OAuth client goes through the same door.
 
-In [Blouppy Starter](https://starter.blouppy.com/), the same tokens also reach its MCP server, and the [identity documentation](https://docs.starter.blouppy.com/architecture/identity/) describes the server they come from.
+In Blouppy Starter, the same tokens also reach its MCP server, and the [identity documentation](https://docs.starter.blouppy.com/architecture/identity/) describes the server they come from.
 
 
 ## References

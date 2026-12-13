@@ -38,7 +38,7 @@ Each rule is short and names real types. "References point inward" is a slogan. 
 
 
 ## A rule with its reason
-A bare rule gets followed literally, then broken the first time the agent meets a case the rule did not foresee. A rule with its reason can be applied to that case. The `CLAUDE.md` of [Blouppy Starter](https://starter.blouppy.com/), a .NET 10 and Angular code base, gives the reason in a sentence at most:
+A bare rule gets followed literally, then broken the first time the agent meets a case the rule did not foresee. A rule with its reason can be applied to that case. The `CLAUDE.md` of Blouppy Starter, a .NET 10 and Angular code base, gives the reason in a sentence at most:
 
 ```markdown
 **Every domain registers itself.** `AddValidatorsFromAssembly`, `AddBlouppyEvents` and the

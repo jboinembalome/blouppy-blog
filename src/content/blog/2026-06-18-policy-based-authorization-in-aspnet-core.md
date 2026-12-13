@@ -63,7 +63,7 @@ Handlers are registered as `IAuthorizationHandler` and may take dependencies lik
 
 The textbook form passes a loaded entity. That means reading the entity before we know whether the caller may see it. Passing an **identifier** instead, and letting the handler look up what it needs, avoids the read and keeps the controller thin.
 
-[Blouppy Starter](https://starter.blouppy.com/) does this for every organization-scoped rule. They all ask the same question: *"what is this user's role in the organization this resource belongs to?"*. Members are `Viewer`, `Member` or `Admin`, and the owner passes every check. Three policies, `Read`, `Contribute` and `Manage`, each carry a `MinimumRoleRequirement`. One generic handler answers them, here trimmed to the role check:
+Blouppy Starter does this for every organization-scoped rule. They all ask the same question: *"what is this user's role in the organization this resource belongs to?"*. Members are `Viewer`, `Member` or `Admin`, and the owner passes every check. Three policies, `Read`, `Contribute` and `Manage`, each carry a `MinimumRoleRequirement`. One generic handler answers them, here trimmed to the role check:
 
 ```csharp
 internal abstract class MembershipAuthorizationHandlerBase<TResource> : IAuthorizationHandler

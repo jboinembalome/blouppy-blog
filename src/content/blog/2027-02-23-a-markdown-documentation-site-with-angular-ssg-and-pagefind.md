@@ -48,7 +48,7 @@ An npm `prebuild` script runs it, and `src/app/generated` goes in `.gitignore`: 
 
 Prerendering takes two settings with `@angular/ssr`. The build gets a server entry and `"outputMode": "static"` in `angular.json`, and a single server route asks for `RenderMode.Prerender` on `'**'`. The builder reads the router configuration to find the pages. The generated routes are literal paths with no `:id`, so every page is found without a `getPrerenderParams`.
 
-[Blouppy Starter](https://starter.blouppy.com/) builds its product documentation this way, in `front/docs/`, with more care in each step. Its script also highlights code at build time with [Shiki](https://shiki.style/), turns GitHub alerts (`> [!WARNING]`) into a callout component, and writes the sidebar. Each page imports only the content components its HTML uses.
+Blouppy Starter builds its product documentation this way, in `front/docs/`, with more care in each step. Its script also highlights code at build time with [Shiki](https://shiki.style/), turns GitHub alerts (`> [!WARNING]`) into a callout component, and writes the sidebar. Each page imports only the content components its HTML uses.
 
 
 ## Angular reads your prose as code

@@ -185,7 +185,7 @@ Sooner or later, a rule will be in the way. Routing around it (a type made publi
 ## Conclusion
 Rules in a wiki depend on reviewers remembering them. Rules written as tests over the compiled assemblies do not: `GetReferencedAssemblies()` for the exact project graph, NetArchTest for type-level rules, and a `because` text that tells the next developer why the build is red. A few habits make them hold: anchor names on `typeof`, guard every scan against an empty result, find projects by walking the host, and keep tables whose keys must match reality in both directions.
 
-[Blouppy Starter](https://starter.blouppy.com/) holds the boundaries of its domains, modules and adapters with these tests.
+Blouppy Starter holds the boundaries of its domains, modules and adapters with these tests.
 
 
 ## References

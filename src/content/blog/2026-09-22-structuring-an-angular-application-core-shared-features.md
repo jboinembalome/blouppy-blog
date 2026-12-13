@@ -25,7 +25,7 @@ Each top-level folder answers one question about a piece of code:
 
 The direction matters more than the names. `features` may import from `core`, `shared` and `api`. `shared` may never import from `features`: a "shared" component that needs a feature's service is not shared.
 
-[Blouppy Starter](https://starter.blouppy.com/) follows this layout:
+Blouppy Starter follows this layout:
 
 ```text:clipboard=false
 src/app/

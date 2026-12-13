@@ -36,7 +36,7 @@ A solution opts into MTP with `"test": { "runner": "Microsoft.Testing.Platform" 
 
 
 ## The trap: a collector that cannot run
-[Blouppy Starter](https://starter.blouppy.com/) fell into exactly this gap. Its `global.json` selected MTP, while every test project still referenced `coverlet.collector`, as the template left it. Nothing collected coverage, and the collector could not have: running a project with `--collect` stopped with `error: unknown option: --collect` and zero tests run. Nobody asked for coverage, so nothing broke. The reference only suggested that something was measured.
+Blouppy Starter fell into exactly this gap. Its `global.json` selected MTP, while every test project still referenced `coverlet.collector`, as the template left it. Nothing collected coverage, and the collector could not have: running a project with `--collect` stopped with `error: unknown option: --collect` and zero tests run. Nobody asked for coverage, so nothing broke. The reference only suggested that something was measured.
 
 The fix replaced `coverlet.collector` with `Microsoft.Testing.Extensions.CodeCoverage` in every test project. Every project needs it, because passing `--coverage` to one without the extension fails on the unknown option. The Starter adds the reference to each `.csproj`. A project-management app built on the Starter does it once, in `Directory.Build.props`:
 

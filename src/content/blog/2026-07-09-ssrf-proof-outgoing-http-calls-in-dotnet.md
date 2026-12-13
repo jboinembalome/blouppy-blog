@@ -236,7 +236,7 @@ services
 ## Conclusion
 An outgoing call to a URL a user chose must be checked where the connection is made, not where the URL is saved. With `SocketsHttpHandler.ConnectCallback`, we resolve the name once, filter the addresses by **range** (IPv4 as a deny-list, IPv6 as an allow-list of global unicast) and connect to exactly those. No redirects, no proxy, no cookies, short-lived pooled connections and a bounded response body close the side doors.
 
-In [Blouppy Starter](https://starter.blouppy.com/), outgoing webhooks and the identity host's fetches of client metadata documents and SSO configuration all go through this one handler, shared in the service defaults, so the next feature that calls a URL somebody else chose reuses it rather than a copy.
+In Blouppy Starter, outgoing webhooks and the identity host's fetches of client metadata documents and SSO configuration all go through this one handler, shared in the service defaults, so the next feature that calls a URL somebody else chose reuses it rather than a copy.
 
 
 ## References

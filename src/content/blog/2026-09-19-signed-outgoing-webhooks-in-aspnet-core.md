@@ -249,7 +249,7 @@ It goes through the same serialization options, signature and history, so a succ
 ## Conclusion
 A signed webhook is a small contract: a frozen envelope, an HMAC over the timestamp and the body that a subscriber checks in a dozen lines, and a secret shown once and rotated rather than recovered. Behind it, each delivery is a row carrying its retry schedule, history and retention.
 
-For the configuration and how to offer a new event, see the [webhooks module's documentation](https://docs.starter.blouppy.com/modules/webhooks/) of [Blouppy Starter](https://starter.blouppy.com/).
+For the configuration and how to offer a new event, see the [webhooks module's documentation](https://docs.starter.blouppy.com/modules/webhooks/) of Blouppy Starter.
 
 ## References
 - [`HMACSHA256` (Microsoft Learn)](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hmacsha256) — the keyed hash, including the static `HashData`.

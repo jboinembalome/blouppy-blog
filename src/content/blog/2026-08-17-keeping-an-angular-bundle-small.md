@@ -15,7 +15,7 @@ tags:
 
 An Angular app rarely gets heavy in one commit. A markdown editor arrives for one form, a charting library for one page, a diagram renderer because the editor can show diagrams. Each import is a single line, and the build stays green. One day the first page takes three seconds on a phone. Nobody chose that: nothing measured it.
 
-The fix is a habit: measure the build, hold the result with a budget, and keep heavy code out of the first load. The example is the front end of [Blouppy Starter](https://starter.blouppy.com/).
+The fix is a habit: measure the build, hold the result with a budget, and keep heavy code out of the first load. The example is the front end of Blouppy Starter.
 
 
 ## Measure first

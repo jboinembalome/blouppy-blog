@@ -16,7 +16,7 @@ tags:
 
 A SaaS made of an Angular SPA, an API, an identity host and a gateway runs fine under Aspire on a laptop. To put it online, the options look either too small (`dotnet run` behind nginx, certificates renewed by hand) or too large (a Kubernetes cluster for four processes). In between sits one virtual machine with Docker Compose. For many products, it is enough for a long time.
 
-The idea fits in one sentence: one container per process, one private network, and a single container with published ports. That is how [Blouppy Starter](https://starter.blouppy.com/) is deployed, from its `deploy/` folder: Caddy, PostgreSQL, RabbitMQ, Redis, a migration runner, three .NET hosts and the SPA's nginx image. The hosts listen on plain HTTP 8080 inside the network. Nothing but Caddy is reachable from outside.
+The idea fits in one sentence: one container per process, one private network, and a single container with published ports. That is how Blouppy Starter is deployed, from its `deploy/` folder: Caddy, PostgreSQL, RabbitMQ, Redis, a migration runner, three .NET hosts and the SPA's nginx image. The hosts listen on plain HTTP 8080 inside the network. Nothing but Caddy is reachable from outside.
 
 
 ## Caddy: TLS without a cron job

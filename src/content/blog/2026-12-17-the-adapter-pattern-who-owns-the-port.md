@@ -61,7 +61,7 @@ An adapter is easy to confuse with a facade or a decorator. An adapter changes o
 
 
 ## What a real adapter translates
-[Blouppy Starter](https://starter.blouppy.com/) calls a language model through its own port, `ILlmClient`, with `CompleteAsync` and `StreamAsync`. `AnthropicLlmClient` adapts the Anthropic SDK to it, and most of its code is translation. A mapper turns an `LlmRequest` into the SDK's parameters. An accumulator folds the provider's low-level stream events into whole text deltas and whole tool calls. And the SDK's exceptions never leave the adapter (trimmed):
+Blouppy Starter calls a language model through its own port, `ILlmClient`, with `CompleteAsync` and `StreamAsync`. `AnthropicLlmClient` adapts the Anthropic SDK to it, and most of its code is translation. A mapper turns an `LlmRequest` into the SDK's parameters. An accumulator folds the provider's low-level stream events into whole text deltas and whole tool calls. And the SDK's exceptions never leave the adapter (trimmed):
 
 ```csharp
 return exception switch

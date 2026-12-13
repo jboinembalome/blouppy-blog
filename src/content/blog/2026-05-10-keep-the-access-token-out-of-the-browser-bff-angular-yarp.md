@@ -249,7 +249,7 @@ During development, open the gateway's address, not `ng serve`'s.
 
 
 ## Conclusion
-With a BFF, the Angular application never holds a token: the browser has an HTTP-only, `SameSite=Strict` cookie, and the gateway runs the OpenID Connect flow, attaches, refreshes and revokes the tokens, and guards every call with one header. It is ordinary ASP.NET Core and YARP code; the cost is one more service and one more hop per call. [Blouppy Starter](https://starter.blouppy.com/) builds its gateway on this design; the [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) covers the parts this article abridged.
+With a BFF, the Angular application never holds a token: the browser has an HTTP-only, `SameSite=Strict` cookie, and the gateway runs the OpenID Connect flow, attaches, refreshes and revokes the tokens, and guards every call with one header. It is ordinary ASP.NET Core and YARP code; the cost is one more service and one more hop per call. Blouppy Starter builds its gateway on this design; the [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) covers the parts this article abridged.
 
 
 ## References

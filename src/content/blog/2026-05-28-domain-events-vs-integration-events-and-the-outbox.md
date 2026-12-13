@@ -219,7 +219,7 @@ Back to the two broken orders: a failed commit takes the envelope row with it, a
 ## Conclusion
 A domain event is recorded by an entity and handled in process, inside the transaction. An integration event is a separate contract, published from a domain event handler and handled after the commit by whoever subscribed. Dispatching domain events in `SavingChangesAsync` puts the handlers' writes in the same transaction, and writing the outbox rows to the same `DbContext` makes an integration event exist if and only if the change committed.
 
-[Blouppy Starter](https://starter.blouppy.com/) handles both kinds of event with this design, its outbox on PostgreSQL.
+Blouppy Starter handles both kinds of event with this design, its outbox on PostgreSQL.
 
 
 ## References

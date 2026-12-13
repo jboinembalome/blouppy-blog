@@ -255,7 +255,7 @@ Development seeds and everything else does not; `Seed:Enabled` overrides it in e
 
 The cost is one more project that references every context's assembly, and one more deployment step. In return, Aspire's `WaitForCompletion` and Compose's `service_completed_successfully` do the gating, and two independent guards keep Production from changing by accident.
 
-The runner above is the one [Blouppy Starter](https://starter.blouppy.com/) ships, and the [migration runner's documentation](https://docs.starter.blouppy.com/choices/migration-runner/) explains the trade-offs.
+The runner above is the one Blouppy Starter ships, and the [migration runner's documentation](https://docs.starter.blouppy.com/choices/migration-runner/) explains the trade-offs.
 
 
 ## References

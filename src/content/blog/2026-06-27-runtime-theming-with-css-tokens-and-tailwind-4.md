@@ -220,7 +220,7 @@ Inside the page, each element's text colour is compared with the colour actually
 ## Conclusion
 Runtime theming needs no theming library. Two layers of CSS custom properties, a `.dark` class on the root element and Tailwind 4's `@theme` pointing at `var()`s are enough: change eleven properties on the document element and everything follows, without a rebuild. Keeping it legible takes measured role choices per colour, a decision on what stays neutral, and a check that renders the real page for every colour in both schemes.
 
-In [Blouppy Starter](https://starter.blouppy.com/), this is what lets a workspace's colour repaint the application's accent.
+In Blouppy Starter, this is what lets a workspace's colour repaint the application's accent.
 
 
 ## References

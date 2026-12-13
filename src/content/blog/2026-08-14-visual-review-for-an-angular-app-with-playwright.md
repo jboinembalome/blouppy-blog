@@ -208,7 +208,7 @@ export const REGRESSIONS = {
 ## Conclusion
 A gallery answers what jsdom specs cannot, "does this page look right?", without the brittleness of pixel diffs: serve the build, fulfil the API with `context.route`, loop over themes and widths, and put every shot on a contact sheet. Run it after any change to the shell, a theme token or a shared component, since those touch every page at once.
 
-[Blouppy Starter](https://starter.blouppy.com/) reviews its layout with this gallery, and its [visual review guide](https://docs.starter.blouppy.com/guides/testing/visual-review/) describes how to run it.
+Blouppy Starter reviews its layout with this gallery, and its [visual review guide](https://docs.starter.blouppy.com/guides/testing/visual-review/) describes how to run it.
 
 
 ## References

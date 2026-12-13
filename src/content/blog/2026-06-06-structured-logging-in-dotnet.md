@@ -36,7 +36,7 @@ Name placeholders in PascalCase, like properties, and use the same name for the 
 
 
 ## Levels, categories, scopes
-Every entry has a level and a **category**. With `ILogger<T>`, the category is the full name of `T`, and configuration filters by prefix. [Blouppy Starter](https://starter.blouppy.com/)'s API sets `Default` to `Information` and `Microsoft` to `Warning`: the framework stays quiet unless something goes wrong.
+Every entry has a level and a **category**. With `ILogger<T>`, the category is the full name of `T`, and configuration filters by prefix. Blouppy Starter's API sets `Default` to `Information` and `Microsoft` to `Warning`: the framework stays quiet unless something goes wrong.
 
 Pick the level for whoever reads it: `Error` when a request or a message failed and someone may have to act. `Warning` when the system degraded but carried on. `Information` for a business fact you want to count. `Debug` for what only helps while debugging.
 

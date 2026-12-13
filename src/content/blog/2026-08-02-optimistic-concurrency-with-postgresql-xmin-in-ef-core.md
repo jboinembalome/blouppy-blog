@@ -206,7 +206,7 @@ private static bool IsAssistantProposalDecidedTwice(Exception exception)
 ## Conclusion
 With PostgreSQL, the row version already exists: map a `uint` shadow property to `xmin` with `IsRowVersion()`, name the column explicitly, and the database picks one winner at commit time. When the winner acts later through a message, add a claim token the consumer checks, a lease that lets a forgotten claim be taken back, and one transaction for the claims and the outbox.
 
-[Blouppy Starter](https://starter.blouppy.com/) claims and sends its webhook deliveries this way, and its [webhooks documentation](https://docs.starter.blouppy.com/modules/webhooks/) covers the rest of the delivery pipeline.
+Blouppy Starter claims and sends its webhook deliveries this way, and its [webhooks documentation](https://docs.starter.blouppy.com/modules/webhooks/) covers the rest of the delivery pipeline.
 
 
 ## References

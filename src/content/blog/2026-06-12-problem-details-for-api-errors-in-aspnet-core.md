@@ -41,7 +41,7 @@ A handler writes through `IProblemDetailsService` rather than serializing the ob
 
 
 ## Leaking nothing
-**`detail` should only carry a message you wrote.** A `NotFoundException("Workspace", 12)` that you declare has a message meant for the caller. An `NpgsqlException` or a third-party SDK's exception has a message meant for you: a table name, a connection string fragment, an internal URL. So the last handler in the chain writes a fixed title, no `detail`, and logs the exception. This is the one in [Blouppy Starter](https://starter.blouppy.com/):
+**`detail` should only carry a message you wrote.** A `NotFoundException("Workspace", 12)` that you declare has a message meant for the caller. An `NpgsqlException` or a third-party SDK's exception has a message meant for you: a table name, a connection string fragment, an internal URL. So the last handler in the chain writes a fixed title, no `detail`, and logs the exception. This is the one in Blouppy Starter:
 
 ```csharp
 internal sealed class UnhandledExceptionHandler(

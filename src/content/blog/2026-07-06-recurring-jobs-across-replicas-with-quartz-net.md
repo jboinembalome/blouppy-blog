@@ -46,7 +46,7 @@ None of its problems shows on one machine. It runs on **every replica**: three r
 ## A scheduler with a shared store
 [Quartz.NET](https://www.quartz-scheduler.net/) separates a **job** (the code), a **trigger** (when it runs) and a **job store** (where both are kept). With the ADO.NET store, triggers live in database tables. With **clustering** on, every process that shares the scheduler's name is a node of one cluster. Before firing a trigger, a node takes a row lock and marks the trigger as acquired, and the others skip it. Nodes also check in regularly, so the cluster notices one that died.
 
-This is how [Blouppy Starter](https://starter.blouppy.com/) sets it up in its scheduling adapter, trimmed to one job:
+This is how Blouppy Starter sets it up in its scheduling adapter, trimmed to one job:
 
 ```csharp
 services.AddQuartz(quartz =>

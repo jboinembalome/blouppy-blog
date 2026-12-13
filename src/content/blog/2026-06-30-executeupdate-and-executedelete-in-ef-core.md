@@ -65,7 +65,7 @@ Bypassing `SaveChanges` also bypasses the work EF Core does there.
 
 **The change tracker goes stale.** If the context already tracks one of the rows, its entity keeps the old values. If that entity is then modified, the next `SaveChanges` writes the stale values back over the bulk change. Run bulk statements in a context that has not loaded those rows.
 
-**Interceptors do not run.** A `SaveChangesInterceptor` reads the change tracker, and a bulk statement puts nothing in it. In [Blouppy Starter](https://starter.blouppy.com/), interceptors stamp `CreatedBy` and `LastModifiedDate` and dispatch the [domain events](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/) of tracked aggregates. After an `ExecuteUpdate`, the audit columns keep their old values and no event is raised. A `DbCommandInterceptor` still sees the SQL.
+**Interceptors do not run.** A `SaveChangesInterceptor` reads the change tracker, and a bulk statement puts nothing in it. In Blouppy Starter, interceptors stamp `CreatedBy` and `LastModifiedDate` and dispatch the [domain events](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/) of tracked aggregates. After an `ExecuteUpdate`, the audit columns keep their old values and no event is raised. A `DbCommandInterceptor` still sees the SQL.
 
 **Concurrency tokens are not checked.** `SaveChanges` adds the token's original value to the `WHERE` and throws when no row matches. A bulk statement has no original value. If a token matters, put it in the `Where` and look at the returned count.
 

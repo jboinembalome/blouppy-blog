@@ -179,7 +179,7 @@ Those tests run on a real PostgreSQL. One of them makes the `beforeCommit` callb
 ## Conclusion
 The export and the erasure both cross every domain, so they live in a module with its own two ports, and the export streams into an archive. The erasure is a policy before it is code: one decision per table, a synthetic "Deleted user" so that other people's history still renders, one transaction, a confirmation link, and the outbox to reach the other stores, the identity last.
 
-The code above is trimmed from the privacy module of [Blouppy Starter](https://starter.blouppy.com/), and its [privacy module page](https://docs.starter.blouppy.com/modules/privacy/) gives the full policy table.
+The code above is trimmed from the privacy module of Blouppy Starter, and its [privacy module page](https://docs.starter.blouppy.com/modules/privacy/) gives the full policy table.
 
 ## References
 - [Regulation (EU) 2016/679, the GDPR (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) — articles 15 (access), 17 (erasure) and 20 (portability).

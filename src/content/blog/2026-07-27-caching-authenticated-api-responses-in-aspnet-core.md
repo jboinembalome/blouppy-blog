@@ -216,7 +216,7 @@ Keying by subject does not make every route cacheable. A route is a candidate on
 ## Conclusion
 Caching an authenticated API safely comes down to a few decisions: `no-store` by default; a shared output cache only for the response that is the same for everyone, closed to credentials and placed after authorization; and otherwise a key that cannot be built without its subject, with the authorization replayed before each hit. Invalidate after the commit, coarsely, and keep the expiry short as the backstop.
 
-[Blouppy Starter](https://starter.blouppy.com/) builds its response caching on these three tiers; there, the per-caller tier waits, already wired, for a product's first reference list.
+Blouppy Starter builds its response caching on these three tiers; there, the per-caller tier waits, already wired, for a product's first reference list.
 
 
 ## References

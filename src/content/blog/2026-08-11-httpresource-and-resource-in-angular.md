@@ -19,7 +19,7 @@ Angular 22 gives that glue a name: a **resource**.
 
 
 ## The glue, written by hand
-Here is the billing history of an organization in [Blouppy Starter](https://starter.blouppy.com/), trimmed to its loading logic. It uses `toSignal`:
+Here is the billing history of an organization in Blouppy Starter, trimmed to its loading logic. It uses `toSignal`:
 
 ```ts
 private readonly attempt = signal(0);

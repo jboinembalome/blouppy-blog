@@ -26,7 +26,7 @@ The pattern comes from Eric Evans' *Domain-Driven Design*. An **entity** has an 
 
 
 ## A record does most of the work
-A C# [`record`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record) gives equality by value, `GetHashCode`, `==` and `!=` without code. The older `ValueObject` base class with its `GetEqualityComponents()` is no longer needed. Here is the amount from [Blouppy Starter](https://starter.blouppy.com/)'s shared kernel:
+A C# [`record`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record) gives equality by value, `GetHashCode`, `==` and `!=` without code. The older `ValueObject` base class with its `GetEqualityComponents()` is no longer needed. Here is the amount from Blouppy Starter's shared kernel:
 
 ```csharp
 public sealed record Amount(decimal Value, Currency Currency)

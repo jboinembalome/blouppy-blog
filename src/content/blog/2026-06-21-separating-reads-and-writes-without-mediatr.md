@@ -274,7 +274,7 @@ That leaf rule is what lets the database ports return `DetailedOrganizationMembe
 ## Conclusion
 Separating reads and writes does not need a mediator. `IXxxApiQueryService` returns projections straight from SQL, `IXxxService` validates and returns a `ValidationResult<T>`, and the controller picks one by HTTP verb and commits only on success. A few architecture tests keep the two sides apart.
 
-Every domain and module of [Blouppy Starter](https://starter.blouppy.com/) separates its reads and writes along these lines.
+Every domain and module of Blouppy Starter separates its reads and writes along these lines.
 
 
 ## References

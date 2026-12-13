@@ -21,7 +21,7 @@ A request goes through the gateway, the API, PostgreSQL and RabbitMQ, then a con
 
 
 ## What AddServiceDefaults wires
-The Aspire template generates a `ServiceDefaults` project that every host references and calls with `builder.AddServiceDefaults()`. Besides health checks, service discovery and resilience, it calls `ConfigureOpenTelemetry`. Here it is in [Blouppy Starter](https://starter.blouppy.com/), trimmed of its comments:
+The Aspire template generates a `ServiceDefaults` project that every host references and calls with `builder.AddServiceDefaults()`. Besides health checks, service discovery and resilience, it calls `ConfigureOpenTelemetry`. Here it is in Blouppy Starter, trimmed of its comments:
 
 ```csharp
 builder.Logging.AddOpenTelemetry(logging =>

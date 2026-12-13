@@ -273,7 +273,7 @@ Docker is required wherever the tests run, the tests are slower than an in-memor
 ## Conclusion
 Unlike the in-memory provider, a real PostgreSQL started by Testcontainers, the real migrations applied once and the rows reset with Respawn give tests that fail for the reasons production would, and an assert context that has never tracked anything reads what PostgreSQL really stored.
 
-[Blouppy Starter](https://starter.blouppy.com/) tests its database adapter with this setup.
+Blouppy Starter tests its database adapter with this setup.
 
 
 ## References

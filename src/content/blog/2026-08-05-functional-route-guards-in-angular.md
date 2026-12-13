@@ -59,7 +59,7 @@ export const canonicalSlugGuard: CanActivateFn = route => {
 };
 ```
 
-A resolver may return a `RedirectCommand` too. [Blouppy Starter](https://starter.blouppy.com/) uses that on its workspace pages: when the slug in the URL names another organization than the workspace's own, the resolver replaces the URL with the canonical one and keeps the rest of the path.
+A resolver may return a `RedirectCommand` too. Blouppy Starter uses that on its workspace pages: when the slug in the URL names another organization than the workspace's own, the resolver replaces the URL with the canonical one and keeps the rest of the path.
 
 
 ## Matching by slug with CanMatchFn

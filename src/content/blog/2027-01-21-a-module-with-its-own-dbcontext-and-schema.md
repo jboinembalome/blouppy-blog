@@ -49,7 +49,7 @@ services.AddDbContext<InvoicingDbContext>(options => options
 
 Each context gets its own [migrations history table](https://learn.microsoft.com/ef/core/managing-schemas/migrations/history-table): `invoicing.__EFMigrationsHistory` next to the application's. Two teams can add migrations on the same day without a conflict in the snapshot or in the history.
 
-[Blouppy Starter](https://starter.blouppy.com/) does exactly this for its billing module: `BillingDbContext`, schema `billing`, beside the application's `BlouppyDbContext` in `blouppy`. The gateway has a third context with a single table, the Data Protection key ring of its session cookie, in `gateway`. A migration runner applies the four contexts of the Starter in a fixed order before the hosts start ([a migration runner](/blog/2026-09-01-a-migration-runner-instead-of-migrate-at-startup/)).
+Blouppy Starter does exactly this for its billing module: `BillingDbContext`, schema `billing`, beside the application's `BlouppyDbContext` in `blouppy`. The gateway has a third context with a single table, the Data Protection key ring of its session cookie, in `gateway`. A migration runner applies the four contexts of the Starter in a fixed order before the hosts start ([a migration runner](/blog/2026-09-01-a-migration-runner-instead-of-migrate-at-startup/)).
 
 
 ## The tools need to be told which context

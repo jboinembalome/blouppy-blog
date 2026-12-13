@@ -24,7 +24,7 @@ An **Anti-Corruption Layer** keeps that vocabulary out.
 ## The pattern
 The Anti-Corruption Layer comes from Eric Evans' *Domain-Driven Design*, in the strategic part, next to bounded contexts. Evans describes it as an isolating layer that gives our model the other system's features in our model's own terms. It talks to the other system through the interface that system already has, and translates between the two models. Inside it, he names a facade, adapters and translators. The translators are the heart of it.
 
-A project-management app built on [Blouppy Starter](https://starter.blouppy.com/) has one for GitHub. Three groups of projects take part, and only the middle one knows both languages:
+A project-management app built on Blouppy Starter has one for GitHub. Three groups of projects take part, and only the middle one knows both languages:
 
 - **An adapter project** calls GitHub's REST API and checks the webhook's `X-Hub-Signature-256`.
 - **An integrations module** holds the translators.

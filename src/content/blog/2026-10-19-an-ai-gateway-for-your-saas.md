@@ -195,7 +195,7 @@ Only the name leaves for the provider, inside a `<name>` element that the system
 ## Conclusion
 A port of our own keeps the provider's SDK inside one adapter, and `NotConfiguredLlmClient` lets the application run without a key. One gateway checks the client, the organization's switch and the allowance on every call, then writes a ledger row of counts, never content, and an architecture test makes the rule a build failure. The cost is a little ceremony per feature: an enum value, a configuration entry, a prompt class.
 
-[Blouppy Starter](https://starter.blouppy.com/) routes its AI features through this gateway, with the workspace description draft as the worked example. The [AI module's documentation](https://docs.starter.blouppy.com/modules/ai/) describes the allowances, the refusal codes and what is sent to the provider.
+Blouppy Starter routes its AI features through this gateway, with the workspace description draft as the worked example. The [AI module's documentation](https://docs.starter.blouppy.com/modules/ai/) describes the allowances, the refusal codes and what is sent to the provider.
 
 ## References
 - [Messages API (Anthropic)](https://docs.claude.com/en/api/messages) — the endpoint the adapter calls, with its token usage fields.

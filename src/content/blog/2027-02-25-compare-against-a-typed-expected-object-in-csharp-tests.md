@@ -57,7 +57,7 @@ It is not a full guarantee. A property set from a default inside the type, with 
 
 
 ## Exclude only what legitimately differs
-Some members cannot match. [Blouppy Starter](https://starter.blouppy.com/) writes the rule in its contributor instructions: compare against a typed expected object, and exclude only what legitimately differs. Its webhook test is the example. Creating a webhook generates a random signing secret, so the test builds the expected `Webhook` through the same constructor and leaves out that one member (trimmed):
+Some members cannot match. Blouppy Starter writes the rule in its contributor instructions: compare against a typed expected object, and exclude only what legitimately differs. Its webhook test is the example. Creating a webhook generates a random signing secret, so the test builds the expected `Webhook` through the same constructor and leaves out that one member (trimmed):
 
 ```csharp
 var expected = new Webhook(creation.OrganizationId, creation.Url, creation.Events, creation.Headers)

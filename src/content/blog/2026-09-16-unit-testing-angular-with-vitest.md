@@ -14,7 +14,7 @@ tags:
 
 For years, `ng test` meant Karma launching a real Chrome and Jasmine running the specs inside it. Karma is deprecated, the browser makes the suite slow to start, and an app without zone.js has no use for `fakeAsync`. The Angular CLI now ships a builder that runs the same specs on [Vitest](https://vitest.dev/), in Node, against a DOM emulated by [jsdom](https://github.com/jsdom/jsdom).
 
-The examples come from [Blouppy Starter](https://starter.blouppy.com/), an Angular 22 app whose suite moved from Karma to Vitest.
+The examples come from Blouppy Starter, an Angular 22 app whose suite moved from Karma to Vitest.
 
 
 ## The builder

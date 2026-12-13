@@ -100,7 +100,7 @@ internal sealed class ReportExportService(IEnumerable<IReportExporter> exporters
 Adding a format is a new value in the enum, a new class and a registration line; `ReportExportService` does not change, and its callers only know `IReportExportService`. The strategies and the service are scoped: a strategy can then take any dependency, a `DbContext` included, and the service never holds one beyond its request (see [the captive dependency](/blog/2026-05-07-dotnet-di-lifetimes-and-the-captive-dependency/)).
 
 - **`ToDictionary` throws on a duplicate key.** Two classes claiming `Pdf` fail as soon as the service is built, instead of one being silently ignored.
-- **What happens when no strategy matches is a decision.** Here an exception is right: a format without an exporter is a bug. [Blouppy Starter](https://starter.blouppy.com/) makes the opposite choice for its real-time topics, where each kind of topic has an authorizer picked the same way: when no authorizer matches, the request is refused, so a kind whose authorizer was forgotten is closed rather than open. Silently doing nothing would hide the missing strategy.
+- **What happens when no strategy matches is a decision.** Here an exception is right: a format without an exporter is a bug. Blouppy Starter makes the opposite choice for its real-time topics, where each kind of topic has an authorizer picked the same way: when no authorizer matches, the request is refused, so a kind whose authorizer was forgotten is closed rather than open. Silently doing nothing would hide the missing strategy.
 - **The discriminant does not have to be an enum.** A `string` works the same way when the key comes from outside, such as a file extension or a route value.
 
 

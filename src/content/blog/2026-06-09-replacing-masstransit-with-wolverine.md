@@ -223,7 +223,7 @@ The ports duplicate concepts the library already has, and each new event needs a
 ## Conclusion
 Switching message bus is painful when the library's types are everywhere. With ports and adapters, a domain publishes through `IIntegrationEventPublisher<T>` and reacts through `IIntegrationEventHandler<T>`, a module or adapter declares itself through `IMessagingConfigurator`, and Wolverine appears in one project. Most of the work lies in the leaks around the domains. Closing them and locking the result with an architecture test makes the next switch one adapter to rewrite.
 
-[Blouppy Starter](https://starter.blouppy.com/) runs its messaging on this design: Wolverine over RabbitMQ behind the messaging adapter, with the outbox in each host's own database.
+Blouppy Starter runs its messaging on this design: Wolverine over RabbitMQ behind the messaging adapter, with the outbox in each host's own database.
 
 
 ## References
