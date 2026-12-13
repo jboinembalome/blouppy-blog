@@ -4,18 +4,15 @@ title: 'The Observer pattern in C#: domain events and their handlers'
 date: 2026-12-15T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the Observer pattern in C#: its classic shape, how domain events and their handlers apply it, how it compares to C# events and IObservable, and what it costs.
+  The Observer pattern in C#: its classic shape, how domain events and their handlers apply it, how it compares to C# events and IObservable, and what it costs.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - DDD
+  - Events
 ---
 
 When a workspace is created, several things follow. It needs a first team with its owner in it. The audit log and the organization's webhooks need to hear about it. The simplest code calls each of them from the service that creates the workspace. Every new reaction then means editing that service, and the service ends up depending on everything that cares about workspaces.

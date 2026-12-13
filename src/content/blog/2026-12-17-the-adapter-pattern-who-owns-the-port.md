@@ -4,18 +4,13 @@ title: 'The Adapter pattern in C#: who owns the interface?'
 date: 2026-12-17T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the Adapter pattern in C# on an SMS client and a real model client, and weigh three places to put the interface it implements: the domain, a shared port project, or nowhere.
+  The Adapter pattern in C# on an SMS client and a real model client, and three places for the interface it implements: the domain, a shared port project, or nowhere.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - Architecture
 ---
 
 A library rarely has the interface our code wants. The SDK names things its own way, throws its own exceptions and changes them between versions. When our services call it directly, those choices spread into code that should not care which vendor answers.

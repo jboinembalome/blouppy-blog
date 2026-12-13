@@ -5,21 +5,17 @@ date: 2026-10-07T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Security'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/gdpr-data-export-and-account-erasure.jpg
 description: >-
-  Learn how to implement a GDPR data export and a real account erasure in a modular ASP.NET Core application, without breaking domain boundaries or other people's history.
+  A GDPR data export and a real account erasure in a modular ASP.NET Core application, without breaking domain boundaries or other people's history.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - EF Core
   - PostgreSQL
-  - GDPR
+  - Privacy
 ---
 
 "Export my data" and "Delete my account" look like two buttons. In a modular code base, they are hard to place: the export reads every domain at once, and the erasure rewrites every domain at once. And much of what an account leaves behind is not only theirs: their colleagues still work in the workspaces they created.

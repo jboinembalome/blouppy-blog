@@ -4,18 +4,14 @@ title: 'Minimal APIs or controllers in ASP.NET Core?'
 date: 2026-05-31T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn what minimal APIs and controllers each bring in .NET 10, see the same endpoint written both ways, and decide which style fits an API, a gateway or a single endpoint.
+  The same endpoint written as a minimal API and as a controller in .NET 10, and which style fits an API, a gateway or a single endpoint.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Minimal API
+  - Web API
 ---
 
 When minimal APIs arrived in .NET 6, they looked like a feature for demos: a `MapGet` in `Program.cs`, a lambda, no class. Four versions later, they have route groups, filters, typed results, OpenAPI metadata and, since .NET 10, built-in validation. Controllers have not gone anywhere either. A new project now starts with a real choice.

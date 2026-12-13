@@ -4,17 +4,13 @@ title: 'Writing a CLAUDE.md for a real code base'
 date: 2027-03-09T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn what to put in the CLAUDE.md of a full-stack code base, what to leave to the code and its tests, and how skills, agents and architecture tests keep the instructions honest.
+  What to put in the CLAUDE.md of a full-stack code base, what to leave to the code and its tests, and how skills, agents and architecture tests keep the instructions honest.
 tags:
-  - Development
-  - Architecture
-  - Testing
+  - AI
+  - Code quality
 ---
 
 An AI coding agent opens a repository knowing nothing about it. It does not know that warnings fail the build, that a domain must never reference another domain, or that every label goes through a translation catalogue. It finds some of this by reading code and guesses the rest. The guesses show up in the diff: a repository injected into a controller, a hardcoded label, a test named in a style nobody uses.

@@ -5,20 +5,15 @@ date: 2026-10-13T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Security'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/sso-and-scim-for-a-b2b-saas-in-aspnet-core.jpg
 description: >-
-  Learn how to let each customer sign in through its own identity provider and provision its people with SCIM 2.0, in ASP.NET Core, with no third-party service.
+  Let each customer sign in through its own identity provider and provision its people with SCIM 2.0, in ASP.NET Core, with no third-party service.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Security
-  - OpenID Connect
+  - Auth
 ---
 
 Enterprise customers ask two questions. "Can our people sign in with Okta, Entra ID or Google Workspace?" And: "when someone leaves, can they lose access the same afternoon, without anyone opening your admin page?" The first is **single sign-on**; the second is **provisioning**, and its standard is [SCIM 2.0](https://datatracker.ietf.org/doc/html/rfc7644).

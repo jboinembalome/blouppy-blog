@@ -5,20 +5,15 @@ date: 2026-07-21T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 featuredimage: /img/building-overlays-on-the-angular-cdk.jpg
 description: >-
-  Learn how to build accessible, well-positioned and themeable tooltips, drawers and menus on the Angular CDK, and which CDK primitive fits each one.
+  Accessible, well-positioned and themeable tooltips, drawers and menus on the Angular CDK, and which CDK primitive fits each one.
 tags:
-  - Development
   - Angular
-  - TypeScript
   - Accessibility
-  - Angular CDK
+  - Design system
 ---
 
 When we remove a component library from an Angular app, the last things left are often the overlays: tooltip, dialog, drawer, menu. They all position a panel, dim the page or not, trap focus or not, close on `Escape` and restore focus. Written separately, they drift apart.

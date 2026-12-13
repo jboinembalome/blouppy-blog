@@ -4,15 +4,11 @@ title: 'A markdown documentation site with Angular SSG and Pagefind'
 date: 2027-02-23T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Tooling'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Build a product documentation site in Angular: markdown compiled into one component per page, Mermaid diagrams as committed SVGs, every route prerendered and a Pagefind index.
 tags:
-  - Development
   - Angular
   - Playwright
 ---

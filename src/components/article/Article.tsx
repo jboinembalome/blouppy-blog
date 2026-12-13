@@ -8,6 +8,10 @@ import { ArticleToc } from "./ArticleToc";
 import { TopicIcon } from "../topic/TopicIcon";
 import { topicByName } from "../../constants/topics";
 import { CompactArticleCard } from "../article-card/ArticleCard";
+import { ArticleSeriesBanner, ArticleSeriesNav, type ArticleSeriesInfo } from "./ArticleSeries";
+import { ArticleStarter } from "./ArticleStarter";
+import { ArticleNewsletter } from "./ArticleNewsletter";
+import { newsletterUsername } from "../../constants/newsletter";
 import type { ArticleSummaryEdge } from "../../lib/posts";
 import type { ImageSource } from "../../lib/images";
 
@@ -17,8 +21,11 @@ export interface ArticleProps {
   date?: string;
   updated?: string;
   description?: string;
-  category?: string;
   topic?: string;
+  // Set when the article is part of a series.
+  series?: ArticleSeriesInfo;
+  // Set when the article's examples come from Blouppy Starter: where to read more.
+  starterHref?: string;
   tags?: string[];
   author?: string;
   authorimage?: ImageSource;
@@ -87,6 +94,7 @@ export const Article = (props: ArticleProps) => {
               link={props.link}
             />
           )}
+          {props.series && <ArticleSeriesBanner series={props.series} />}
         </header>
 
         <div className="mt-10">
@@ -97,7 +105,13 @@ export const Article = (props: ArticleProps) => {
           )}
         </div>
 
+        {props.starterHref && <ArticleStarter href={props.starterHref} />}
+
         {props.tags && props.tags.length > 0 && <ArticleTags tags={props.tags} />}
+
+        {props.series && <ArticleSeriesNav series={props.series} />}
+
+        {newsletterUsername && <ArticleNewsletter username={newsletterUsername} />}
 
         {props.related && props.related.length > 0 && (
           <section aria-labelledby="related-title" className="mt-14 border-t border-line pt-10">

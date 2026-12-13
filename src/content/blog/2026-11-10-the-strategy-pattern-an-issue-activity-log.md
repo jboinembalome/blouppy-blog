@@ -4,17 +4,13 @@ title: 'The Strategy pattern in C#: every strategy runs, one per field of an iss
 date: 2026-11-10T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   A less usual shape of the Strategy pattern in C#: an issue activity log where one strategy per field runs on every change, selected by generic type rather than by key.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - DDD
 ---
 

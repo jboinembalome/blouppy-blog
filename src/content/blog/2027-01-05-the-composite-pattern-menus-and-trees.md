@@ -4,19 +4,14 @@ title: 'The Composite pattern: menus, trees and a uniform interface'
 date: 2027-01-05T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the Composite pattern with a C# bundle price and a real Angular menu: one interface for leaves and groups, the safety and transparency trade-off, recursion and depth.
+  The Composite pattern with a C# bundle price and a real Angular menu: one interface for leaves and groups, the safety and transparency trade-off, recursion and depth.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - Angular
-  - TypeScript
 ---
 
 Some data is a tree. A product bundle contains products and other bundles. A folder contains files and other folders. A menu contains actions and groups of actions. Code that walks such a tree tends to ask the same question on every node: is this a leaf or a container? And that question gets copied into every function that touches the tree.

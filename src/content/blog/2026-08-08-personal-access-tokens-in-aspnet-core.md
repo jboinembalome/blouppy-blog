@@ -5,20 +5,15 @@ date: 2026-08-08T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Security'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/personal-access-tokens-in-aspnet-core.jpg
 description: >-
-  Learn how to give users personal access tokens for their scripts and agents, minted by OpenIddict as reference tokens and introspected by an ASP.NET Core API.
+  Personal access tokens for your users' scripts and agents, minted by OpenIddict as reference tokens and introspected by an ASP.NET Core API.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - OpenIddict
-  - Security
+  - Auth
 ---
 
 A script, an editor extension or an agent cannot go through a sign-in page: it needs what GitHub calls a [personal access token](https://docs.github.com/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens), acting as one user, expiring, revocable alone, recognisable when leaked and rate limited. Storing a hash the API compares works on day one, but it quietly turns the API into a second token issuer.

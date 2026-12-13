@@ -4,18 +4,14 @@ title: 'Health checks in ASP.NET Core that tell the truth: liveness, readiness a
 date: 2026-05-19T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how to split ASP.NET Core health checks into liveness and readiness, which dependencies to check, what to expose in Production and how Docker Compose uses them.
+  Split ASP.NET Core health checks into liveness and readiness: which dependencies to check, what to expose in Production and how Docker Compose uses them.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Docker
+  - Observability
 ---
 
 A health endpoint is easy to add and easy to get wrong. The usual first version is one `/health` that checks everything, the database included, and answers every question an orchestrator asks. Then the database has a bad minute. Every replica fails its liveness probe, the orchestrator restarts them all, and the outage now includes a cold start of the whole application.

@@ -5,20 +5,14 @@ date: 2026-07-09T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Security'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/ssrf-proof-outgoing-http-calls-in-dotnet.jpg
 description: >-
-  Learn how to call URLs your users type (webhooks, imports, metadata documents) without letting them reach your own network, with a SocketsHttpHandler that checks the address it actually connects to.
+  Call the URLs your users type (webhooks, imports, metadata documents) without letting them reach your own network, with a SocketsHttpHandler that checks the address it really connects to.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - .NET
-  - Security
 ---
 
 Sooner or later, a SaaS calls a URL that one of its users typed: a webhook endpoint, a file to import, a metadata document. The request leaves from **our** server, inside **our** network. If the user types `https://169.254.169.254/latest/meta-data/` or `https://10.0.0.5/admin`, our server fetches the cloud metadata endpoint or an internal service for them. This is [Server-Side Request Forgery](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/) (SSRF).

@@ -4,15 +4,11 @@ title: 'Validate configuration at startup in ASP.NET Core'
 date: 2027-01-26T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how to bind and validate options at startup in ASP.NET Core, write cross-field validators, pick between IOptions, IOptionsSnapshot and IOptionsMonitor, and decide when to fail fast.
+  Bind and validate options at startup in ASP.NET Core, write cross-field validators, pick between IOptions, IOptionsSnapshot and IOptionsMonitor, and decide when to fail fast.
 tags:
-  - Development
   - C#
   - ASP.NET Core
 ---

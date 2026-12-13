@@ -4,18 +4,13 @@ title: 'The Null Object pattern in C#: integrations that run unconfigured'
 date: 2026-11-17T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the Null Object pattern in C#: an adapter that stands in for a missing integration, when it should do nothing and when it must fail closed, and how to keep it honest.
+  The Null Object pattern in C#: an adapter that stands in for a missing integration, when it should do nothing, when it must fail closed, and how to keep it honest.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - Architecture
 ---
 
 A SaaS application talks to a model provider, a payment provider, GitHub. Each needs a key, and a fresh clone has none. The first fix is a check where the client is used: `if (_client is null) return;`. Then the same check appears in a validator, a background job and a controller. One of them forgets it, and a page nobody tested without the key throws a `NullReferenceException`.

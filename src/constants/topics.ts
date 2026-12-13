@@ -1,6 +1,6 @@
 // The subjects of the blog. Each article has exactly one (`topic` in its front
-// matter): it gives the article its icon, its place in the home page's filters
-// and its link-preview image (static/img/topics/<slug>.jpg). Tags stay for the
+// matter): it gives the article its icon, its illustration and its place in
+// the home page's mosaic and the Articles page's filters. Tags stay for the
 // finer grain.
 //
 // The icons follow the Starter landing's feature icons (24px grid, 2px stroke,
@@ -10,6 +10,11 @@ export interface Topic {
   slug: string;
   description: string;
   icon: string[]; // SVG path data, drawn with stroke="currentColor"
+  // The topic whose illustrations it borrows until it has its own
+  // (public/img/illustrations/<slug>-<n>-<scheme>.svg).
+  illustrations?: string;
+  // Slugs it was known by, so old /blog/?topic= links still filter.
+  formerSlugs?: string[];
 }
 
 export const topics: Topic[] = [
@@ -23,6 +28,13 @@ export const topics: Topic[] = [
       "M4.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 8.5 21h-4A1.5 1.5 0 0 1 3 19.5v-4A1.5 1.5 0 0 1 4.5 14Z",
       "M15.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5Z",
     ],
+  },
+  {
+    name: "Patterns",
+    slug: "patterns",
+    description: "Design patterns, DDD building blocks and the principles behind them.",
+    icon: ["M12 2 21 7l-9 5-9-5 9-5Z", "m3 12 9 5 9-5", "m3 17 9 5 9-5"],
+    illustrations: "architecture",
   },
   {
     name: "Security",
@@ -62,10 +74,11 @@ export const topics: Topic[] = [
     ],
   },
   {
-    name: "C# & .NET",
-    slug: "csharp-dotnet",
-    description: "The language and the platform, feature by feature.",
+    name: "Back end",
+    slug: "back-end",
+    description: "Services and APIs: configuration, logging, jobs and the language under them.",
     icon: ["m8 7-5 5 5 5", "m16 7 5 5-5 5", "m13.5 4-3 16"],
+    formerSlugs: ["csharp-dotnet"],
   },
   {
     name: "Tooling",
@@ -77,5 +90,6 @@ export const topics: Topic[] = [
   },
 ];
 
-export const topicBySlug = (slug: string | null | undefined) => topics.find((topic) => topic.slug === slug);
+export const topicBySlug = (slug: string | null | undefined) =>
+  slug ? topics.find((topic) => topic.slug === slug || topic.formerSlugs?.includes(slug)) : undefined;
 export const topicByName = (name: string | null | undefined) => topics.find((topic) => topic.name === name);

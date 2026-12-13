@@ -4,18 +4,13 @@ title: 'The Builder pattern in C#: fluent, immutable and for tests'
 date: 2026-12-22T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn when a fluent builder beats a constructor or an object initializer in C#, how to make one immutable, what to validate in Build() and how builders keep tests short.
+  When a fluent builder beats a constructor or an object initializer in C#, how to make one immutable, what to validate in Build() and how builders keep tests short.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - Testing
 ---
 
 Some objects are awkward to create. An e-mail needs a recipient and a subject, may have a reason in its footer, and is HTML unless told otherwise. A constructor with five parameters makes every call site a guessing game: `new Email("a@b.c", "Hi", "", null, false)` says nothing about which `string` is which. Setting properties one by one gives no place to check that the result makes sense.

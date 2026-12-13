@@ -4,18 +4,14 @@ title: 'Scoped, transient, singleton: DI lifetimes in .NET and the captive depen
 date: 2026-05-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn what transient, scoped and singleton mean in .NET, how a singleton captures a DbContext, how scope validation catches it, and how to open a scope in a consumer or a job.
+  Transient, scoped and singleton in .NET: how a singleton captures a DbContext, how scope validation catches it, and how to open a scope in a consumer or a job.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Dependency Injection
+  - Dependency injection
 ---
 
 Every registration in a .NET application picks a lifetime: `AddTransient`, `AddScoped` or `AddSingleton`. Most of the time the choice looks harmless. Then a background job reads stale data, or a `DbContext` throws because two threads use it at once. The cause is often the same: a service lives longer than one of its dependencies was meant to.

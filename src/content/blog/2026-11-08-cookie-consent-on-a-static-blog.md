@@ -4,19 +4,15 @@ title: 'Cookie consent on a static blog'
 date: 2026-11-08T18:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Astro
 topic: 'Security'
+series: 'Building this blog'
 illustration: 2
-categorycolor: bg-orange-100 text-orange-800
-featuredpost: true
 description: >-
   Measure the cookies a static site really sets, see what the rules ask of a blog, and load Google Analytics only after consent, with a small store, a fair banner and tests that check it.
 tags:
-  - Development
   - Astro
-  - Security
-  - Privacy
   - Playwright
+  - Privacy
 ---
 
 This blog loaded Google Analytics and Disqus on every page, before the reader had a say. It is a static site, with no account and no form apart from the contact page, so it is easy to think the cookie rules are for shops and SaaS products. They are not: they apply to any tracker that a site places in a reader's browser.

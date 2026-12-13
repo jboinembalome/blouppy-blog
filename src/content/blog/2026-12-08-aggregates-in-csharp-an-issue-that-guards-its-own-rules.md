@@ -4,19 +4,15 @@ title: 'Aggregates in C#: an issue that guards its own rules'
 date: 2026-12-08T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'DDD in C#'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the DDD aggregate in C#: methods instead of setters, a boundary drawn by id, what it costs in tests and EF Core, and when plain getters and setters are enough.
+  The DDD aggregate in C#: methods instead of setters, a boundary drawn by id, what it costs in tests and EF Core, and when plain getters and setters are enough.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - EF Core
+  - DDD
 ---
 
 An issue tracker starts with a class full of `{ get; set; }`. A controller sets `Status`, a background job sets `Progress`, an import sets `ParentIssueId`. Each of them remembers, or forgets, to write the activity line, notify the assignee and refuse an issue that is its own parent. The rules exist, but they live in every caller, and the next caller copies the closest one.

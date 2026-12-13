@@ -4,15 +4,12 @@ title: 'A module with its own DbContext and PostgreSQL schema'
 date: 2027-01-21T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Data'
+series: 'Modular monolith'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how to give a .NET module its own EF Core DbContext, PostgreSQL schema and migrations history, and what it costs: no cross-context joins, a shared transaction and one outbox.
+  Give a .NET module its own EF Core DbContext, PostgreSQL schema and migrations history, and pay the price: no cross-context joins, a shared transaction and one outbox.
 tags:
-  - Development
   - C#
   - EF Core
   - PostgreSQL

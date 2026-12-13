@@ -4,19 +4,16 @@ title: 'Value objects in C# with records'
 date: 2026-11-26T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'DDD in C#'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the Value Object pattern in C#: records for equality by value, the with expression and collection traps, mapping with EF Core 10 complex types and JSON, and when a string is enough.
+  Value objects in C#: records for equality by value, the with expression and collection traps, mapping with EF Core 10 complex types and JSON, and when a string is enough.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - EF Core
+  - DDD
+  - Language features
 ---
 
 A price is a `decimal`, a currency is a `string`, and a plan has both. Nothing stops a method from adding euros to dollars, from storing `"usd "` with a trailing space, or from accepting `-5` as a monthly amount. Each rule becomes an `if` repeated across callers, and the one that forgets it writes bad data.

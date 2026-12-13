@@ -5,21 +5,16 @@ date: 2026-10-25T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Back end'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/expose-your-aspnet-core-api-as-an-mcp-server.jpg
 description: >-
-  Learn how to let agents read and change what their user can through an MCP server in ASP.NET Core, with OAuth, scopes, a per-organization switch and rate limits.
+  Let agents read and change what their user can through an MCP server in ASP.NET Core, with OAuth, scopes, a per-organization switch and rate limits.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - MCP
-  - Security
-  - OAuth
+  - Auth
+  - AI
 ---
 
 Our users ask: "can my agent read my workspaces and rename one for me?". The [Model Context Protocol](https://modelcontextprotocol.io/specification/2025-11-25) (MCP) is the standard answer, but mapping endpoints to tools is the easy part. An agent has no browser session, acts quickly and repeatedly, and acts on text it read: a workspace description can tell it to do something. And in B2B, the organization wants a say too.

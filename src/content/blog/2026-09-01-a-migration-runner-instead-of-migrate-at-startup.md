@@ -5,20 +5,17 @@ date: 2026-09-01T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Data'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/a-migration-runner-instead-of-migrate-at-startup.jpg
 description: >-
-  Learn how to move EF Core migrations out of your services and into a small worker that runs once, exits, and gates everything else.
+  Move EF Core migrations out of your services and into a small worker that runs once, exits, and gates everything else.
 tags:
-  - Development
   - C#
   - EF Core
   - PostgreSQL
-  - .NET Aspire
+  - Aspire
+  - CI/CD
 ---
 
 `context.Database.Migrate()` before `app.Run()` works on a laptop. With two replicas, several `DbContext`s, a message bus and a job scheduler with their own tables, "who creates what, and when" no longer has an answer. The fix is one process that migrates everything, then exits, its exit code deciding whether the services may start.

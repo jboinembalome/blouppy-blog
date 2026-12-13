@@ -4,18 +4,13 @@ title: 'Moving a blog from Gatsby to Astro without a regression'
 date: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Astro
 topic: 'Testing'
+series: 'Building this blog'
 illustration: 2
-categorycolor: bg-orange-100 text-orange-800
-featuredpost: true
 description: >-
   How this blog moved from Gatsby to Astro with the same URLs, HTML and behaviour, and how we proved it: an HTML oracle, pixel diffs and interaction tests on both builds.
 tags:
-  - Development
   - Astro
-  - Gatsby
-  - Testing
   - Playwright
 ---
 

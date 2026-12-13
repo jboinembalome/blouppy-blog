@@ -49,13 +49,22 @@ test.describe("search", () => {
 test.describe("articles", () => {
   test("filters by topic and reveals the rest as the reader scrolls", async ({ page }) => {
     await page.goto("/blog/");
-    const cards = page.locator("main a[href^='/blog/2']");
-    await expect(cards).toHaveCount(9);
+    const articles = page.locator("main a[href^='/blog/2']");
+    await expect(articles).toHaveCount(20);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect.poll(() => cards.count()).toBeGreaterThan(9);
+    await expect.poll(() => articles.count()).toBeGreaterThan(20);
 
     await page.getByRole("button", { name: /^Security/ }).click();
     await expect(page).toHaveURL(/\?topic=security$/);
+  });
+
+  test("switches to cards and remembers the choice", async ({ page }) => {
+    await page.goto("/blog/");
+    await expect(page.locator("main a[href^='/blog/2']")).toHaveCount(20);
+    await page.getByRole("button", { name: "Cards", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Cards", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Cards", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
 
   test("copies a code block", async ({ page, context, browserName }) => {

@@ -4,17 +4,13 @@ title: 'Zoneless Angular: what changes and what breaks'
 date: 2027-02-16T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 3
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
-  Learn what zone.js did for Angular, what schedules change detection without it, which code breaks when it goes, how to migrate an app and its tests, and what we gain.
+  What zone.js did for Angular, what schedules change detection without it, which code breaks when it goes, how to migrate an app and its tests, and what you gain.
 tags:
-  - Development
   - Angular
-  - TypeScript
+  - Signals
 ---
 
 For years, an Angular template refreshed "by magic": a timer fired, a promise resolved, an HTTP response arrived, and the screen followed. The magic was zone.js, a library that patches the browser's asynchronous APIs so that Angular knows when our code might have changed something.

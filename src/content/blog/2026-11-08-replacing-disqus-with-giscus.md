@@ -4,17 +4,12 @@ title: 'Replacing Disqus with Giscus'
 date: 2026-11-08T20:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: React
 topic: 'Front end'
+series: 'Building this blog'
 illustration: 3
-categorycolor: bg-orange-100 text-orange-800
-featuredpost: true
 description: >-
   Move a blog's comments from Disqus to Giscus and GitHub Discussions: why, the setup, a React component that loads on demand and follows the site's theme, the Content Security Policy and a test.
 tags:
-  - Development
-  - React
-  - Giscus
   - GitHub
   - Privacy
 ---

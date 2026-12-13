@@ -1,0 +1,54 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { PageHeader } from "../../components/page-header/PageHeader";
+import { Link } from "../../components/link/Link";
+import { TopicIllustration } from "../../components/topic/TopicIllustration";
+import { series, type Series } from "../../constants/series";
+import { getSeriesPosts, summarizeAll } from "../../lib/posts";
+
+export const getStaticPaths = () =>
+  series
+    .filter((item) => getSeriesPosts(item.name).length > 0)
+    .map((item) => ({ params: { slug: item.slug }, props: { item } }));
+
+const { item } = Astro.props as { item: Series };
+const parts = await summarizeAll(getSeriesPosts(item.name));
+---
+
+<Layout title={item.name} description={item.description}>
+  <PageHeader kicker="Series" title={item.name} subtitle={item.description} />
+  <ol class="flex flex-col gap-4">
+    {parts.map((part, index) => (
+      <li>
+        <Link
+          to={part.fields.slug}
+          className="group grid grid-cols-[5.5rem_1fr] items-center gap-4 rounded-xl border border-line bg-card p-3 transition duration-200 hover:border-accent-border hover:shadow-xs sm:grid-cols-[3rem_8rem_1fr] sm:gap-5"
+        >
+          <span class="hidden text-center text-2xl font-extrabold text-accent sm:block">{index + 1}</span>
+          <TopicIllustration
+            topic={part.frontmatter.topic}
+            variant={part.frontmatter.illustration}
+            className="h-20 rounded-lg p-2"
+          />
+          <span class="flex min-w-0 flex-col gap-1">
+            <span class="text-xs text-muted">
+              <span class="sm:hidden">Part {index + 1} · </span>
+              {part.frontmatter.date} · {part.timeToRead} min read
+            </span>
+            <span class="font-semibold leading-snug text-heading group-hover:text-accent">
+              {part.frontmatter.title}
+            </span>
+            {part.frontmatter.description && (
+              <span class="line-clamp-2 text-sm text-muted">{part.frontmatter.description}</span>
+            )}
+          </span>
+        </Link>
+      </li>
+    ))}
+  </ol>
+  <div class="mt-12 border-t border-line pt-6">
+    <Link to="/series/" className="btn-outline btn-sm">
+      Browse all series
+    </Link>
+  </div>
+</Layout>

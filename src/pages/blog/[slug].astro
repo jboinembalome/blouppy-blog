@@ -3,10 +3,11 @@ import Layout from "../../layouts/Layout.astro";
 import { BlogPostTemplate } from "../../templates/blog-post-template";
 import { ArticleToc } from "../../components/article/ArticleToc";
 import { ArticleComments } from "../../components/article/ArticleComments";
-import { getPosts, getRelated, summarizeAll, formatDate, type Post } from "../../lib/posts";
+import { getPosts, getRelated, getSeriesPosts, summarizeAll, formatDate, type Post } from "../../lib/posts";
+import { seriesByName } from "../../constants/series";
+import { starterDocsUrl } from "../../constants/starter";
 import { renderMarkdown } from "../../lib/markdown";
 import { photo } from "../../lib/images";
-import { topicByName } from "../../constants/topics";
 import { site } from "../../lib/site";
 
 export const getStaticPaths = () =>
@@ -20,10 +21,30 @@ const authorimage = await photo(frontmatter.authorimage, 40, 40);
 const date = formatDate(frontmatter.date);
 const updated = frontmatter.updated ? formatDate(frontmatter.updated) : undefined;
 
-// A shared link shows the topic's image (public/img/topics); a post without a
-// topic falls back to its own cover, if it has one.
-const topic = topicByName(frontmatter.topic);
-const image = topic ? `/img/topics/${topic.slug}.jpg` : frontmatter.featuredimage;
+// A series links its parts in reading order; one published alone shows none.
+const seriesFound = seriesByName(frontmatter.series);
+const seriesParts = seriesFound ? getSeriesPosts(seriesFound.name) : [];
+const series =
+  seriesFound && seriesParts.length > 1
+    ? {
+        name: seriesFound.name,
+        path: `/series/${seriesFound.slug}/`,
+        parts: seriesParts.map((part) => ({ title: part.frontmatter.title, slug: part.slug })),
+        index: seriesParts.findIndex((part) => part.slug === slug),
+      }
+    : undefined;
+
+// An article whose examples come from Blouppy Starter ends with a box that
+// leads to its documentation: the page the article links to first, or the
+// documentation's home.
+const mentionsStarter = /Blouppy Starter|the Starter|starter\.blouppy\.com/i.test(post.body);
+const starterHref = mentionsStarter
+  ? (post.body.match(/https:\/\/docs\.starter\.blouppy\.com\/[^)\s]*/)?.[0] ?? starterDocsUrl)
+  : undefined;
+
+// A shared link shows the article's own image, drawn at build time
+// (src/pages/og/[slug].jpg.ts).
+const image = `/og/${slug.slice("/blog/".length, -1)}.jpg`;
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -59,8 +80,9 @@ const structuredData = {
     imageLink={frontmatter.featuredlink}
     slug={slug}
     readingTime={`${timeToRead} min read`}
-    category={frontmatter.category}
     topic={frontmatter.topic}
+    series={series}
+    starterHref={starterHref}
     tags={frontmatter.tags}
     title={frontmatter.title}
     tableOfContents={toc}

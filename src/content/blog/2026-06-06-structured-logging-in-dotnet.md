@@ -4,18 +4,14 @@ title: 'Structured logging in .NET: message templates, scopes and what never to 
 date: 2026-06-06T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how to write structured logs in .NET with ILogger: message templates, levels and categories, scopes, the LoggerMessage source generator, OpenTelemetry, and what never to log.
+  Structured logs in .NET with ILogger: message templates, levels and categories, scopes, the LoggerMessage source generator, OpenTelemetry, and what never to log.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Logging
+  - Observability
 ---
 
 Most .NET applications log from day one, and most of their logs are written for a human reading a console. Then the application runs on three replicas, the console is gone, and someone asks "how many invitations failed yesterday, and for which organizations?". The logs say `Failed to send invitation to bob@example.com: SMTP timeout`. The answer is a full-text search. And the line has just copied an e-mail address into a store nobody planned to erase.

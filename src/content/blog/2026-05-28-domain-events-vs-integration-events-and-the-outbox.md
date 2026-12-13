@@ -5,21 +5,18 @@ date: 2026-05-28T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Messaging'
+series: 'Modular monolith'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/domain-events-vs-integration-events-and-the-outbox.jpg
 description: >-
-  Learn the difference between domain events and integration events in .NET, and how a transactional outbox on EF Core and PostgreSQL makes an event exist if and only if the change committed.
+  Domain events versus integration events in .NET, and a transactional outbox on EF Core and PostgreSQL that makes an event exist if and only if the change committed.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - EF Core
   - PostgreSQL
-  - Architecture
+  - Events
 ---
 
 "Event" is one of the most overloaded words in a .NET code base. The same name covers something an entity records in memory and a message that travels through RabbitMQ to another service. Mixing the two leads to classic bugs: a message sent for a change that was rolled back, or a committed change whose message was never sent.

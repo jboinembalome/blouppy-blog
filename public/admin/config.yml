@@ -25,11 +25,9 @@ collections:
       - {label: "Author", name: "author", widget: "string"}
       - {label: "Author Image", name: "authorimage", widget: "image"}
       - {label: "Description", name: "description", widget: "text"}
-      - {label: "Category", name: "category", widget: "text"}
-      - {label: "Topic", name: "topic", widget: "select", options: ["Architecture", "Security", "Messaging", "Data", "Testing", "Front end", "C# & .NET", "Tooling"]}
+      - {label: "Topic", name: "topic", widget: "select", options: ["Architecture", "Patterns", "Security", "Messaging", "Data", "Testing", "Front end", "Back end", "Tooling"]}
+      - {label: "Series", name: "series", widget: "select", required: false, options: ["Design patterns in C#", "DDD in C#", "Modular monolith", "Real time", "Building this blog", "Angular tooling"], hint: "Optional. The articles of a series are read in date order."}
       - {label: "Illustration (1-3, vary it between posts of the same topic)", name: "illustration", widget: "number", value_type: "int", min: 1, max: 3, default: 1, required: false}
-      - {label: "Category Color", name: "categorycolor", widget: "text"}
-      - {label: "Featured Post", name: "featuredpost", widget: "boolean"}
       - {label: "Featured Author", name: "featuredauthor", widget: "text", required: false}
       - {label: "Featured Link", name: "featuredlink", widget: "text", required: false}
       - {label: "Featured Image (link previews only)", name: "featuredimage", widget: image, required: false}

@@ -5,20 +5,14 @@ date: 2026-06-03T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 3
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 featuredimage: /img/just-use-input-type-date-in-angular.jpg
 description: >-
-  Learn how to build an accessible, mobile-friendly date field in Angular on the native input, with dark mode, min/max, reactive forms and a date range.
+  An accessible, mobile-friendly date field in Angular built on the native input, with dark mode, min/max, reactive forms and a date range.
 tags:
-  - Development
   - Angular
-  - TypeScript
   - Accessibility
-  - Forms
 ---
 
 When an Angular form needs a date, the reflex is to install a datepicker from Angular Material, PrimeNG or another library. The native [`<input type="date">`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/date) is right there, but we worry about it: can we style it, will it look wrong in dark mode, which format will it show?

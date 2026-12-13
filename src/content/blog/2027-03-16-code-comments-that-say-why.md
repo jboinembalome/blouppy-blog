@@ -4,17 +4,14 @@ title: 'Code comments that say why'
 date: 2027-03-16T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn a comment policy for C# and TypeScript: write one only for a non-obvious why, keep the documentation that feeds a contract, and prefer a name, a test or a rule to a comment.
+  A comment policy for C# and TypeScript: write one only for a non-obvious why, keep the documentation that feeds a contract, and prefer a name, a test or a rule to a comment.
 tags:
-  - Development
   - C#
   - TypeScript
+  - Code quality
 ---
 
 Most code bases have two kinds of comments. The first says `// Get the user` above `GetUserAsync`. The second says why a timeout is one minute and not five, and it is the one we are glad to find six months later.

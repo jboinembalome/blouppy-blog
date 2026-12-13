@@ -4,18 +4,15 @@ title: 'Cursor pagination with EF Core: why OFFSET gets slow and wrong'
 date: 2026-06-24T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Data'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn why Skip/Take pagination slows down and repeats rows on a moving list, and how to build keyset pagination in EF Core with a tiebreaker, a matching index and an opaque cursor.
+  Skip/Take pagination slows down and repeats rows on a moving list. Keyset pagination in EF Core fixes it, with a tiebreaker, a matching index and an opaque cursor.
 tags:
-  - Development
   - C#
   - EF Core
   - PostgreSQL
+  - Performance
 ---
 
 The first paged endpoint of an API is almost always `Skip((page - 1) * size).Take(size)`. It is simple and gives page numbers for free. Then the table grows, someone scrolls a feed far down, and new rows arrive while they read. Two things go wrong: deep pages get slower, and the list shows the same row twice or skips one.

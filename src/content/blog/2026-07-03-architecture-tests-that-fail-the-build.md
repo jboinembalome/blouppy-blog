@@ -5,20 +5,14 @@ date: 2026-07-03T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Architecture'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/architecture-tests-that-fail-the-build.jpg
 description: >-
-  Learn how to turn the boundaries of a .NET solution into tests that read the compiled assemblies, so that a wrong reference fails the build instead of a code review.
+  Turn the boundaries of a .NET solution into tests that read the compiled assemblies, so that a wrong reference fails the build instead of a code review.
 tags:
-  - Development
   - C#
-  - .NET
-  - Architecture
-  - Testing
+  - Code quality
 ---
 
 Every team that splits a solution into domains, ports and adapters writes the rules down: "a domain never references another domain". Then a deadline arrives, someone adds one project reference "just this once", and the rule in the wiki is quietly broken.

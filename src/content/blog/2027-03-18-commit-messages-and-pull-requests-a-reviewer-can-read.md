@@ -4,17 +4,13 @@ title: 'Commit messages and pull requests a reviewer can read'
 date: 2027-03-18T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Write commits and pull requests a reviewer can follow: one change per commit, an imperative subject, a body that says why, small PRs, a short template, labels for slow suites and squash merges.
 tags:
-  - Development
   - GitHub
-  - Tips
+  - Code quality
 ---
 
 A pull request lands with forty files and three commits: `wip`, `fix`, `fix tests`. The reviewer opens the diff and has to guess which change is the point and which ones came along for the ride. Six months later, `git blame` on a strange line leads to `fix`, and nobody remembers what was broken.

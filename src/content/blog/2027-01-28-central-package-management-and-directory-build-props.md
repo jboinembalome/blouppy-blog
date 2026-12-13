@@ -4,18 +4,13 @@ title: 'Keeping a 105-project .NET solution consistent with Central Package Mana
 date: 2027-01-28T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how Directory.Packages.props, Directory.Build.props and global.json keep package versions, compiler settings and the SDK identical across every project of a large .NET solution.
+  Directory.Packages.props, Directory.Build.props and global.json keep package versions, compiler settings and the SDK identical across every project of a large .NET solution.
 tags:
-  - Development
   - C#
-  - .NET
-  - Architecture
+  - Code quality
 ---
 
 A [hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/) multiplies projects: one per domain, one per adapter, one per port, and a test project for most of them. The back end of [Blouppy Starter](https://starter.blouppy.com/) has **105 `.csproj` files**, 39 of them test projects. Without help, each one carries its own `<TargetFramework>`, its own `<Nullable>` and its own `Version="..."` on every package. After a few months, two test projects run two versions of xUnit, and a package bump is a pull request touching forty files.

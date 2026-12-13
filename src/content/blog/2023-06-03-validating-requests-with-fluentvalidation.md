@@ -5,19 +5,15 @@ date: 2023-06-03T18:24:10.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/validating-requests-with-fluentvalidation.jpg
 description: >-
-  Learn how to validate ASP.NET Core requests with FluentValidation 12, in a controller and in a Minimal API endpoint filter, and return standard problem details.
+  Validate ASP.NET Core requests with FluentValidation 12, in a controller and in a Minimal API endpoint filter, and answer with standard problem details.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - FluentValidation
+  - Web API
 ---
 
 > **Updated November 2026:** rewritten for .NET 10 and FluentValidation 12. The deprecated `FluentValidation.AspNetCore` package is gone, the controller now returns a proper `ValidationProblem`, and there is a new section for Minimal APIs.

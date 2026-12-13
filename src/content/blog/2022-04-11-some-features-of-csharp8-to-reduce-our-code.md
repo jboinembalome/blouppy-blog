@@ -5,18 +5,14 @@ date: 2022-04-11T17:28:10.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/some-features-of-csharp8-to-reduce-our-code.jpg
 description: >-
   Switch expressions, property and tuple patterns, using declarations, ??= and indices and ranges: the C# 8.0 features that make code shorter and clearer.
 tags:
-  - Development
   - C#
-  - Features
+  - Language features
 ---
 
 > **Updated November 2026:** every sample now compiles without a warning on .NET 10 / C# 14, where nullable reference types are enabled by default, and I added a short list of the pattern features that came after C# 8.0.

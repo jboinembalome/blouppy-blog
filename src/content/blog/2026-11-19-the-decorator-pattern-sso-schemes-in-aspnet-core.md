@@ -4,18 +4,15 @@ title: 'The Decorator pattern in C#: adding SSO schemes to ASP.NET Core authenti
 date: 2026-11-19T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the Decorator pattern in C# by wrapping ASP.NET Core's IAuthenticationSchemeProvider, register it with the plain Microsoft DI container, and avoid the infinite-recursion trap.
+  The Decorator pattern in C#, by wrapping ASP.NET Core's IAuthenticationSchemeProvider with the plain Microsoft DI container, without falling into infinite recursion.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - ASP.NET Core
+  - Dependency injection
 ---
 
 Sooner or later, a service has to behave a little differently, and the service is not ours. It comes from ASP.NET Core or a NuGet package. We cannot edit it, a subclass ties us to one concrete class, and a copy is a fork to maintain.

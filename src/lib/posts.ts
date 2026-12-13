@@ -19,8 +19,8 @@ export interface PostFrontmatter {
   updated?: string;
   author?: string;
   authorimage?: string;
-  category?: string;
   topic?: string;
+  series?: string;
   illustration?: number;
   featuredimage?: string;
   featuredauthor?: string;
@@ -152,6 +152,10 @@ export const getRelated = (post: Post): Post[] => {
     .slice(0, 3)
     .map(({ candidate }) => candidate);
 };
+
+// The published articles of a series, oldest first: the order to read them in.
+export const getSeriesPosts = (name: string): Post[] =>
+  allPosts.filter((post) => post.frontmatter.series === name).reverse();
 
 export interface PageContent {
   frontmatter: Record<string, string | undefined>;

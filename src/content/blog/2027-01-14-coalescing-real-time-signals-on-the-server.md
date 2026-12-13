@@ -4,18 +4,15 @@ title: 'Coalescing on the server: one re-read for a burst of real-time signals'
 date: 2027-01-14T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Messaging'
+series: 'Real time'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how to coalesce bursts of real-time signals in ASP.NET Core: debounce vs throttle, a small keyed coalescer on TimeProvider, its tests with FakeTimeProvider, and when to skip it.
+  Coalesce bursts of real-time signals in ASP.NET Core: debounce versus throttle, a small keyed coalescer on TimeProvider, its tests with FakeTimeProvider, and when to skip it.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - ASP.NET Core
+  - Real time
 ---
 
 A real-time board tells every reader when something changes, and the reader re-reads. That works well for one write. It works less well when someone reorders a column card by card, or an import commits forty issues in a row. Every reader then receives forty signals and fires forty reads, each returning almost the same page as the one before.

@@ -4,18 +4,14 @@ title: 'Code coverage in .NET: from coverlet to Microsoft.Testing.Platform, and 
 date: 2026-07-12T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Testing'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how to collect code coverage in .NET 10 with coverlet or Microsoft.Testing.Platform, merge it with ReportGenerator, show it in a pull request, and read what the number hides.
+  Code coverage in .NET 10 with coverlet or Microsoft.Testing.Platform, merged with ReportGenerator, shown in a pull request, and what the number hides.
 tags:
-  - Development
   - C#
-  - Testing
-  - GitHub Actions
+  - GitHub
+  - Code quality
 ---
 
 Most .NET test projects created from a template reference `coverlet.collector`. Few of them ever produce a coverage report, and the ones that do often show one percentage on a badge nobody reads twice. When somebody does read it, the question is usually the wrong one: "is 80% enough?".

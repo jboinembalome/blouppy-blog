@@ -4,18 +4,16 @@ title: 'An anti-corruption layer: keeping GitHub''s vocabulary out of your domai
 date: 2027-01-12T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'DDD in C#'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn the Anti-Corruption Layer from Domain-Driven Design in C#: how GitHub webhooks become requests in your own domain's terms, and when a direct call is enough.
+  The Anti-Corruption Layer from Domain-Driven Design in C#: GitHub webhooks turned into requests in your own domain's terms, and when a direct call is enough.
 tags:
-  - Development
   - C#
-  - Design Patterns
+  - GitHub
   - DDD
+  - Webhooks
 ---
 
 An integration with GitHub starts with one webhook. GitHub sends `pull_request` with `"action": "closed"` and a `merged_at` timestamp, and the quickest fix is to read them where the issue lives: `if (payload.Action == "closed" && payload.PullRequest.MergedAt is not null) issue.Status = Done;`. A few months later, the issue service knows what a draft is, a status is named after a GitHub event, and adding GitLab means a second set of `if`s in the same class.

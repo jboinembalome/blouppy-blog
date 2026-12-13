@@ -16,6 +16,7 @@ import { starterUrl } from "../../constants/starter";
 
 const links = [
   { name: "Articles", href: "/blog/" },
+  { name: "Series", href: "/series" },
   { name: "Tags", href: "/tags" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },

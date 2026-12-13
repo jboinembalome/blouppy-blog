@@ -4,18 +4,15 @@ title: 'One handler per event: routing GitHub webhooks without a switch'
 date: 2027-01-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Messaging'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn how to route incoming webhooks in C# to one handler class per event with a dictionary built from DI, how to test it, and when a plain switch stays the better choice.
+  Route incoming webhooks in C# to one handler class per event with a dictionary built from DI, test it, and know when a plain switch stays the better choice.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - ASP.NET Core
+  - GitHub
+  - Webhooks
 ---
 
 A webhook endpoint starts with one event. GitHub tells us an issue was opened, we write a method for it, and the controller calls it. Then come pull requests, reviews, pushes, the app being installed or suspended. Each event becomes a `case` in a `switch` on the event name:

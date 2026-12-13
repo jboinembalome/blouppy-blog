@@ -5,21 +5,16 @@ date: 2026-09-19T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Messaging'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/signed-outgoing-webhooks-in-aspnet-core.jpg
 description: >-
-  Learn how to send signed outgoing webhooks from ASP.NET Core: a stable envelope, an HMAC signature a subscriber can verify, durable retries, delivery history and redelivery.
+  Signed outgoing webhooks from ASP.NET Core: a stable envelope, an HMAC signature a subscriber can verify, durable retries, delivery history and redelivery.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Webhooks
-  - Security
   - EF Core
+  - Webhooks
 ---
 
 A customer asks: "when a workspace is created, call my provisioning script". It looks like one `HttpClient.PostAsync` in an event handler. It is not: the subscriber must be able to prove the request came from us, a deploy must not lose the delivery, a failing endpoint must be retried for hours, and someone must be able to see what was sent and send it again. In this article, we will walk through the whole feature, from the envelope to retention.

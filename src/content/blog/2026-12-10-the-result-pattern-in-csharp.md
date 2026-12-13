@@ -4,18 +4,12 @@ title: 'The result pattern in C#: when to return an error and when to throw'
 date: 2026-12-10T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
-  Learn when a C# service should return a result instead of throwing, how a validation result becomes a 400 in ASP.NET Core, and what the libraries and unions offer.
+  When a C# service should return a result instead of throwing, how a validation result becomes a 400 in ASP.NET Core, and what the libraries and unions offer.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - ASP.NET Core
 ---
 

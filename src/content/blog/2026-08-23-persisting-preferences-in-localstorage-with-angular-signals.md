@@ -4,17 +4,13 @@ title: 'Persisting preferences in localStorage with Angular signals'
 date: 2026-08-23T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Keep per-device preferences such as the theme or the language in localStorage with Angular signals: reading, validating, writing back safely, syncing tabs, prerendering, and what never goes there.
 tags:
-  - Development
   - Angular
-  - TypeScript
+  - Signals
 ---
 
 Most applications have a few choices that should survive a reload: the theme, the language, a collapsed sidebar. The first version is one `localStorage.setItem('theme', mode)` in a click handler and one `getItem` at startup. Then a private window makes the bootstrap throw. A stale value from an older release puts the app in a state no menu offers. And the prerendered page crashes, because the server has no `localStorage`.
