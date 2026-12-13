@@ -9,7 +9,7 @@ topic: 'Data'
 illustration: 1
 featuredimage: /img/a-migration-runner-instead-of-migrate-at-startup.jpg
 description: >-
-  Learn how to move EF Core migrations out of your services and into a small worker that runs once, exits, and gates everything else.
+  Move EF Core migrations out of your services and into a small worker that runs once, exits, and gates everything else.
 tags:
   - C#
   - EF Core

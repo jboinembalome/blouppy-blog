@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Testing'
 illustration: 3
 description: >-
-  Learn why an equivalency assertion in C# should compare against a typed expected object rather than an anonymous one, with FluentAssertions, justified exclusions and expected-object helpers.
+  Why an equivalency assertion in C# should compare against a typed expected object rather than an anonymous one, with FluentAssertions, justified exclusions and helpers.
 tags:
   - C#
   - xUnit

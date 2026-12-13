@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 2
 description: >-
-  Learn why a BackgroundService loop breaks once an ASP.NET Core app runs on several replicas, and how a clustered Quartz.NET scheduler on PostgreSQL runs each job once, on time.
+  A BackgroundService loop breaks once an ASP.NET Core app runs on several replicas. A clustered Quartz.NET scheduler on PostgreSQL runs each job once, on time.
 tags:
   - C#
   - ASP.NET Core

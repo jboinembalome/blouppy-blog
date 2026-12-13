@@ -9,7 +9,7 @@ topic: 'Front end'
 illustration: 2
 featuredimage: /img/building-overlays-on-the-angular-cdk.jpg
 description: >-
-  Learn how to build accessible, well-positioned and themeable tooltips, drawers and menus on the Angular CDK, and which CDK primitive fits each one.
+  Accessible, well-positioned and themeable tooltips, drawers and menus on the Angular CDK, and which CDK primitive fits each one.
 tags:
   - Angular
   - Accessibility

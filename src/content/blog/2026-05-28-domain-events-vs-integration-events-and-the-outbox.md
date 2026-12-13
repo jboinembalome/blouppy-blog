@@ -10,7 +10,7 @@ series: 'Modular monolith'
 illustration: 1
 featuredimage: /img/domain-events-vs-integration-events-and-the-outbox.jpg
 description: >-
-  Learn the difference between domain events and integration events in .NET, and how a transactional outbox on EF Core and PostgreSQL makes an event exist if and only if the change committed.
+  Domain events versus integration events in .NET, and a transactional outbox on EF Core and PostgreSQL that makes an event exist if and only if the change committed.
 tags:
   - C#
   - ASP.NET Core

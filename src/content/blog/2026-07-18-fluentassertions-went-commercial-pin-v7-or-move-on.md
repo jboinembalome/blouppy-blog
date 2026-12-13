@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Testing'
 illustration: 1
 description: >-
-  Learn what the FluentAssertions v8 licence change means for a .NET test suite, how to pin v7 safely, and which features BeEquivalentTo users lose when moving to Shouldly or plain xUnit.
+  What the FluentAssertions v8 licence change means for a .NET test suite, how to pin v7 safely, and what BeEquivalentTo users lose with Shouldly or plain xUnit.
 tags:
   - C#
   - xUnit

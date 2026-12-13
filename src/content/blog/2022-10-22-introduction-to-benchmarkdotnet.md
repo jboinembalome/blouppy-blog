@@ -9,7 +9,7 @@ topic: 'Testing'
 illustration: 1
 featuredimage: /img/introduction-to-benchmarkdotnet.jpg
 description: >-
-  Learn how to write, run and read a BenchmarkDotNet benchmark in .NET 10, with parameters, setup and memory diagnostics.
+  Write, run and read a BenchmarkDotNet benchmark in .NET 10, with parameters, setup and memory diagnostics.
 tags:
   - C#
   - Performance

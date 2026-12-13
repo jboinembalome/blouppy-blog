@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 1
 description: >-
-  Learn when an ASP.NET Core API needs versions, how to read them with Asp.Versioning, how to deprecate one, and how to publish one OpenAPI document per version without Swashbuckle.
+  When an ASP.NET Core API needs versions, how to read them with Asp.Versioning, deprecate one, and publish one OpenAPI document per version without Swashbuckle.
 tags:
   - C#
   - ASP.NET Core

@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Architecture'
 illustration: 1
 description: >-
-  Learn how to lay out a large Angular app in core, shared, features and api folders, keep URLs in one typed map, enforce boundaries with ESLint, and decide whether you need a store.
+  Lay out a large Angular app in core, shared, features and api folders, keep URLs in one typed map, enforce boundaries with ESLint, and decide whether you need a store.
 tags:
   - Angular
 ---

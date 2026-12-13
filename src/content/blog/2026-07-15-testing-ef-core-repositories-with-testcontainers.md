@@ -9,7 +9,7 @@ topic: 'Testing'
 illustration: 2
 featuredimage: /img/testing-ef-core-repositories-with-testcontainers.jpg
 description: >-
-  Learn how to test EF Core repositories against a real PostgreSQL started by Testcontainers, with the real migrations and one DbContext each to arrange, act and assert.
+  Test EF Core repositories against a real PostgreSQL started by Testcontainers, with the real migrations and one DbContext each to arrange, act and assert.
 tags:
   - C#
   - EF Core

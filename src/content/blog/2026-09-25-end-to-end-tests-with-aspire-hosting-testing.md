@@ -9,7 +9,7 @@ topic: 'Testing'
 illustration: 1
 featuredimage: /img/end-to-end-tests-with-aspire-hosting-testing.jpg
 description: >-
-  Learn how to run Gherkin scenarios against your real Aspire graph, gateway, identity server and RabbitMQ included, in a couple of minutes and without a browser.
+  Gherkin scenarios against your real Aspire graph, gateway, identity server and RabbitMQ included, in a couple of minutes and without a browser.
 tags:
   - C#
   - ASP.NET Core

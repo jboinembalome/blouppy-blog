@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'DDD in C#'
 illustration: 1
 description: >-
-  Learn what the Repository pattern adds on top of EF Core's DbContext, why the generic repository usually fails, and when a specific port per aggregate is worth its cost.
+  What the Repository pattern adds on top of EF Core's DbContext, why the generic repository usually fails, and when a specific port per aggregate is worth its cost.
 tags:
   - C#
   - EF Core

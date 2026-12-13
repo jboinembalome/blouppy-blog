@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Testing'
 illustration: 3
 description: >-
-  Learn how to run Angular 22 unit tests on Vitest with the CLI's unit-test builder: jsdom, a zoneless TestBed, signal inputs, HttpTestingController and vi.fn mocks.
+  Angular 22 unit tests on Vitest with the CLI's unit-test builder: jsdom, a zoneless TestBed, signal inputs, HttpTestingController and vi.fn mocks.
 tags:
   - Angular
 ---

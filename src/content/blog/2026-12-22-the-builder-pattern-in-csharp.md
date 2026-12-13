@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'Design patterns in C#'
 illustration: 3
 description: >-
-  Learn when a fluent builder beats a constructor or an object initializer in C#, how to make one immutable, what to validate in Build() and how builders keep tests short.
+  When a fluent builder beats a constructor or an object initializer in C#, how to make one immutable, what to validate in Build() and how builders keep tests short.
 tags:
   - C#
 ---

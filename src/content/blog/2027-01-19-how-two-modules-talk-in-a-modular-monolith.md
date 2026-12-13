@@ -8,7 +8,7 @@ topic: 'Architecture'
 series: 'Modular monolith'
 illustration: 1
 description: >-
-  Learn the five ways one module of a .NET modular monolith can ask another for something, what each one costs, and why a small public contract plus integration events wins.
+  Five ways one module of a .NET modular monolith can ask another for something, what each one costs, and why a small public contract plus integration events wins.
 tags:
   - C#
   - DDD

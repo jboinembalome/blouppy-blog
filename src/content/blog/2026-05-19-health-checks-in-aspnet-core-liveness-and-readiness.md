@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 3
 description: >-
-  Learn how to split ASP.NET Core health checks into liveness and readiness, which dependencies to check, what to expose in Production and how Docker Compose uses them.
+  Split ASP.NET Core health checks into liveness and readiness: which dependencies to check, what to expose in Production and how Docker Compose uses them.
 tags:
   - C#
   - ASP.NET Core

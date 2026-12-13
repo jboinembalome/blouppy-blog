@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Tooling'
 illustration: 2
 description: >-
-  Learn how to generate the API reference of an Angular component library from its signal inputs and JSDoc with the TypeScript compiler API, and fail the build on a member nobody documented.
+  Generate the API reference of an Angular component library from its signal inputs and JSDoc with the TypeScript compiler API, and fail the build on an undocumented member.
 tags:
   - Angular
   - Design system

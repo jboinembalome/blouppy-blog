@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 2
 description: >-
-  Learn what Aspire's AddServiceDefaults wires for OpenTelemetry in .NET, how to add your own spans and metrics, and how to send them to a real backend in production.
+  What Aspire's AddServiceDefaults wires for OpenTelemetry in .NET, how to add your own spans and metrics, and how to send them to a real backend in production.
 tags:
   - C#
   - ASP.NET Core

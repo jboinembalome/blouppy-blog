@@ -9,7 +9,7 @@ topic: 'Data'
 illustration: 2
 featuredimage: /img/caching-authenticated-api-responses-in-aspnet-core.jpg
 description: >-
-  Learn how to cache authenticated responses in an ASP.NET Core API without serving one user's data to another, or to a user whose access was revoked.
+  Cache authenticated responses in an ASP.NET Core API without serving one user's data to another, or to a user whose access was revoked.
 tags:
   - C#
   - ASP.NET Core

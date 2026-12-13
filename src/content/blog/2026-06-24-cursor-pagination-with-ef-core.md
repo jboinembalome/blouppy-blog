@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Data'
 illustration: 3
 description: >-
-  Learn why Skip/Take pagination slows down and repeats rows on a moving list, and how to build keyset pagination in EF Core with a tiebreaker, a matching index and an opaque cursor.
+  Skip/Take pagination slows down and repeats rows on a moving list. Keyset pagination in EF Core fixes it, with a tiebreaker, a matching index and an opaque cursor.
 tags:
   - C#
   - EF Core

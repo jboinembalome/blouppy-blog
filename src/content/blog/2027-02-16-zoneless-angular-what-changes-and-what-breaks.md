@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Front end'
 illustration: 3
 description: >-
-  Learn what zone.js did for Angular, what schedules change detection without it, which code breaks when it goes, how to migrate an app and its tests, and what we gain.
+  What zone.js did for Angular, what schedules change detection without it, which code breaks when it goes, how to migrate an app and its tests, and what you gain.
 tags:
   - Angular
   - Signals

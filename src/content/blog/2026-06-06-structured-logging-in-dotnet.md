@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 3
 description: >-
-  Learn how to write structured logs in .NET with ILogger: message templates, levels and categories, scopes, the LoggerMessage source generator, OpenTelemetry, and what never to log.
+  Structured logs in .NET with ILogger: message templates, levels and categories, scopes, the LoggerMessage source generator, OpenTelemetry, and what never to log.
 tags:
   - C#
   - ASP.NET Core

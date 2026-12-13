@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 2
 description: >-
-  Learn what minimal APIs and controllers each bring in .NET 10, see the same endpoint written both ways, and decide which style fits an API, a gateway or a single endpoint.
+  The same endpoint written as a minimal API and as a controller in .NET 10, and which style fits an API, a gateway or a single endpoint.
 tags:
   - C#
   - ASP.NET Core

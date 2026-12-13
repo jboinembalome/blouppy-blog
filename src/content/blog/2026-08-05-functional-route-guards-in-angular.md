@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Front end'
 illustration: 2
 description: >-
-  Learn to write Angular route guards and resolvers as functions: CanActivateFn, CanMatchFn, CanDeactivateFn, RedirectCommand, inject(), composition, tests, and why a guard is never security.
+  Angular route guards and resolvers as functions: CanActivateFn, CanMatchFn, CanDeactivateFn, RedirectCommand, inject(), composition, tests, and why a guard is never security.
 tags:
   - Angular
 ---

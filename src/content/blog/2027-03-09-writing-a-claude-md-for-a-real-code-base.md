@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Tooling'
 illustration: 3
 description: >-
-  Learn what to put in the CLAUDE.md of a full-stack code base, what to leave to the code and its tests, and how skills, agents and architecture tests keep the instructions honest.
+  What to put in the CLAUDE.md of a full-stack code base, what to leave to the code and its tests, and how skills, agents and architecture tests keep the instructions honest.
 tags:
   - AI
   - Code quality

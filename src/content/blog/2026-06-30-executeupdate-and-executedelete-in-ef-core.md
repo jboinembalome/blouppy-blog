@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Data'
 illustration: 1
 description: >-
-  Learn how ExecuteUpdate and ExecuteDelete turn a LINQ query into one SQL statement in EF Core 10, what they skip compared to SaveChanges, and when that trade is worth it.
+  ExecuteUpdate and ExecuteDelete turn a LINQ query into one SQL statement in EF Core 10. What they skip compared to SaveChanges, and when that trade is worth it.
 tags:
   - C#
   - EF Core

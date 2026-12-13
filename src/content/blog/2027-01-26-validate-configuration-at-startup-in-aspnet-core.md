@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 3
 description: >-
-  Learn how to bind and validate options at startup in ASP.NET Core, write cross-field validators, pick between IOptions, IOptionsSnapshot and IOptionsMonitor, and decide when to fail fast.
+  Bind and validate options at startup in ASP.NET Core, write cross-field validators, pick between IOptions, IOptionsSnapshot and IOptionsMonitor, and decide when to fail fast.
 tags:
   - C#
   - ASP.NET Core

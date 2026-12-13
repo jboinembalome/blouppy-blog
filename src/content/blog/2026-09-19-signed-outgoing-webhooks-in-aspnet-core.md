@@ -9,7 +9,7 @@ topic: 'Messaging'
 illustration: 2
 featuredimage: /img/signed-outgoing-webhooks-in-aspnet-core.jpg
 description: >-
-  Learn how to send signed outgoing webhooks from ASP.NET Core: a stable envelope, an HMAC signature a subscriber can verify, durable retries, delivery history and redelivery.
+  Signed outgoing webhooks from ASP.NET Core: a stable envelope, an HMAC signature a subscriber can verify, durable retries, delivery history and redelivery.
 tags:
   - C#
   - ASP.NET Core

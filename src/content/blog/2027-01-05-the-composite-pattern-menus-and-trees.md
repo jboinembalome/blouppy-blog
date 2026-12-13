@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'Design patterns in C#'
 illustration: 1
 description: >-
-  Learn the Composite pattern with a C# bundle price and a real Angular menu: one interface for leaves and groups, the safety and transparency trade-off, recursion and depth.
+  The Composite pattern with a C# bundle price and a real Angular menu: one interface for leaves and groups, the safety and transparency trade-off, recursion and depth.
 tags:
   - C#
   - Angular

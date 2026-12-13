@@ -9,7 +9,7 @@ topic: 'Security'
 illustration: 2
 featuredimage: /img/personal-access-tokens-in-aspnet-core.jpg
 description: >-
-  Learn how to give users personal access tokens for their scripts and agents, minted by OpenIddict as reference tokens and introspected by an ASP.NET Core API.
+  Personal access tokens for your users' scripts and agents, minted by OpenIddict as reference tokens and introspected by an ASP.NET Core API.
 tags:
   - C#
   - ASP.NET Core

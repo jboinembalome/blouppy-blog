@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Tooling'
 illustration: 3
 description: >-
-  Learn how to run a .NET and Angular SaaS on one server with Docker Compose and Caddy: automatic TLS, one Dockerfile for every host, gated migrations, health checks and backups.
+  Run a .NET and Angular SaaS on one server with Docker Compose and Caddy: automatic TLS, one Dockerfile for every host, gated migrations, health checks and backups.
 tags:
   - ASP.NET Core
   - PostgreSQL

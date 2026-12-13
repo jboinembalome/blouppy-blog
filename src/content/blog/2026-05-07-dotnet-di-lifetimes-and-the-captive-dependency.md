@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 1
 description: >-
-  Learn what transient, scoped and singleton mean in .NET, how a singleton captures a DbContext, how scope validation catches it, and how to open a scope in a consumer or a job.
+  Transient, scoped and singleton in .NET: how a singleton captures a DbContext, how scope validation catches it, and how to open a scope in a consumer or a job.
 tags:
   - C#
   - ASP.NET Core

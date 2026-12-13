@@ -8,7 +8,7 @@ topic: 'Messaging'
 series: 'Real time'
 illustration: 1
 description: >-
-  Learn how to coalesce bursts of real-time signals in ASP.NET Core: debounce vs throttle, a small keyed coalescer on TimeProvider, its tests with FakeTimeProvider, and when to skip it.
+  Coalesce bursts of real-time signals in ASP.NET Core: debounce versus throttle, a small keyed coalescer on TimeProvider, its tests with FakeTimeProvider, and when to skip it.
 tags:
   - C#
   - ASP.NET Core

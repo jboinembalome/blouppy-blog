@@ -9,7 +9,7 @@ topic: 'Security'
 illustration: 2
 featuredimage: /img/gdpr-data-export-and-account-erasure.jpg
 description: >-
-  Learn how to implement a GDPR data export and a real account erasure in a modular ASP.NET Core application, without breaking domain boundaries or other people's history.
+  A GDPR data export and a real account erasure in a modular ASP.NET Core application, without breaking domain boundaries or other people's history.
 tags:
   - C#
   - ASP.NET Core

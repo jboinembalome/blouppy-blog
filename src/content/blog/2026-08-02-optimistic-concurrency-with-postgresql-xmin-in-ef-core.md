@@ -9,7 +9,7 @@ topic: 'Data'
 illustration: 3
 featuredimage: /img/optimistic-concurrency-with-postgresql-xmin-in-ef-core.jpg
 description: >-
-  Learn how to let exactly one of several writers win the same row, without locks, using PostgreSQL's xmin column as an EF Core concurrency token, plus a claim and a lease.
+  Let exactly one of several writers win the same row, without locks, with PostgreSQL's xmin column as an EF Core concurrency token, plus a claim and a lease.
 tags:
   - C#
   - EF Core

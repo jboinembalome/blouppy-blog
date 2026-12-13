@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'Design patterns in C#'
 illustration: 2
 description: >-
-  Learn the Facade pattern in C#: what it hides from its callers, how an architecture test makes it the only door to a subsystem, and how it differs from an adapter, a mediator and a god service.
+  The Facade pattern in C#: what it hides from its callers, how an architecture test makes it the only door to a subsystem, and how it differs from an adapter, a mediator and a god service.
 tags:
   - C#
 ---

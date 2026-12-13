@@ -9,7 +9,7 @@ topic: 'Security'
 illustration: 3
 featuredimage: /img/moving-from-duende-identityserver-to-openiddict.jpg
 description: >-
-  Learn how to replace Duende IdentityServer with OpenIddict while keeping the same OpenID Connect shape for your gateway, your API and your other clients.
+  Replacing Duende IdentityServer with OpenIddict while keeping the same OpenID Connect shape for your gateway, your API and your other clients.
 tags:
   - C#
   - ASP.NET Core

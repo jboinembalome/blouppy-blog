@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 1
 description: >-
-  Learn how HybridCache combines an in-memory cache with Redis in .NET 10, with tags, expirations and stampede protection, and how to hide it behind a small port that survives a Redis outage.
+  HybridCache combines an in-memory cache with Redis in .NET 10, with tags, expirations and stampede protection. Behind a small port, it survives a Redis outage.
 tags:
   - C#
   - ASP.NET Core

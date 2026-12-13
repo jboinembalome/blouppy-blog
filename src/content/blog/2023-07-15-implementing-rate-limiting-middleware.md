@@ -9,7 +9,7 @@ topic: 'Security'
 illustration: 1
 featuredimage: /img/implementing-rate-limiting-middleware-in-dotnet7.jpg
 description: >-
-  Learn how to configure ASP.NET Core's built-in rate limiting in .NET 10: the four algorithms, per-client partitions, a global limiter and 429 responses.
+  ASP.NET Core's built-in rate limiting in .NET 10: the four algorithms, per-client partitions, a global limiter and 429 responses.
 tags:
   - C#
   - ASP.NET Core

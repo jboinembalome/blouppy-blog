@@ -9,7 +9,7 @@ topic: 'Security'
 illustration: 3
 featuredimage: /img/sso-and-scim-for-a-b2b-saas-in-aspnet-core.jpg
 description: >-
-  Learn how to let each customer sign in through its own identity provider and provision its people with SCIM 2.0, in ASP.NET Core, with no third-party service.
+  Let each customer sign in through its own identity provider and provision its people with SCIM 2.0, in ASP.NET Core, with no third-party service.
 tags:
   - C#
   - ASP.NET Core

@@ -8,7 +8,8 @@ authorimage: /img/jimmy.jpg
 topic: 'Architecture'
 illustration: 2
 featuredimage: /img/introduction-to-clean-architecture.jpg
-description: Learn the four rings of Clean Architecture and how to apply them in a small .NET 10 Web API, with use cases, a repository port and request records.
+description: >-
+  The four rings of Clean Architecture, applied to a small .NET 10 Web API with use cases, a repository port and request records.
 tags:
   - C#
 ---

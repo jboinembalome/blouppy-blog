@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Testing'
 illustration: 1
 description: >-
-  Learn where AutoFixture helps and where it fights a domain model in C#, and how ICustomization and ISpecimenBuilder make it build strongly typed IDs and value objects that hold.
+  Where AutoFixture helps and where it fights a domain model in C#, and how ICustomization and ISpecimenBuilder build strongly typed IDs and value objects that hold.
 tags:
   - C#
   - xUnit

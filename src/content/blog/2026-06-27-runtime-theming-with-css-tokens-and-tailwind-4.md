@@ -9,7 +9,7 @@ topic: 'Front end'
 illustration: 1
 featuredimage: /img/runtime-theming-with-css-tokens-and-tailwind-4.jpg
 description: >-
-  Learn how to change the accent colour and switch dark mode at runtime in an Angular application, with CSS custom properties, Tailwind CSS 4 and a contrast check that keeps every colour legible.
+  Change the accent colour and switch dark mode at runtime in Angular, with CSS custom properties, Tailwind CSS 4 and a contrast check that keeps every colour legible.
 tags:
   - Angular
   - CSS

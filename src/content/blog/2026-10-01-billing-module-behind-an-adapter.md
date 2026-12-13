@@ -10,7 +10,7 @@ series: 'Modular monolith'
 illustration: 3
 featuredimage: /img/billing-module-behind-an-adapter.jpg
 description: >-
-  Learn how to keep Stripe inside one billing module in ASP.NET Core, with its own DbContext, a payment-gateway port and an adapter that lets the app run with no key at all.
+  Keep Stripe inside one billing module in ASP.NET Core, with its own DbContext, a payment-gateway port and an adapter that lets the app run with no key at all.
 tags:
   - C#
   - ASP.NET Core

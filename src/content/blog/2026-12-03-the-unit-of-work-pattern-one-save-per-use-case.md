@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'DDD in C#'
 illustration: 2
 description: >-
-  Learn the Unit of Work pattern in .NET: why EF Core's DbContext already is one, when to wrap it in a port, and what one commit does, from domain events to the outbox.
+  The Unit of Work pattern in .NET: why EF Core's DbContext already is one, when to wrap it in a port, and what one commit does, from domain events to the outbox.
 tags:
   - C#
   - EF Core

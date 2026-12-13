@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Front end'
 illustration: 1
 description: >-
-  Learn how to measure an Angular bundle with the build's stats, hold it with budgets, and keep heavy code such as an editor or a diagram library out of the first load with lazy routes and @defer.
+  Measure an Angular bundle with the build's stats, hold it with budgets, and keep heavy code such as an editor or a diagram library out of the first load with lazy routes and @defer.
 tags:
   - Angular
   - Performance

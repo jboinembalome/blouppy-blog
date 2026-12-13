@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'DDD in C#'
 illustration: 3
 description: >-
-  Learn the Value Object pattern in C#: records for equality by value, the with expression and collection traps, mapping with EF Core 10 complex types and JSON, and when a string is enough.
+  Value objects in C#: records for equality by value, the with expression and collection traps, mapping with EF Core 10 complex types and JSON, and when a string is enough.
 tags:
   - C#
   - EF Core

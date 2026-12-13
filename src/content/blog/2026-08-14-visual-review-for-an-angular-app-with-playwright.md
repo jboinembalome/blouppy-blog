@@ -9,7 +9,7 @@ topic: 'Testing'
 illustration: 3
 featuredimage: /img/visual-review-for-an-angular-app-with-playwright.jpg
 description: >-
-  Learn how to build a Playwright gallery that photographs every route of an Angular app, in both themes and three widths, so a human can review the layout unit tests never see.
+  A Playwright gallery that photographs every route of an Angular app, in both themes and three widths, so a human can review the layout unit tests never see.
 tags:
   - Angular
   - CSS

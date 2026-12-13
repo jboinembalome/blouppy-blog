@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'DDD in C#'
 illustration: 1
 description: >-
-  Learn when a C# service should return a result instead of throwing, how a validation result becomes a 400 in ASP.NET Core, and what the libraries and unions offer.
+  When a C# service should return a result instead of throwing, how a validation result becomes a 400 in ASP.NET Core, and what the libraries and unions offer.
 tags:
   - C#
   - ASP.NET Core

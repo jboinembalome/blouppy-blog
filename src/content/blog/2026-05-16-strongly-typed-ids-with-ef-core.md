@@ -9,7 +9,7 @@ topic: 'Data'
 illustration: 1
 featuredimage: /img/strongly-typed-ids-with-ef-core.jpg
 description: >-
-  Learn how to replace primitive int keys with strongly typed IDs in C#, and wire them into EF Core, HiLo sequences on PostgreSQL and your API controllers.
+  Replace primitive int keys with strongly typed IDs in C#, and wire them into EF Core, HiLo sequences on PostgreSQL and your API controllers.
 tags:
   - C#
   - ASP.NET Core

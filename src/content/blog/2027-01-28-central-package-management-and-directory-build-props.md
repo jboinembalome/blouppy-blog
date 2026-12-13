@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Tooling'
 illustration: 1
 description: >-
-  Learn how Directory.Packages.props, Directory.Build.props and global.json keep package versions, compiler settings and the SDK identical across every project of a large .NET solution.
+  Directory.Packages.props, Directory.Build.props and global.json keep package versions, compiler settings and the SDK identical across every project of a large .NET solution.
 tags:
   - C#
   - Code quality

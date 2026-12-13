@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Front end'
 illustration: 3
 description: >-
-  Learn how resource(), rxResource() and httpResource() load data as signals in Angular 22: status, errors, reloading, cancellation, and when toSignal or your own cache is still the better fit.
+  resource(), rxResource() and httpResource() load data as signals in Angular 22: status, errors, reloading, cancellation, and when toSignal or your own cache fits better.
 tags:
   - Angular
   - Signals

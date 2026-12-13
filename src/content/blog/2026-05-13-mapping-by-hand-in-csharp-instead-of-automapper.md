@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 2
 description: >-
-  Learn how to replace AutoMapper with plain static mappers and extension methods in C#, where mapping belongs in a hexagonal app, and when a library like Mapperly still pays off.
+  Replace AutoMapper with plain static mappers and extension methods in C#, see where mapping belongs in a hexagonal app, and when Mapperly still pays off.
 tags:
   - C#
   - ASP.NET Core

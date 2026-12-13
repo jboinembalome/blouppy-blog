@@ -9,7 +9,7 @@ topic: 'Back end'
 illustration: 2
 featuredimage: /img/the-addstandardresiliencehandler-trap.jpg
 description: >-
-  Learn why Aspire's ServiceDefaults add retries, a circuit breaker and service discovery to every HttpClient, and how to take them off a client that calls URLs your users chose.
+  Aspire's ServiceDefaults add retries, a circuit breaker and service discovery to every HttpClient. Here is how to take them off a client that calls URLs your users chose.
 tags:
   - C#
   - ASP.NET Core

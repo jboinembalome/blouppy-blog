@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Front end'
 illustration: 1
 description: >-
-  Learn when to write type or interface in an Angular code base: declaration merging, extends versus intersections, unions and mapped types, implements, and the lint rule that decides.
+  Type or interface in an Angular code base: declaration merging, extends versus intersections, unions and mapped types, implements, and the lint rule that decides.
 tags:
   - Angular
   - TypeScript

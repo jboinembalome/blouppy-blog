@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Testing'
 illustration: 3
 description: >-
-  Learn how to collect code coverage in .NET 10 with coverlet or Microsoft.Testing.Platform, merge it with ReportGenerator, show it in a pull request, and read what the number hides.
+  Code coverage in .NET 10 with coverlet or Microsoft.Testing.Platform, merged with ReportGenerator, shown in a pull request, and what the number hides.
 tags:
   - C#
   - GitHub

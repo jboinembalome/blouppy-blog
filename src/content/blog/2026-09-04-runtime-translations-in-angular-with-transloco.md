@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Front end'
 illustration: 1
 description: >-
-  Learn when to translate an Angular app at runtime with Transloco instead of @angular/localize, and how to switch language, dates and a component library without a reload.
+  When to translate an Angular app at runtime with Transloco instead of @angular/localize, and how to switch language, dates and a component library without a reload.
 tags:
   - Angular
 ---

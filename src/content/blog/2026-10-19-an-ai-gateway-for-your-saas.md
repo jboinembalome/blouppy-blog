@@ -9,7 +9,7 @@ topic: 'Architecture'
 illustration: 1
 featuredimage: /img/an-ai-gateway-for-your-saas.jpg
 description: >-
-  Learn how to route every AI call of an ASP.NET Core application through one gateway that checks the organization's switch, the person's allowance and writes a usage ledger.
+  Route every AI call of an ASP.NET Core application through one gateway that checks the organization's switch and the person's allowance, and writes a usage ledger.
 tags:
   - C#
   - ASP.NET Core

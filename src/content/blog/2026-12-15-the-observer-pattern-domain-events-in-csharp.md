@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'Design patterns in C#'
 illustration: 1
 description: >-
-  Learn the Observer pattern in C#: its classic shape, how domain events and their handlers apply it, how it compares to C# events and IObservable, and what it costs.
+  The Observer pattern in C#: its classic shape, how domain events and their handlers apply it, how it compares to C# events and IObservable, and what it costs.
 tags:
   - C#
   - DDD

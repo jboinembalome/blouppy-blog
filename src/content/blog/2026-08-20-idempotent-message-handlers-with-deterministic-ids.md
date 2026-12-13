@@ -9,7 +9,7 @@ topic: 'Messaging'
 illustration: 3
 featuredimage: /img/idempotent-message-handlers-with-deterministic-ids.jpg
 description: >-
-  Learn how to make a .NET message handler idempotent by deriving the ids of the rows it writes from the id of the message it consumes.
+  Make a .NET message handler idempotent by deriving the ids of the rows it writes from the id of the message it consumes.
 tags:
   - C#
   - EF Core

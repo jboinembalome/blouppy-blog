@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Testing'
 illustration: 2
 description: >-
-  Learn what mutation testing measures that line coverage cannot, how to run Stryker.NET on one project with the Microsoft.Testing.Platform runner, and how to read its report.
+  What mutation testing measures that line coverage cannot, how to run Stryker.NET on one project with the Microsoft.Testing.Platform runner, and how to read its report.
 tags:
   - C#
   - xUnit

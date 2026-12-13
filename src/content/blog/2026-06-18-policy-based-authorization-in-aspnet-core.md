@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Security'
 illustration: 2
 description: >-
-  Learn how to write authorization policies in ASP.NET Core with requirements, handlers and resource checks, answer 403 without revealing what exists, and test the handlers.
+  Authorization policies in ASP.NET Core with requirements, handlers and resource checks, a 403 that reveals nothing, and tests for the handlers.
 tags:
   - C#
   - ASP.NET Core

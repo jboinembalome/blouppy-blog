@@ -8,7 +8,7 @@ topic: 'Messaging'
 series: 'Real time'
 illustration: 1
 description: >-
-  Learn how to move a server-sent events stream to one SignalR hub in ASP.NET Core and Angular: groups as topics, the fan-out kept on the bus, the gateway, expiring tokens, a 401 that hides, and tests on every transport.
+  Moving a server-sent events stream to one SignalR hub in ASP.NET Core and Angular: groups as topics, the fan-out on the bus, the gateway, expiring tokens and tests on every transport.
 tags:
   - C#
   - ASP.NET Core

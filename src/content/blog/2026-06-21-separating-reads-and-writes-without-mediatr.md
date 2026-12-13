@@ -9,7 +9,7 @@ topic: 'Architecture'
 illustration: 1
 featuredimage: /img/separating-reads-and-writes-without-mediatr.jpg
 description: >-
-  Learn how to split an ASP.NET Core API into a read side and a write side with plain interfaces, projections and a result type, chosen by HTTP verb, with no mediator in between.
+  Split an ASP.NET Core API into a read side and a write side with plain interfaces, projections and a result type, chosen by HTTP verb, with no mediator in between.
 tags:
   - C#
   - ASP.NET Core

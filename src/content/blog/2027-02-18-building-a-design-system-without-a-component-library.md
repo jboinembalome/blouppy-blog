@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Front end'
 illustration: 1
 description: >-
-  Learn what goes into an in-house Angular design system built on the CDK and CSS tokens, what stays in the app, and when Angular Material or PrimeNG is still the better choice.
+  What goes into an in-house Angular design system built on the CDK and CSS tokens, what stays in the app, and when Angular Material or PrimeNG is still the better choice.
 tags:
   - Angular
   - CSS

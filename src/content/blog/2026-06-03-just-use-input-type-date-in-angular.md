@@ -9,7 +9,7 @@ topic: 'Front end'
 illustration: 3
 featuredimage: /img/just-use-input-type-date-in-angular.jpg
 description: >-
-  Learn how to build an accessible, mobile-friendly date field in Angular on the native input, with dark mode, min/max, reactive forms and a date range.
+  An accessible, mobile-friendly date field in Angular built on the native input, with dark mode, min/max, reactive forms and a date range.
 tags:
   - Angular
   - Accessibility

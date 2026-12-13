@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'DDD in C#'
 illustration: 3
 description: >-
-  Learn the DDD aggregate in C#: methods instead of setters, a boundary drawn by id, what it costs in tests and EF Core, and when plain getters and setters are enough.
+  The DDD aggregate in C#: methods instead of setters, a boundary drawn by id, what it costs in tests and EF Core, and when plain getters and setters are enough.
 tags:
   - C#
   - EF Core

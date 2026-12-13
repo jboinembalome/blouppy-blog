@@ -9,7 +9,7 @@ topic: 'Architecture'
 illustration: 2
 featuredimage: /img/architecture-tests-that-fail-the-build.jpg
 description: >-
-  Learn how to turn the boundaries of a .NET solution into tests that read the compiled assemblies, so that a wrong reference fails the build instead of a code review.
+  Turn the boundaries of a .NET solution into tests that read the compiled assemblies, so that a wrong reference fails the build instead of a code review.
 tags:
   - C#
   - Code quality

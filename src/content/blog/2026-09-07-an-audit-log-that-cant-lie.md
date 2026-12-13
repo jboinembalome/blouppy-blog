@@ -9,7 +9,7 @@ topic: 'Security'
 illustration: 1
 featuredimage: /img/an-audit-log-that-cant-lie.jpg
 description: >-
-  Learn how to build an ASP.NET Core audit log that records a change if and only if it committed, and an architecture test that keeps it complete as the product grows.
+  An ASP.NET Core audit log that records a change if and only if it committed, and an architecture test that keeps it complete as the product grows.
 tags:
   - C#
   - ASP.NET Core

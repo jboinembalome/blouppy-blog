@@ -9,7 +9,7 @@ topic: 'Back end'
 illustration: 2
 featuredimage: /img/expose-your-aspnet-core-api-as-an-mcp-server.jpg
 description: >-
-  Learn how to let agents read and change what their user can through an MCP server in ASP.NET Core, with OAuth, scopes, a per-organization switch and rate limits.
+  Let agents read and change what their user can through an MCP server in ASP.NET Core, with OAuth, scopes, a per-organization switch and rate limits.
 tags:
   - C#
   - ASP.NET Core

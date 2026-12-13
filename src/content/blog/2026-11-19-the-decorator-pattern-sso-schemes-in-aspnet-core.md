@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'Design patterns in C#'
 illustration: 1
 description: >-
-  Learn the Decorator pattern in C# by wrapping ASP.NET Core's IAuthenticationSchemeProvider, register it with the plain Microsoft DI container, and avoid the infinite-recursion trap.
+  The Decorator pattern in C#, by wrapping ASP.NET Core's IAuthenticationSchemeProvider with the plain Microsoft DI container, without falling into infinite recursion.
 tags:
   - C#
   - ASP.NET Core

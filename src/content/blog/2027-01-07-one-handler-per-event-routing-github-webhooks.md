@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Messaging'
 illustration: 2
 description: >-
-  Learn how to route incoming webhooks in C# to one handler class per event with a dictionary built from DI, how to test it, and when a plain switch stays the better choice.
+  Route incoming webhooks in C# to one handler class per event with a dictionary built from DI, test it, and know when a plain switch stays the better choice.
 tags:
   - C#
   - ASP.NET Core

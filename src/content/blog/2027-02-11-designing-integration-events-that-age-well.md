@@ -8,7 +8,7 @@ topic: 'Messaging'
 series: 'Modular monolith'
 illustration: 2
 description: >-
-  Learn how to design integration events as a public contract in .NET: past-tense facts, thin or fat payloads, the actor, safe versioning and consumers that survive redelivery.
+  Integration events as a public contract in .NET: past-tense facts, thin or fat payloads, the actor, safe versioning and consumers that survive redelivery.
 tags:
   - C#
   - Events

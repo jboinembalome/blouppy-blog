@@ -9,7 +9,7 @@ topic: 'Security'
 illustration: 3
 featuredimage: /img/strict-content-security-policy-for-an-angular-spa.jpg
 description: >-
-  Learn how to send a real Content Security Policy from ASP.NET Core in front of an Angular application, and which concessions you cannot avoid.
+  A real Content Security Policy sent from ASP.NET Core in front of an Angular application, and the concessions you cannot avoid.
 tags:
   - C#
   - ASP.NET Core

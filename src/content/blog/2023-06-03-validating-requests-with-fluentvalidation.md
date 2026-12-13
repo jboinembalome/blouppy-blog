@@ -9,7 +9,7 @@ topic: 'Back end'
 illustration: 1
 featuredimage: /img/validating-requests-with-fluentvalidation.jpg
 description: >-
-  Learn how to validate ASP.NET Core requests with FluentValidation 12, in a controller and in a Minimal API endpoint filter, and return standard problem details.
+  Validate ASP.NET Core requests with FluentValidation 12, in a controller and in a Minimal API endpoint filter, and answer with standard problem details.
 tags:
   - C#
   - ASP.NET Core

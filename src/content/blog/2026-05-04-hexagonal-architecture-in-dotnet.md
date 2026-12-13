@@ -9,7 +9,7 @@ topic: 'Architecture'
 illustration: 3
 featuredimage: /img/hexagonal-architecture-in-dotnet.jpg
 description: >-
-  Learn how to move from a layered Clean Architecture to ports and adapters in .NET, with one project per domain and explicit doors between domains.
+  Moving from a layered Clean Architecture to ports and adapters in .NET, with one project per domain and explicit doors between domains.
 tags:
   - C#
   - ASP.NET Core

@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Back end'
 illustration: 1
 description: >-
-  Learn how to answer every ASP.NET Core API error with RFC 9457 problem details, using chained exception handlers, status code pages and error codes that an Angular client can map.
+  Answer every ASP.NET Core API error with RFC 9457 problem details: chained exception handlers, status code pages and error codes an Angular client can map.
 tags:
   - C#
   - ASP.NET Core

@@ -8,7 +8,7 @@ topic: 'Patterns'
 series: 'DDD in C#'
 illustration: 3
 description: >-
-  Learn the Anti-Corruption Layer from Domain-Driven Design in C#: how GitHub webhooks become requests in your own domain's terms, and when a direct call is enough.
+  The Anti-Corruption Layer from Domain-Driven Design in C#: GitHub webhooks turned into requests in your own domain's terms, and when a direct call is enough.
 tags:
   - C#
   - GitHub

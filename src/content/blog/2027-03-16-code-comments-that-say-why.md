@@ -7,7 +7,7 @@ authorimage: /img/jimmy.jpg
 topic: 'Tooling'
 illustration: 2
 description: >-
-  Learn a comment policy for C# and TypeScript: write one only for a non-obvious why, keep the documentation that feeds a contract, and prefer a name, a test or a rule to a comment.
+  A comment policy for C# and TypeScript: write one only for a non-obvious why, keep the documentation that feeds a contract, and prefer a name, a test or a rule to a comment.
 tags:
   - C#
   - TypeScript
