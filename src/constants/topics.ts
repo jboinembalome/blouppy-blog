@@ -1,6 +1,6 @@
 // The subjects of the blog. Each article has exactly one (`topic` in its front
-// matter): it gives the article its icon, its place in the home page's filters
-// and its link-preview image (static/img/topics/<slug>.jpg). Tags stay for the
+// matter): it gives the article its icon, its illustration and its place in
+// the home page's mosaic and the Articles page's filters. Tags stay for the
 // finer grain.
 //
 // The icons follow the Starter landing's feature icons (24px grid, 2px stroke,

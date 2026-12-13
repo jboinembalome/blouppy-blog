@@ -7,7 +7,6 @@ import { getPosts, getRelated, getSeriesPosts, summarizeAll, formatDate, type Po
 import { seriesByName } from "../../constants/series";
 import { renderMarkdown } from "../../lib/markdown";
 import { photo } from "../../lib/images";
-import { topicByName } from "../../constants/topics";
 import { site } from "../../lib/site";
 
 export const getStaticPaths = () =>
@@ -34,10 +33,9 @@ const series =
       }
     : undefined;
 
-// A shared link shows the topic's image (public/img/topics); a post without a
-// topic falls back to its own cover, if it has one.
-const topic = topicByName(frontmatter.topic);
-const image = topic ? `/img/topics/${topic.slug}.jpg` : frontmatter.featuredimage;
+// A shared link shows the article's own image, drawn at build time
+// (src/pages/og/[slug].jpg.ts).
+const image = `/og/${slug.slice("/blog/".length, -1)}.jpg`;
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
