@@ -20,7 +20,7 @@ The first kind is far more common. It trains readers to skip comments altogether
 
 
 ## The rule
-The contributor instructions of [Blouppy Starter](https://starter.blouppy.com/), for humans and agents alike, put it in three sentences:
+The contributor instructions of Blouppy Starter, for humans and agents alike, put it in three sentences:
 
 > Comments only for a non-obvious *why* (a concurrency, security or ordering constraint, a framework workaround), in a sentence or two. No comment that restates a name: `TryGetAsync` on a repository, an explicit property or method needs none. Controller actions keep their short `/// <summary>`, which feeds the OpenAPI spec.
 

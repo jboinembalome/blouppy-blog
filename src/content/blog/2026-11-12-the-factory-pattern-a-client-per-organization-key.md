@@ -53,7 +53,7 @@ var apiKey = secretProtector.Unprotect(Purpose, organizationKey.ProtectedValue);
 var client = clientFactory.Create(apiKey);
 ```
 
-The AI module of [Blouppy Starter](https://starter.blouppy.com/) builds a client for an organization's key the same way, minus the choice of provider. There, every call to a model must also go through the AI gateway, which counts credits and writes the usage ledger. A factory anyone can inject is an easy way around that, so an architecture test fails the build if any class other than the gateway's resolver injects `ILlmClientFactory`.
+The AI module of Blouppy Starter builds a client for an organization's key the same way, minus the choice of provider. There, every call to a model must also go through the AI gateway, which counts credits and writes the usage ledger. A factory anyone can inject is an easy way around that, so an architecture test fails the build if any class other than the gateway's resolver injects `ILlmClientFactory`.
 
 
 ## Testing it

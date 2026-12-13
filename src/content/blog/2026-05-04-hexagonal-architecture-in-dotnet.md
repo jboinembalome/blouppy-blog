@@ -49,7 +49,7 @@ Every reference points inward: the domain and the adapters both reference the po
 
 
 ## One project per domain
-In [Blouppy Starter](https://starter.blouppy.com/), the code base this article comes from, each domain is split into up to four projects:
+In Blouppy Starter, the code base this article comes from, each domain is split into up to four projects:
 
 - `Blouppy.Workspaces.Models`: entities, value objects and domain events. It references the `SharedKernel` and nothing else.
 - `Blouppy.Workspaces.Abstractions`: the contract **the Web** calls, `IWorkspacesService` and its input records.
@@ -251,7 +251,7 @@ Some of it can be relaxed: a domain no peer consults needs no `.PublicData` (Not
 
 
 ## Conclusion
-Hexagonal architecture keeps Clean Architecture's dependency rule and changes where we cut: each domain gets a driving port for the Web, a small contract for its peers and driven ports for everything technical. In front of new code, ask "whose rule is this, and is it a port or an adapter?". The answer names the project, and the compiler keeps the code there. The back end of [Blouppy Starter](https://starter.blouppy.com/) follows this layout, with Workspaces as its example domain.
+Hexagonal architecture keeps Clean Architecture's dependency rule and changes where we cut: each domain gets a driving port for the Web, a small contract for its peers and driven ports for everything technical. In front of new code, ask "whose rule is this, and is it a port or an adapter?". The answer names the project, and the compiler keeps the code there. The back end of Blouppy Starter follows this layout, with Workspaces as its example domain.
 
 
 ## References

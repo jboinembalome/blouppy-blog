@@ -89,7 +89,7 @@ Three habits make a validator useful:
 
 The registration uses `TryAddEnumerable` because `AddSingleton` adds a second descriptor on every call, and a validator registered twice runs twice.
 
-In [Blouppy Starter](https://starter.blouppy.com/), almost every rule is of this kind, so the validators are hand-written and no options class carries attributes. `AiOptionsValidator` checks that every AI feature names a model and that every model has a credit rate. A model without one would be priced at zero, so the host refuses to start rather than give away calls on the platform's key. A unit test does not need a host for this: it builds a service provider from an in-memory configuration and calls `IStartupValidator.Validate()` itself.
+In Blouppy Starter, almost every rule is of this kind, so the validators are hand-written and no options class carries attributes. `AiOptionsValidator` checks that every AI feature names a model and that every model has a credit rate. A model without one would be priced at zero, so the host refuses to start rather than give away calls on the platform's key. A unit test does not need a host for this: it builds a service provider from an in-memory configuration and calls `IStartupValidator.Validate()` itself.
 
 
 ## Which interface to inject

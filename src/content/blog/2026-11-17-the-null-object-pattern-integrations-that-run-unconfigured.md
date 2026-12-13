@@ -57,7 +57,7 @@ The callers inject `ISmsSender` and call it. No `ISmsSender?`, no `if`, nothing 
 ## Doing nothing, or refusing
 The no-op is the textbook version, and it is the dangerous one. It is right when the caller does not care whether the work happened: a log line, a metric, an optional notification. It is wrong when the caller goes on as if something happened that did not: a payment taken, a model answer received, a message verified.
 
-[Blouppy Starter](https://starter.blouppy.com/) runs two integrations without a key, the model provider and payments. The project-management app we build on it adds two more for GitHub. Each sits behind a port with a `NotConfigured…` adapter, and none of them is a no-op.
+Blouppy Starter runs two integrations without a key, the model provider and payments. The project-management app we build on it adds two more for GitHub. Each sits behind a port with a `NotConfigured…` adapter, and none of them is a no-op.
 
 `NotConfiguredLlmClient` throws `LlmNotConfiguredException` from every call. There is no sensible empty answer to "draft a description for this workspace": an empty string would be saved, shown and charged for as if it were real. The payment gateway does the same, as told in [a billing module behind an adapter](/blog/2026-10-01-billing-module-behind-an-adapter/).
 

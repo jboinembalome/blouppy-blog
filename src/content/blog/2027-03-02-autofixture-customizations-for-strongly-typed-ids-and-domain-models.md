@@ -23,7 +23,7 @@ AutoFixture builds values whose content does not matter, only that they exist an
 
 The arrange step shrinks to the values that drive the result, so a reader sees them at once. And the data is not a constant: a test that only passes because the name is `"test"` stops passing.
 
-Strongly typed IDs are usually fine out of the box. A `sealed record TeamId(int Value) : IntStrongType(Value)` has one constructor taking an `int`, and AutoFixture generates small positive integers, which pass a "positive" guard. The model tests of [Blouppy Starter](https://starter.blouppy.com/) run on a plain `new Fixture()`.
+Strongly typed IDs are usually fine out of the box. A `sealed record TeamId(int Value) : IntStrongType(Value)` has one constructor taking an `int`, and AutoFixture generates small positive integers, which pass a "positive" guard. The model tests of Blouppy Starter run on a plain `new Fixture()`.
 
 
 ## Where it meets a domain model

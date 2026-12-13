@@ -65,7 +65,7 @@ var items = await query
 
 
 ## One helper instead of many copies
-Each hand-written copy of that `Where` is a chance to get the tiebreaker or the direction wrong. [Blouppy Starter](https://starter.blouppy.com/) keeps it in one extension method, `ToCursorPageAsync`. The audit log's repository only states its order and its two keys:
+Each hand-written copy of that `Where` is a chance to get the tiebreaker or the direction wrong. Blouppy Starter keeps it in one extension method, `ToCursorPageAsync`. The audit log's repository only states its order and its two keys:
 
 ```csharp
 var page = await Filter(query.Filter)

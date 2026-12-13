@@ -213,7 +213,7 @@ A pagination cursor is an opaque, base64-encoded string the client hands back, s
 ## Conclusion
 Strongly typed IDs turn a category of bugs into compile errors. A one-line `sealed record` per ID on a small base is all the domain needs. One generic value converter registered in `ConfigureConventions` maps every ID, HiLo sequences decide who assigns the value, and keeping `int` at the HTTP edge avoids JSON converters and model binders.
 
-[Blouppy Starter](https://starter.blouppy.com/) uses this pattern for every entity key, from `WorkspaceId` and `TeamId` to the billing module's own IDs.
+Blouppy Starter uses this pattern for every entity key, from `WorkspaceId` and `TeamId` to the billing module's own IDs.
 
 
 ## References

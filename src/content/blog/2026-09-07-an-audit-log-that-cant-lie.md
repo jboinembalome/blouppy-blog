@@ -236,7 +236,7 @@ The CSV export uses stable codes as headers (`occurred_at`, `event_type`, ...), 
 ## Conclusion
 Publishing facts through a transactional outbox, in the same transaction as the change, means an entry exists if and only if the change committed; capturing the actor at the change and keying the entry by message id keep it correct when the consumer runs later, or twice. An architecture test that lists every write and asks for a decision turns *"we forgot to audit it"* into a red build.
 
-The [audit log's documentation](https://docs.starter.blouppy.com/modules/audit-log/) of [Blouppy Starter](https://starter.blouppy.com/) describes what the organization's audit log records and what it leaves out.
+The [audit log's documentation](https://docs.starter.blouppy.com/modules/audit-log/) of Blouppy Starter describes what the organization's audit log records and what it leaves out.
 
 
 ## References

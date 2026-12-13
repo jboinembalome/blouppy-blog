@@ -196,7 +196,7 @@ Chat applications run the authorization code flow with [PKCE](https://datatracke
 ## Conclusion
 An MCP server is a driving adapter like any controller. With the tools in a catalog of our own types, the MCP binding is a few lines of SDK code, and the in-app assistant runs on the same tools. The safety comes from layers that each say no on their own: audience and scope, the existing policies, the organization's switch, per-call rate limits, and a gateway route that strips the cookie and checks the origin.
 
-The snippets come from the MCP server of [Blouppy Starter](https://starter.blouppy.com/), whose [MCP module's documentation](https://docs.starter.blouppy.com/modules/mcp/) lists the tools, settings and limits.
+The snippets come from the MCP server of Blouppy Starter, whose [MCP module's documentation](https://docs.starter.blouppy.com/modules/mcp/) lists the tools, settings and limits.
 
 ## References
 - [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2025-11-25) — the protocol revision the server implements.

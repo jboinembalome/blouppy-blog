@@ -71,7 +71,7 @@ The book names a trade-off every Composite has to settle: where does `Add` live?
 
 In C#, safety is the usual choice. A pattern-matching check is cheap, and a method that throws `NotSupportedException` on half the implementations promises what it does not deliver. The uniform interface still holds where it matters: `Price()`.
 
-TypeScript data shapes tend to go the other way. The design-system library of [Blouppy Starter](https://starter.blouppy.com/), `@blouppy/ui`, has one type for a menu row, `UiMenuItem`. A row is an action, a separator when `separator` is `true`, or a group when `items` is set. One recursive type, so it is the transparent variant.
+TypeScript data shapes tend to go the other way. The design-system library of Blouppy Starter, `@blouppy/ui`, has one type for a menu row, `UiMenuItem`. A row is an action, a separator when `separator` is `true`, or a group when `items` is set. One recursive type, so it is the transparent variant.
 
 The type check does not disappear, though. It moves to the template. The library does not render a menu model itself, so the caller loops over the rows and asks `@if (item.separator)` to pick a separator or a button. Transparency only moves the branch to the code that produces different markup for different nodes.
 

@@ -20,7 +20,7 @@ The Strategy pattern gives each of those rules a class of its own. Its usual sha
 
 
 ## One class per field
-A project-management app built on [Blouppy Starter](https://starter.blouppy.com/) keeps such a history for its issues. When an issue is saved, its domain event carries the old and new value of each field as a `PropertyValueChange<T>`. Each field has a strategy that turns that change into activity lines:
+A project-management app built on Blouppy Starter keeps such a history for its issues. When an issue is saved, its domain event carries the old and new value of each field as a `PropertyValueChange<T>`. Each field has a strategy that turns that change into activity lines:
 
 ```csharp
 internal interface IChangeActivityStrategy<TProperty>

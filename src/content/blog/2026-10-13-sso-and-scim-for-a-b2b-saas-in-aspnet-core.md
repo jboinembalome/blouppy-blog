@@ -167,7 +167,7 @@ The limits: no SAML, a verified domain is never re-checked, the identity host ne
 ## Conclusion
 SSO for a B2B SaaS takes more than a sign-in button: a decorated `IAuthenticationSchemeProvider` builds an `OpenIdConnectHandler` scheme per connection at runtime, and every sign-in checks the e-mail against domains proven by DNS. SCIM adds a hashed per-organization token, a lenient endpoint behind a plain proxy route, and a deactivation that revokes everything without erasing anyone.
 
-The [SSO and SCIM documentation](https://docs.starter.blouppy.com/modules/sso-scim/) of [Blouppy Starter](https://starter.blouppy.com/) covers the configuration, with a guide per provider.
+The [SSO and SCIM documentation](https://docs.starter.blouppy.com/modules/sso-scim/) of Blouppy Starter covers the configuration, with a guide per provider.
 
 ## References
 - [RFC 7644: SCIM Protocol (IETF)](https://datatracker.ietf.org/doc/html/rfc7644) — endpoints, filtering and PATCH operations.

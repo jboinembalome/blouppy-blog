@@ -57,7 +57,7 @@ So a failure falls on one side or the other:
 
 
 ## From validator to 400
-[Blouppy Starter](https://starter.blouppy.com/) keeps its result types in `Blouppy.SharedKernel/Results/`. Its `ValidationResult<T>` is the type above with one change: instead of one string, it carries errors keyed by property. That is the shape FluentValidation produces and the shape `ValidationProblemDetails` expects.
+Blouppy Starter keeps its result types in `Blouppy.SharedKernel/Results/`. Its `ValidationResult<T>` is the type above with one change: instead of one string, it carries errors keyed by property. That is the shape FluentValidation produces and the shape `ValidationProblemDetails` expects.
 
 The service runs the validator and returns its errors. The `Try` prefix tells the caller to expect a failure (trimmed from the real `WorkspacesService`):
 

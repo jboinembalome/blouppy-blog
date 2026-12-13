@@ -58,7 +58,7 @@ The compiler does not catch everything. `Name = source.Description` compiles whe
 
 
 ## When a mapper needs data
-[Blouppy Starter](https://starter.blouppy.com/) has no mapping library. Every mapper is a hand-written static class next to its controller, in the Web project. In a [hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/), that is where the DTO belongs: the domain returns a `Workspace`, and the HTTP adapter turns it into what its clients read.
+Blouppy Starter has no mapping library. Every mapper is a hand-written static class next to its controller, in the Web project. In a [hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/), that is where the DTO belongs: the domain returns a `Workspace`, and the HTTP adapter turns it into what its clients read.
 
 Sometimes the copy is not enough. A workspace holds an `OwnerId`, but the owner's name and avatar belong to another domain. A static method should not fetch them: a mapper that calls a database is no longer a pure function. So the Starter adds a **DTO factory**, a scoped service, for the part that needs I/O:
 

@@ -60,7 +60,7 @@ For one caller and one sequence, this class is optional: a private method does t
 ## When skipping a step is expensive
 Calling a language model in a multi-tenant SaaS is such a case. Before the call, the server picks a client: the organization's own key or the server's. It checks the organization's _Built-in AI_ switch, and the person's monthly allowance on the server's key. After the call, it writes a row to a usage ledger and charges the allowance. A feature that forgets the switch, or checks the allowance in the wrong order, is a bug nobody sees in review, because each feature looks complete on its own.
 
-In [Blouppy Starter](https://starter.blouppy.com/), `AiGateway` owns that sequence. A feature that drafts a workspace description names itself, builds a prompt, and makes one call:
+In Blouppy Starter, `AiGateway` owns that sequence. A feature that drafts a workspace description names itself, builds a prompt, and makes one call:
 
 ```csharp
 var draft = await gateway.CompleteAsAsync<WorkspaceDescriptionAnswer, WorkspaceDescriptionDraft>(

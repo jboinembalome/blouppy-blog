@@ -16,7 +16,7 @@ tags:
 
 A repository with a .NET solution and four Angular apps has a lot of dependencies: about a hundred NuGet packages in `Directory.Packages.props`, and several hundred npm packages behind one lockfile. Left alone, they drift. Six months later, the upgrade is a week of work, and the one package with a security fix is buried in it.
 
-A dependency bot only helps if most of its pull requests can be merged without thinking about each one. [Renovate](https://docs.renovatebot.com/) gets there with one configuration file for both stacks. The examples below are from the `renovate.json` of [Blouppy Starter](https://starter.blouppy.com/).
+A dependency bot only helps if most of its pull requests can be merged without thinking about each one. [Renovate](https://docs.renovatebot.com/) gets there with one configuration file for both stacks. The examples below are from the `renovate.json` of Blouppy Starter.
 
 
 ## Nights, weekends and patches on their own

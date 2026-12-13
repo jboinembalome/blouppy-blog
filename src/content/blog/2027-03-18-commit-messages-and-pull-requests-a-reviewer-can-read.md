@@ -51,7 +51,7 @@ Fixes #12
 
 The last line is a **trailer**. GitHub closes the issue when a commit with `Fixes #12` reaches the default branch. Not every commit needs a body, though: `docs: fix a typo in the README` is complete. The body is for the commit someone will one day find through `git blame` and wonder about.
 
-The `fix:` prefix comes from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). Its real benefit is a machine-readable history: semantic-release or release-please read it to pick the next version and write the changelog. If no tool reads the types, a plain imperative subject carries the same information. [Blouppy Starter](https://starter.blouppy.com/) uses a light variant with its own types, `feat`, `fix`, `refactor`, `hotfix`, `test`, `docs` and `tech`, and branch names that mirror them: `feature/add-workspace-member`.
+The `fix:` prefix comes from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). Its real benefit is a machine-readable history: semantic-release or release-please read it to pick the next version and write the changelog. If no tool reads the types, a plain imperative subject carries the same information. Blouppy Starter uses a light variant with its own types, `feat`, `fix`, `refactor`, `hotfix`, `test`, `docs` and `tech`, and branch names that mirror them: `feature/add-workspace-member`.
 
 
 ## Small pull requests

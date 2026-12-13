@@ -17,7 +17,7 @@ tags:
 
 A component library is the fastest way to get an Angular app on screen. A year later, the look lives in two places: the library's theme and a pile of overrides. A dark theme needs a preset that maps our colours onto the library's variables. A major upgrade renames the classes we were overriding.
 
-The alternative is a design system of our own, on the Angular CDK and CSS tokens. [Blouppy Starter](https://starter.blouppy.com/) took that road: it removed PrimeNG entirely and replaced it with its own package, `@blouppy/ui`.
+The alternative is a design system of our own, on the Angular CDK and CSS tokens. Blouppy Starter took that road: it removed PrimeNG entirely and replaced it with its own package, `@blouppy/ui`.
 
 
 ## What a library really gives us

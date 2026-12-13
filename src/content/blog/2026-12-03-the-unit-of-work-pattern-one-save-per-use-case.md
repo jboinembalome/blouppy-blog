@@ -25,7 +25,7 @@ With EF Core, we never write that class. The change tracker is the list of affec
 
 
 ## Why wrap it in a port
-In a [hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/), the domain must not reference EF Core. A domain that needs to commit asks a port instead. [Blouppy Starter](https://starter.blouppy.com/) declares it next to the repositories. Simplified:
+In a [hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/), the domain must not reference EF Core. A domain that needs to commit asks a port instead. Blouppy Starter declares it next to the repositories. Simplified:
 
 ```csharp
 public interface IUnitOfWork

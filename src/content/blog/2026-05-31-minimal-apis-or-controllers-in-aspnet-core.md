@@ -82,7 +82,7 @@ On performance, minimal APIs skip action selection, model binder providers and t
 
 
 ## Both, on purpose
-[Blouppy Starter](https://starter.blouppy.com/) uses both, and each is where the code needs it.
+Blouppy Starter uses both, and each is where the code needs it.
 
 The API is controller-based because it leans on MVC. Its `[InvalidatesCache<OrganizationId>]` attribute is an `IFilterFactory` whose action filter drops the organization's cached reads only after a successful action, so after its commit. Global action filters validate every paging query. A model binder provider binds every collection parameter from comma-separated or repeated query values. Versioning goes through `Asp.Versioning.Mvc`. Moving that API to minimal endpoints would mean rewriting all of it around `IResult`, for no gain.
 

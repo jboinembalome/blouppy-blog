@@ -235,7 +235,7 @@ In the filter bar it binds like any control: `<ui-date-range [showClear]="true" 
 ## Conclusion
 The native `<input type="date">` gives you the keyboard, the locale, the screen-reader announcements and the mobile wheel for free. It needs only a directive for its look, one `color-scheme` rule and a time-zone-safe conversion; a `ControlValueAccessor` joins it to forms, and a range becomes two fields that constrain each other.
 
-In [Blouppy Starter](https://starter.blouppy.com/), these date fields belong to its [design system](https://docs.starter.blouppy.com/choices/design-system/).
+In Blouppy Starter, these date fields belong to its [design system](https://docs.starter.blouppy.com/choices/design-system/).
 
 
 ## References

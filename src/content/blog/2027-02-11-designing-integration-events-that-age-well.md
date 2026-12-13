@@ -16,7 +16,7 @@ tags:
 
 The first integration event of a project is easy to write: a record with an id, a publisher, a handler. A year later, the same record has three consumers in two processes. Messages from last week's version still sit in the outbox during a deploy. Renaming one property breaks a host nobody redeployed.
 
-An integration event is a **public contract**, like an HTTP API. Its clients are other modules and other processes, and its messages outlive the code that wrote them. The examples here come from [Blouppy Starter](https://starter.blouppy.com/), which runs on Wolverine and RabbitMQ with a transactional outbox. How that outbox publishes is the subject of [domain events vs integration events](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/); here we look at the contract itself.
+An integration event is a **public contract**, like an HTTP API. Its clients are other modules and other processes, and its messages outlive the code that wrote them. The examples here come from Blouppy Starter, which runs on Wolverine and RabbitMQ with a transactional outbox. How that outbox publishes is the subject of [domain events vs integration events](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/); here we look at the contract itself.
 
 
 ## Name a fact, in the past tense

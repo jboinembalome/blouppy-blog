@@ -40,7 +40,7 @@ An npm workspace at the root links the library into `node_modules`, the library 
 
 After `npm install` at the root, `node_modules/@acme/ui` is a link to `libs/ui`. `import { ButtonDirective } from '@acme/ui/button'` compiles the library's file with the app's compiler, in the app's build. `"private": true` is a safety net: npm refuses to publish a private package.
 
-[Blouppy Starter](https://starter.blouppy.com/) shares its design system, `@blouppy/ui`, this way between four apps. Its manifest adds two fields that matter, shown here trimmed:
+Blouppy Starter shares its design system, `@blouppy/ui`, this way between four apps. Its manifest adds two fields that matter, shown here trimmed:
 
 ```json
 {

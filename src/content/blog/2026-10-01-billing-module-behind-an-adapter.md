@@ -245,7 +245,7 @@ Billing knows the product's published contracts; the product never references Bi
 ## Conclusion
 Stripe leaks when the code asks the wrong question. Asking *"what is this organization entitled to?"* makes the product depend on a projection, and billing becomes a module with its own schema. Inside it, `StripePaymentGateway` is the only class that knows the provider, and `NotConfiguredPaymentGateway` makes "no key" a supported state: the app starts, the pricing page works, and anything that would charge answers `503`.
 
-[Blouppy Starter](https://starter.blouppy.com/) ships its billing on this design, and its [billing module page](https://docs.starter.blouppy.com/modules/billing/) lists the configuration keys.
+Blouppy Starter ships its billing on this design, and its [billing module page](https://docs.starter.blouppy.com/modules/billing/) lists the configuration keys.
 
 ## References
 - [Receive Stripe events in your webhook endpoint (Stripe)](https://docs.stripe.com/webhooks) — signature verification with `Stripe-Signature` and the webhook secret.

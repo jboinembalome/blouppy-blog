@@ -24,7 +24,7 @@ The built-in container knows three lifetimes:
 - **Scoped**: one instance per scope. Everything resolved from the same scope shares it.
 - **Singleton**: one instance for the life of the application.
 
-The choice follows from the state a service holds. A service with no state can be a singleton. A service that holds a unit of work must be scoped. `AddDbContext` registers an EF Core context as scoped by default, because a context tracks entities and is not thread safe. In [Blouppy Starter](https://starter.blouppy.com/), every repository and the unit of work are scoped, so they share the one `DbContext` of the scope and save two aggregates in one transaction.
+The choice follows from the state a service holds. A service with no state can be a singleton. A service that holds a unit of work must be scoped. `AddDbContext` registers an EF Core context as scoped by default, because a context tracks entities and is not thread safe. In Blouppy Starter, every repository and the unit of work are scoped, so they share the one `DbContext` of the scope and save two aggregates in one transaction.
 
 In ASP.NET Core, a scope is a request. The framework opens one when the request starts and disposes it when the response is sent. That is why "scoped" feels like "per request".
 

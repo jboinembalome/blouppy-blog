@@ -179,7 +179,7 @@ A third test maps `Services:webapi:https:0` to `https://10.0.0.5:5001` and sends
 
 For a client that calls a URL somebody else chose, it causes retried `POST`s that nobody records, a circuit breaker shared by all tenants, timeouts that override our own, and a user-typed host that may resolve to an internal service. One line, `ConfigureAdditionalHttpMessageHandlers((handlers, _) => handlers.Clear())`, removes them, and a unit test with a control client keeps them removed.
 
-The outgoing webhooks of [Blouppy Starter](https://starter.blouppy.com/) use this registration, so every attempt is one request and the retry budget lives in the delivery row.
+The outgoing webhooks of Blouppy Starter use this registration, so every attempt is one request and the retry budget lives in the delivery row.
 
 
 ## References

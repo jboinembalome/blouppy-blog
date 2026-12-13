@@ -43,11 +43,7 @@ const illustration = async (topicName: string | undefined, variant: number | und
   if (!topic) return undefined;
   const index = variant && variant >= 1 && variant <= 3 ? variant : 1;
   // From the project root: the bundled module no longer sits beside public/.
-  const file = join(
-    process.cwd(),
-    "public/img/illustrations",
-    `${topic.illustrations ?? topic.slug}-${index}-light.svg`,
-  );
+  const file = join(process.cwd(), "public/img/illustrations", `${topic.slug}-${index}-light.svg`);
   // Fitted in the frame (328 x 368 inside its padding), drawn at twice the size.
   const svg = await readFile(file);
   const { width = 1, height = 1 } = await sharp(svg).metadata();

@@ -106,7 +106,7 @@ The trailing send runs on a timer thread, with no caller to report a failure to,
 
 
 ## In a real app
-Blouppy, a project-management app on [Blouppy Starter](https://starter.blouppy.com/), runs this shape as its `ServerEventCoalescer`. The key is a topic, such as `project:12`, plus an event name. It holds back the last event rather than a flag, and it logs a trailing delivery that fails. The window is 500 ms: short enough to feel live, long enough to fold a drag's or an import's writes into one re-read. It is a singleton, since its windows are the state that folds a burst.
+Blouppy, a project-management app on Blouppy Starter, runs this shape as its `ServerEventCoalescer`. The key is a topic, such as `project:12`, plus an event name. It holds back the last event rather than a flag, and it logs a trailing delivery that fails. The window is 500 ms: short enough to feel live, long enough to fold a drag's or an import's writes into one re-read. It is a singleton, since its windows are the state that folds a burst.
 
 Where it sits matters more than how it works. Publishing a signal goes onto the bus, and every replica consumes every signal on a queue of its own. The coalescer runs in that consumer, on the delivery side, not when publishing. There, each replica sees the bursts of all replicas, which is what its readers actually receive. And nothing on the write path waits for a timer: a request that moves a card publishes and returns.
 

@@ -65,7 +65,7 @@ public sealed class Order
 
 
 ## An issue that guards its own rules
-Blouppy, a project-management app on [Blouppy Starter](https://starter.blouppy.com/), applies the same shape to its `Issue`. The constructor refuses an issue that could not exist, and every property has a private setter. Changes are methods named after what happens on the board: `Update`, `Move`, `Reparent`, `MarkAsDeleted`.
+Blouppy, a project-management app on Blouppy Starter, applies the same shape to its `Issue`. The constructor refuses an issue that could not exist, and every property has a private setter. Changes are methods named after what happens on the board: `Update`, `Move`, `Reparent`, `MarkAsDeleted`.
 
 Each method decides what is announced. `Move` raises an `IssueMovedDomainEvent` only when the position or the status changed. `Update` raises an event that carries the old and new value of every field. The activity feed, the notifications and the webhooks read those events, so no caller can change a field and skip them. How the events are dispatched in the same transaction is covered in [domain events vs integration events](/blog/2026-05-28-domain-events-vs-integration-events-and-the-outbox/).
 

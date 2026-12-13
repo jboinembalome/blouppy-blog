@@ -279,7 +279,7 @@ return new HubConnectionBuilder()
 ## Conclusion
 SignalR replaced the parts of the server-sent events stream that were plumbing: the wire format, the connection registry, the reconnection, and a stream that reopened for every new topic. The parts that were design stayed: a frame only says that something changed, a topic is opaque to the transport, one authorizer per kind fails closed, and the bus carries every signal to every replica after the commit. A few details decide whether it holds in production: a refusal that is an answer rather than an exception, a token that cannot outlive its session, a 401 recognized in both of its forms, and affinity on the hub's route before the API gets a second replica.
 
-[Blouppy Starter](https://starter.blouppy.com/) runs its real-time updates on this hub today, and the [real-time page of its documentation](https://docs.starter.blouppy.com/architecture/real-time/) summarizes the design.
+Blouppy Starter runs its real-time updates on this hub today, and the [real-time page of its documentation](https://docs.starter.blouppy.com/architecture/real-time/) summarizes the design.
 
 ## References
 - [Introduction to ASP.NET Core SignalR (Microsoft Learn)](https://learn.microsoft.com/aspnet/core/signalr/introduction) — hubs, transports and their fallback order.

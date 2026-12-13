@@ -237,7 +237,7 @@ It runs hourly on a `PeriodicTimer`, two minutes after start, with both retentio
 ## Conclusion
 Moving from Duende IdentityServer to OpenIddict is less about the protocol than about ownership. The issuer, the endpoints, the client IDs, the scopes and the claims stay the same, so the gateway and the API do not notice. The login decision and the claims become an ordinary controller and a small factory you test like the rest of the code. The cost is what IdentityServer did for you: client sync, a shared key ring and a pruning job, each a few dozen lines. Keycloak was the other option, at the price of a separate Java container and sign-in pages rewritten as Keycloak themes.
 
-[Blouppy Starter](https://starter.blouppy.com/) runs its identity host on OpenIddict along these lines, behind a YARP gateway and in front of an ASP.NET Core API.
+Blouppy Starter runs its identity host on OpenIddict along these lines, behind a YARP gateway and in front of an ASP.NET Core API.
 
 
 ## References

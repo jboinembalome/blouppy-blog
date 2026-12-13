@@ -33,7 +33,7 @@ The brackets make it an exact version for NuGet, where a plain `7.2.2` means "7.
 
 
 ## Count before deciding
-[Blouppy Starter](https://starter.blouppy.com/) pins FluentAssertions at 7.2.2. Its conventions say object comparison is always `.BeEquivalentTo()` against a **typed** expected object. An anonymous one only checks the members we thought of on the day, so a property added later goes unchecked.
+Blouppy Starter pins FluentAssertions at 7.2.2. Its conventions say object comparison is always `.BeEquivalentTo()` against a **typed** expected object. An anonymous one only checks the members we thought of on the day, so a property added later goes unchecked.
 
 Counting is the fastest way to see what a migration is about. Across its back end, the Starter has close to 800 `BeEquivalentTo` calls, about 90 with `WithStrictOrdering`, and over a hundred `ThrowAsync<T>`. Unlike `Should().Be(…)`, which translates one-to-one into any library, those have no direct equivalent.
 

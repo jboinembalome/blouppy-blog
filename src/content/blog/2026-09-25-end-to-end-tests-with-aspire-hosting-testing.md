@@ -236,7 +236,7 @@ It does not replace the integration tests, which stay the fast, precise net for 
 ## Conclusion
 `Aspire.Hosting.Testing` starts the very graph the AppHost describes, with fixed ports, the run's own containers and a pinned environment. Readiness comes from the resource states Aspire reports, a scripted OpenID Connect flow gives a genuine session without a browser, and Reqnroll keeps the scenarios readable. The suite reaches what integration tests cannot: the cookie exchanged for a token, the token accepted by the API, and an event crossing RabbitMQ.
 
-The fixtures and steps above are trimmed from [Blouppy Starter](https://starter.blouppy.com/), whose [end-to-end guide](https://docs.starter.blouppy.com/guides/testing/end-to-end/) lists what each feature file proves.
+The fixtures and steps above are trimmed from Blouppy Starter, whose [end-to-end guide](https://docs.starter.blouppy.com/guides/testing/end-to-end/) lists what each feature file proves.
 
 ## References
 - [Aspire testing overview (Microsoft Learn)](https://learn.microsoft.com/dotnet/aspire/testing/overview) — `DistributedApplicationTestingBuilder`, and disabling port randomization.

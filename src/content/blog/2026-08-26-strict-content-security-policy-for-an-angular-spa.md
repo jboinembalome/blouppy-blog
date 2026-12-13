@@ -209,7 +209,7 @@ Unit tests cover the type and the middleware (a response the pipeline never reac
 ## Conclusion
 A strict CSP for an Angular SPA locks scripts, connections, frames and forms to one origin and is honest about the two exceptions, which cannot execute code. On the server side, a small immutable policy type, a middleware that writes from `OnStarting` without overwriting an existing header, registered first, and a report-only switch are enough to send a policy on every response and change it safely.
 
-Both policies above come from [Blouppy Starter](https://starter.blouppy.com/), whose [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) describes the host the SPA is served from.
+Both policies above come from Blouppy Starter, whose [gateway documentation](https://docs.starter.blouppy.com/architecture/gateway/) describes the host the SPA is served from.
 
 
 ## References

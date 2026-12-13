@@ -34,7 +34,7 @@ Switching language fetches another file and re-renders the views. The page stays
 
 
 ## Loading the active language
-In [Blouppy Starter](https://starter.blouppy.com/), everything about the language lives in `core/i18n/`. The loader is the whole "runtime" part: `getTranslation(lang)` returns `http.get(`assets/i18n/${lang}.json`)`. Then `provideI18n()` wires it up. Here it is, trimmed:
+In Blouppy Starter, everything about the language lives in `core/i18n/`. The loader is the whole "runtime" part: `getTranslation(lang)` returns `http.get(`assets/i18n/${lang}.json`)`. Then `provideI18n()` wires it up. Here it is, trimmed:
 
 ```ts
 export function provideI18n(): EnvironmentProviders {

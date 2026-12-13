@@ -58,7 +58,7 @@ jobs:
 
 On a pull request, `pull-requests: read` lets the action list the changed files through the API, with no checkout. On a push, it diffs two commits, so it needs a checkout with history.
 
-The filters must follow real dependencies. In [Blouppy Starter](https://starter.blouppy.com/), the `changes` job has six filters. The identity host compiles the design tokens of `front/libs/ui` into its stylesheet, so a token change runs the back end too. Every app depends on the shared lockfile. And the workflow file is in every filter, so a change to the pipeline is validated against every part. These globs drift: a new dependency between two parts must be added by hand, or a job that should run is skipped and the pull request is green for the wrong reason.
+The filters must follow real dependencies. In Blouppy Starter, the `changes` job has six filters. The identity host compiles the design tokens of `front/libs/ui` into its stylesheet, so a token change runs the back end too. Every app depends on the shared lockfile. And the workflow file is in every filter, so a change to the pipeline is validated against every part. These globs drift: a new dependency between two parts must be added by hand, or a job that should run is skipped and the pull request is green for the wrong reason.
 
 
 ## One required check that never waits

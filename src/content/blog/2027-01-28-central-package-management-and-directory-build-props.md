@@ -13,7 +13,7 @@ tags:
   - Code quality
 ---
 
-A [hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/) multiplies projects: one per domain, one per adapter, one per port, and a test project for most of them. The back end of [Blouppy Starter](https://starter.blouppy.com/) has **105 `.csproj` files**, 39 of them test projects. Without help, each one carries its own `<TargetFramework>`, its own `<Nullable>` and its own `Version="..."` on every package. After a few months, two test projects run two versions of xUnit, and a package bump is a pull request touching forty files.
+A [hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/) multiplies projects: one per domain, one per adapter, one per port, and a test project for most of them. The back end of Blouppy Starter has **105 `.csproj` files**, 39 of them test projects. Without help, each one carries its own `<TargetFramework>`, its own `<Nullable>` and its own `Version="..."` on every package. After a few months, two test projects run two versions of xUnit, and a package bump is a pull request touching forty files.
 
 Three files at the root of the solution fix that: `Directory.Packages.props` for package versions, `Directory.Build.props` for compiler settings, and `global.json` for the SDK.
 

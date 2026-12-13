@@ -227,7 +227,7 @@ With at-least-once delivery, a handler runs again whenever *any* handler for the
 
 Hash the message id with whatever makes each row unique, keep 16 bytes as the row's id, find the existing ids in one query, write only the missing rows, and send the same id onward so the next hop can deduplicate too.
 
-The webhook dispatch of [Blouppy Starter](https://starter.blouppy.com/) relies on these deterministic ids, and the [Webhooks module page](https://docs.starter.blouppy.com/modules/webhooks/) describes the full delivery pipeline.
+The webhook dispatch of Blouppy Starter relies on these deterministic ids, and the [Webhooks module page](https://docs.starter.blouppy.com/modules/webhooks/) describes the full delivery pipeline.
 
 
 ## References

@@ -43,7 +43,7 @@ Choosing is a short list, in this order:
 3. A function of other signals that the person may override for a while is a `linkedSignal`.
 4. Anything that reaches outside the signal graph (the DOM, the URL, a stream, a third-party API) is an `effect`.
 
-Most component state falls under the first two. In [Blouppy Starter](https://starter.blouppy.com/), the select of the design system writes one signal, the selection, and derives everything else: whether it is disabled, the visible options, the trigger's label. Since no result is stored, none of them can fall out of step with the selection.
+Most component state falls under the first two. In Blouppy Starter, the select of the design system writes one signal, the selection, and derives everything else: whether it is disabled, the visible options, the trigger's label. Since no result is stored, none of them can fall out of step with the selection.
 
 
 ## linkedSignal: put back after a failed save

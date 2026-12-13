@@ -48,7 +48,7 @@ Stryker.NET is a .NET tool, installed as a local tool so every developer and the
 
 `mutate` narrows the run to the code that has rules worth testing. Below the `break` threshold, the command returns a non-zero exit code, which fails a CI job.
 
-The line that matters is `test-runner`. [Blouppy Starter](https://starter.blouppy.com/) sets the runner of `dotnet test` to Microsoft.Testing.Platform in its `global.json`. Stryker.NET 5.0.0, the version we used, defaults to VSTest, and on the Starter's xUnit v3 tests that default failed quietly. Stryker logged that the coverage capture had failed, ran on, and reported all 39 tested mutants as survived: a score of 0%. With `"test-runner": "mtp"`, the run worked, with a warning that this runner is a preview. So we checked one result by hand, below. A score of 0% is the sign to look at the runner before looking at the tests.
+The line that matters is `test-runner`. Blouppy Starter sets the runner of `dotnet test` to Microsoft.Testing.Platform in its `global.json`. Stryker.NET 5.0.0, the version we used, defaults to VSTest, and on the Starter's xUnit v3 tests that default failed quietly. Stryker logged that the coverage capture had failed, ran on, and reported all 39 tested mutants as survived: a score of 0%. With `"test-runner": "mtp"`, the run worked, with a warning that this runner is a preview. So we checked one result by hand, below. A score of 0% is the sign to look at the runner before looking at the tests.
 
 
 ## A real run

@@ -39,7 +39,7 @@ Forgetting `To` is a compile error. The call site names every value, and nothing
 
 
 ## A builder with rules
-[Blouppy Starter](https://starter.blouppy.com/) sends every e-mail through its e-mail port as an `EmailMessage`, much like the record above. Callers build it with `EmailTemplateBuilder`. Each step stores a value in a field and returns `this`; `Build()` is where the rules live:
+Blouppy Starter sends every e-mail through its e-mail port as an `EmailMessage`, much like the record above. Callers build it with `EmailTemplateBuilder`. Each step stores a value in a field and returns `this`; `Build()` is where the rules live:
 
 ```csharp
 public EmailMessage Build()

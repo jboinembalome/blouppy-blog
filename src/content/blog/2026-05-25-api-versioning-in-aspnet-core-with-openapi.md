@@ -92,7 +92,7 @@ By default, a document includes the endpoints whose API explorer group name equa
 
 
 ## Starting with v1 and nothing else
-[Blouppy Starter](https://starter.blouppy.com/) registers this stack with one version. Every route starts with `api/v{version:apiVersion}/`, and every controller declares `[ApiVersion(ApiVersions.V1)]`. It combines four readers (URL segment, query string, header, media type), but since the segment is always there, the others can only repeat it. A request that sends `/api/v1/...` with `X-Version: 2.0` is ambiguous and gets a `400`.
+Blouppy Starter registers this stack with one version. Every route starts with `api/v{version:apiVersion}/`, and every controller declares `[ApiVersion(ApiVersions.V1)]`. It combines four readers (URL segment, query string, header, media type), but since the segment is always there, the others can only repeat it. A request that sends `/api/v1/...` with `X-Version: 2.0` is ambiguous and gets a `400`.
 
 It publishes one document. Asp.Versioning 10 suggests moving to its own `Asp.Versioning.OpenApi` package (warnings `AV0029`, `AV0030`); the Starter suppresses both on purpose, since per-version documents are a decision for the day a second version ships. `Microsoft.Extensions.ApiDescription.Server` writes the document at build time, and the Web project's `OpenApiDocumentsDirectory` sends it to `api/` at the repository root. A reviewer then sees the contract change in a pull request. Nothing checks that the committed file is current, though; a CI step running `git diff --exit-code api/` after a build would.
 

@@ -56,7 +56,7 @@ Readiness runs everything. A host whose database is unreachable answers `503` on
 ## Which dependencies count
 For each dependency, ask: *if it is down, should this host stop receiving traffic?*
 
-[Blouppy Starter](https://starter.blouppy.com/) answers it adapter by adapter. Each database context gets a check from Aspire's PostgreSQL integration. The messaging adapter adds a RabbitMQ check: a host that cannot reach the broker publishes into its outbox and consumes nothing. The Redis cache is the deliberate exception. It is an optimization, so its registration sets `DisableHealthChecks = true`: without Redis, the host still answers, only more slowly.
+Blouppy Starter answers it adapter by adapter. Each database context gets a check from Aspire's PostgreSQL integration. The messaging adapter adds a RabbitMQ check: a host that cannot reach the broker publishes into its outbox and consumes nothing. The Redis cache is the deliberate exception. It is an optimization, so its registration sets `DisableHealthChecks = true`: without Redis, the host still answers, only more slowly.
 
 The same reasoning applies to an e-mail server or a payment provider. A check for each makes the host leave rotation for an outage that affects one feature. Report those as `Degraded`, which still answers `200`, or leave them out.
 

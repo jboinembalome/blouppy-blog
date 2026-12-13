@@ -71,7 +71,7 @@ To keep two tabs in agreement, listen to the `storage` event. The browser fires 
 
 
 ## Theme and language in Blouppy Starter
-[Blouppy Starter](https://starter.blouppy.com/) keeps two preferences this way. The theme lives in `ThemeService`, in the UI library, as described in [runtime theming with CSS tokens and Tailwind 4](/blog/2026-06-27-runtime-theming-with-css-tokens-and-tailwind-4/). Its key is an `InjectionToken`, so each app provides its own (the application uses `darkMode`) and the marketing site never re-themes the product. Its read accepts the three modes and nothing else:
+Blouppy Starter keeps two preferences this way. The theme lives in `ThemeService`, in the UI library, as described in [runtime theming with CSS tokens and Tailwind 4](/blog/2026-06-27-runtime-theming-with-css-tokens-and-tailwind-4/). Its key is an `InjectionToken`, so each app provides its own (the application uses `darkMode`) and the marketing site never re-themes the product. Its read accepts the three modes and nothing else:
 
 ```ts
 private read(): ThemeMode | null {

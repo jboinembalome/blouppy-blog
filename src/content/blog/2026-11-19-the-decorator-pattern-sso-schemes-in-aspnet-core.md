@@ -27,7 +27,7 @@ A decorator implements an interface, holds another implementation of the same in
 ## One scheme per SSO connection
 `IAuthenticationSchemeProvider` is how ASP.NET Core finds a scheme by name. When a challenge asks for `"GitHub"`, the authentication service calls `GetSchemeAsync("GitHub")`. It gets back an `AuthenticationScheme`, a name and a handler type, and creates the handler.
 
-The identity host of [Blouppy Starter](https://starter.blouppy.com/) keeps that behaviour and adds one rule. A name of the form `sso-{connectionId}` is answered from the organization's connection, read when it is asked for. Here is `SsoSchemeProvider`, trimmed:
+The identity host of Blouppy Starter keeps that behaviour and adds one rule. A name of the form `sso-{connectionId}` is answered from the organization's connection, read when it is asked for. Here is `SsoSchemeProvider`, trimmed:
 
 ```csharp
 internal sealed class SsoSchemeProvider(

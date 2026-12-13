@@ -175,7 +175,7 @@ The `@for` lives in the caller's template, so the rows are [projected content](h
 ## Conclusion
 The Angular CDK covers the hard behaviour: positioning, focus traps, `aria-describedby`, scroll strategies and the menu keyboard contract. It leaves us the decisions: which primitive fits which overlay, one surface and one position vocabulary for all, and when *not* to reuse our own abstraction. The tooltip skips the anchored directive because it never takes focus; the drawer skips the dialog service because it lives in the layout; and the menu skips both because `cdk/menu` already owns its overlay.
 
-The code above is trimmed from the overlays of [Blouppy Starter](https://starter.blouppy.com/).
+The code above is trimmed from the overlays of Blouppy Starter.
 
 
 ## References

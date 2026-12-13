@@ -63,7 +63,7 @@ The program must, however, resolve the library's imports, `@angular/core` includ
 
 
 ## The playground of @blouppy/ui
-[Blouppy Starter](https://starter.blouppy.com/) ships its design system as a library, `@blouppy/ui`, used as source by four Angular apps. Its documentation is a fifth app, the **playground**: one page per primitive, with runnable examples and an API reference. It is never deployed, and it is not optional.
+Blouppy Starter ships its design system as a library, `@blouppy/ui`, used as source by four Angular apps. Its documentation is a fifth app, the **playground**: one page per primitive, with runnable examples and an API reference. It is never deployed, and it is not optional.
 
 Every page is an entry in `catalogue.ts`, with a `sources` list naming the library folders it documents. A page can cover several folders: `form-controls` covers five. The sidenav, the router and the extractor, `tools/build-api.mjs`, all read that list.
 

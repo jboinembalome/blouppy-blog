@@ -29,7 +29,7 @@ type Team = { id: number };
 type Team = { name: string };            // error TS2300: Duplicate identifier 'Team'.
 ```
 
-Merging is how we extend a type we do not own. The design-system library of [Blouppy Starter](https://starter.blouppy.com/) wraps the tiptap editor with the `tiptap-markdown` extension. tiptap types `editor.storage` as an interface that each extension declares itself into, but `tiptap-markdown` never declares its entry. A module augmentation fills the gap:
+Merging is how we extend a type we do not own. The design-system library of Blouppy Starter wraps the tiptap editor with the `tiptap-markdown` extension. tiptap types `editor.storage` as an interface that each extension declares itself into, but `tiptap-markdown` never declares its entry. A module augmentation fills the gap:
 
 ```ts
 declare module '@tiptap/core' {

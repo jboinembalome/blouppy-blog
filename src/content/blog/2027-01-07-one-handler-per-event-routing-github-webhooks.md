@@ -41,7 +41,7 @@ Nothing is wrong with it at three events. The trouble is the direction it grows 
 ## A table of handlers
 The fix is the Strategy pattern picked by key, as in [picking an implementation by key with dependency injection](/blog/2026-11-10-the-strategy-pattern-pick-an-implementation-by-key/): one class per event behind one interface, and a dictionary built from every registered implementation. What follows is what webhooks add to it.
 
-Blouppy, our project-management app built on [Blouppy Starter](https://starter.blouppy.com/), links issues to GitHub this way. A pull request that names an issue moves it on the board. A commit is linked to the issues its message mentions. Uninstalling the GitHub App disconnects the integration. Each `X-GitHub-Event` value has one class, which names its own key, and a router indexes them (trimmed):
+Blouppy, our project-management app built on Blouppy Starter, links issues to GitHub this way. A pull request that names an issue moves it on the board. A commit is linked to the issues its message mentions. Uninstalling the GitHub App disconnects the integration. Each `X-GitHub-Event` value has one class, which names its own key, and a router indexes them (trimmed):
 
 ```csharp
 internal interface IGitHubEventHandler

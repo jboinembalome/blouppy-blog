@@ -224,7 +224,7 @@ this._stopListening = this._serverEvents.listen(NOTIFICATIONS_CHANGED, () => thi
 ## Conclusion
 Server-sent events give us real-time updates over plain HTTP: one `GET` per tab, unbuffered, with a heartbeat for proxies and a `retry:` field for the browser. A `kind:value` topic with one fail-closed authorizer per kind keeps the endpoint generic. A queue per instance lets an in-memory registry work across replicas, and a bounded channel per connection drops frames rather than memory. Those shortcuts are safe for one reason: a frame only says "something changed", and the client re-reads through the same endpoints as a page load.
 
-Until December 2026, [Blouppy Starter](https://starter.blouppy.com/) delivered its real-time updates this way, from the notification dispatcher to the bell in the Angular shell. It now runs the same design on a SignalR hub, described in [the follow-up article](https://www.blouppy.com/blog/2026-12-03-from-server-sent-events-to-signalr-in-aspnet-core-and-angular/).
+Until December 2026, Blouppy Starter delivered its real-time updates this way, from the notification dispatcher to the bell in the Angular shell. It now runs the same design on a SignalR hub, described in [the follow-up article](https://www.blouppy.com/blog/2026-12-03-from-server-sent-events-to-signalr-in-aspnet-core-and-angular/).
 
 ## References
 - [Server-sent events — HTML Living Standard (WHATWG)](https://html.spec.whatwg.org/multipage/server-sent-events.html) — the `text/event-stream` format, `retry:`, comments and the reconnection model.

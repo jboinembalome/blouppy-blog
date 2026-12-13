@@ -60,7 +60,7 @@ The rest is details: `string` and `byte[]` are stored as is, anything else goes 
 
 
 ## Why a port in front of it
-`HybridCache` is already an abstract class, so wrapping it can look like ceremony. [Blouppy Starter](https://starter.blouppy.com/) does it anyway, for three reasons. The caller speaks its own vocabulary and never builds a raw key or tag. The failure policy, "a cache is an optimization, never a dependency", is written once. And only one adapter project references the library ([hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/)).
+`HybridCache` is already an abstract class, so wrapping it can look like ceremony. Blouppy Starter does it anyway, for three reasons. The caller speaks its own vocabulary and never builds a raw key or tag. The failure policy, "a cache is an optimization, never a dependency", is written once. And only one adapter project references the library ([hexagonal architecture](/blog/2026-05-04-hexagonal-architecture-in-dotnet/)).
 
 The port is three methods:
 

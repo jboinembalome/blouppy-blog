@@ -55,7 +55,7 @@ public sealed class Order
 
 
 ## The subject records a fact
-A domain model should not keep a list of observers: it would have to know about the container, the database or the bus. So in [Blouppy Starter](https://starter.blouppy.com/), the aggregate keeps a list of **events** instead. It only says what happened, and someone else delivers it.
+A domain model should not keep a list of observers: it would have to know about the container, the database or the bus. So in Blouppy Starter, the aggregate keeps a list of **events** instead. It only says what happened, and someone else delivers it.
 
 ```csharp
 public abstract class HasDomainEventsBase

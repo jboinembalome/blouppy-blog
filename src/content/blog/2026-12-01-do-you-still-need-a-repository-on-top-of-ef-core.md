@@ -51,7 +51,7 @@ A generic base class can still share `AddAsync` between implementations, inside 
 
 
 ## A specific repository is a port
-In a hexagonal architecture, a repository is a **driven port**: an interface the domain declares for what it needs, implemented by an adapter. In [Blouppy Starter](https://starter.blouppy.com/), the one for workspaces reads:
+In a hexagonal architecture, a repository is a **driven port**: an interface the domain declares for what it needs, implemented by an adapter. In Blouppy Starter, the one for workspaces reads:
 
 ```csharp
 public interface IWorkspacesRepository
