@@ -34,7 +34,11 @@ export default defineConfig({
   // adds its own stylesheet.
   security: {
     csp: {
-      directives: ["object-src 'none'", "base-uri 'self'", "form-action 'self'"],
+      directives: [
+        "object-src 'none'",
+        "base-uri 'self'", // Buttondown: the newsletter form, shown once its account is set.
+        "form-action 'self' https://buttondown.com",
+      ],
       scriptDirective: {
         resources: [
           "'self'",

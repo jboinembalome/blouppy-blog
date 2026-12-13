@@ -179,11 +179,11 @@ export const ArticleIndex = ({ articles }: ArticleIndexProps) => {
                 type="button"
                 aria-pressed={view === option}
                 onClick={() => selectView(option)}
-                className={`rounded-md px-3.5 py-1.5 font-medium capitalize transition-colors ${
+                className={`rounded-md px-3.5 py-1.5 font-medium transition-colors ${
                   view === option ? "bg-card text-heading shadow-xs" : "text-muted hover:text-heading"
                 }`}
               >
-                {option}
+                {option === "list" ? "List" : "Cards"}
               </button>
             ))}
           </div>

@@ -60,8 +60,9 @@ test.describe("articles", () => {
 
   test("switches to cards and remembers the choice", async ({ page }) => {
     await page.goto("/blog/");
-    await page.getByRole("button", { name: "Cards", exact: true }).click();
     await expect(page.locator("main a[href^='/blog/2']")).toHaveCount(20);
+    await page.getByRole("button", { name: "Cards", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Cards", exact: true })).toHaveAttribute("aria-pressed", "true");
     await page.reload();
     await expect(page.getByRole("button", { name: "Cards", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
