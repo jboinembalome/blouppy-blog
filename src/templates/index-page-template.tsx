@@ -25,7 +25,7 @@ const Hero = ({
       <span className="flamingo-shape flamingo-blur home-hero-bottom" />
       <span className="flamingo-shape home-hero-ring" />
     </div>
-    <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-10 pt-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12 md:px-6 md:pb-16 md:pt-14 lg:px-8">
+    <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-10 pt-10 lg:grid-cols-[0.9fr_1.1fr] md:gap-12 md:px-6 md:pb-16 md:pt-14 lg:px-8">
       <div>
         <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl sm:leading-none lg:text-[3.5rem]">
           {title}
