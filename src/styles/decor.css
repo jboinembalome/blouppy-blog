@@ -38,7 +38,6 @@
 }
 
 .home-hero-bottom,
-.home-hero-dot,
 .home-hero-ring {
   display: none;
 }
@@ -68,18 +67,6 @@
     --drift-duration: 19s;
     --drift-delay: -11s;
     --drift-x: -14px;
-  }
-
-  .home-hero-dot {
-    display: block;
-    width: 0.875rem;
-    height: 0.875rem;
-    top: 30%;
-    left: 47%;
-    border-radius: 9999px;
-    background: var(--blouppy-flamingo-pink);
-    --drift-duration: 16s;
-    --drift-delay: -3s;
   }
 
   .home-hero-ring {
