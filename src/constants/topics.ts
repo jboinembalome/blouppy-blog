@@ -10,9 +10,6 @@ export interface Topic {
   slug: string;
   description: string;
   icon: string[]; // SVG path data, drawn with stroke="currentColor"
-  // The topic whose illustrations it borrows until it has its own
-  // (public/img/illustrations/<slug>-<n>-<scheme>.svg).
-  illustrations?: string;
   // Slugs it was known by, so old /blog/?topic= links still filter.
   formerSlugs?: string[];
 }
@@ -34,7 +31,6 @@ export const topics: Topic[] = [
     slug: "patterns",
     description: "Design patterns, DDD building blocks and the principles behind them.",
     icon: ["M12 2 21 7l-9 5-9-5 9-5Z", "m3 12 9 5 9-5", "m3 17 9 5 9-5"],
-    illustrations: "architecture",
   },
   {
     name: "Security",

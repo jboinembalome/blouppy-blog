@@ -9,3 +9,5 @@ Source: [unDraw](https://undraw.co), free to use without attribution under the
 indigo (`#676dcf`, `#8e93dc` in dark), and in the dark version the near-black
 figures become light slate and the whites become dark slate, so they stay
 visible on a night background.
+
+Patterns: 1 `puzzle-solved`, 2 `design-components`, 3 `connect-the-dots`.
