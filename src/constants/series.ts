@@ -11,13 +11,13 @@ export const series: Series[] = [
   {
     name: "Design patterns in C#",
     slug: "design-patterns-in-csharp",
-    description: "The Gang of Four patterns that still earn their place in a .NET code base, each on a real use case.",
+    description:
+      "Classic design patterns, from the Gang of Four and a few others, each on a real use case in a .NET code base.",
   },
   {
     name: "DDD in C#",
     slug: "ddd-in-csharp",
-    description:
-      "The building blocks of domain-driven design in C#: value objects, aggregates, repositories, the unit of work and results.",
+    description: "Domain-driven design in C#: value objects, repositories, aggregates and an anti-corruption layer.",
   },
   {
     name: "Modular monolith",
