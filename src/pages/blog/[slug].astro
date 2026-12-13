@@ -5,6 +5,7 @@ import { ArticleToc } from "../../components/article/ArticleToc";
 import { ArticleComments } from "../../components/article/ArticleComments";
 import { getPosts, getRelated, getSeriesPosts, summarizeAll, formatDate, type Post } from "../../lib/posts";
 import { seriesByName } from "../../constants/series";
+import { starterDocsUrl } from "../../constants/starter";
 import { renderMarkdown } from "../../lib/markdown";
 import { photo } from "../../lib/images";
 import { site } from "../../lib/site";
@@ -32,6 +33,14 @@ const series =
         index: seriesParts.findIndex((part) => part.slug === slug),
       }
     : undefined;
+
+// An article whose examples come from Blouppy Starter ends with a box that
+// leads to its documentation: the page the article links to first, or the
+// documentation's home.
+const mentionsStarter = /Blouppy Starter|the Starter|starter\.blouppy\.com/i.test(post.body);
+const starterHref = mentionsStarter
+  ? (post.body.match(/https:\/\/docs\.starter\.blouppy\.com\/[^)\s]*/)?.[0] ?? starterDocsUrl)
+  : undefined;
 
 // A shared link shows the article's own image, drawn at build time
 // (src/pages/og/[slug].jpg.ts).
@@ -73,6 +82,7 @@ const structuredData = {
     readingTime={`${timeToRead} min read`}
     topic={frontmatter.topic}
     series={series}
+    starterHref={starterHref}
     tags={frontmatter.tags}
     title={frontmatter.title}
     tableOfContents={toc}
