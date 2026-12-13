@@ -4,11 +4,8 @@ title: 'Signals in Angular: computed, linkedSignal and effect'
 date: 2026-08-29T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 3
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Pick the right signal primitive in Angular 22: signal, computed, linkedSignal or effect, when an effect is the wrong tool, untracked, component signals and equality.
 tags:

@@ -4,11 +4,9 @@ title: 'Designing integration events that age well in .NET'
 date: 2027-02-11T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Messaging'
+series: 'Modular monolith'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how to design integration events as a public contract in .NET: past-tense facts, thin or fat payloads, the actor, safe versioning and consumers that survive redelivery.
 tags:

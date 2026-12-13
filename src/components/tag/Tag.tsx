@@ -3,9 +3,6 @@ import React from "react";
 
 export interface TagProps {
   text?: string;
-  // Kept for the posts' `categorycolor` front matter; the design now gives
-  // every tag the same tinted chip, so it is ignored.
-  color?: string;
   link?: string;
   isRoundedFull?: boolean;
   className?: string;

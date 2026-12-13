@@ -4,11 +4,9 @@ title: 'Do you still need a repository on top of EF Core?'
 date: 2026-12-01T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'DDD in C#'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn what the Repository pattern adds on top of EF Core's DbContext, why the generic repository usually fails, and when a specific port per aggregate is worth its cost.
 tags:

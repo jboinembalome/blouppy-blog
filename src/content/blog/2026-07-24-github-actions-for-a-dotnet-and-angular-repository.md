@@ -4,11 +4,8 @@ title: 'GitHub Actions for a .NET and Angular repository: path filters, labels a
 date: 2026-07-24T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Run only the CI jobs a change touches in a .NET and Angular repository, keep one required check that never blocks, trigger slow suites by label and cache NuGet and npm.
 tags:

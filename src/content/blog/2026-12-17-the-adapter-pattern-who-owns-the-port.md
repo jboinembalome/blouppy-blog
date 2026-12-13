@@ -4,11 +4,9 @@ title: 'The Adapter pattern in C#: who owns the interface?'
 date: 2026-12-17T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn the Adapter pattern in C# on an SMS client and a real model client, and weigh three places to put the interface it implements: the domain, a shared port project, or nowhere.
 tags:

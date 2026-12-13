@@ -4,11 +4,8 @@ title: 'Unit testing an Angular app with Vitest: zoneless TestBed, signals and j
 date: 2026-09-16T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Testing'
 illustration: 3
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Learn how to run Angular 22 unit tests on Vitest with the CLI's unit-test builder: jsdom, a zoneless TestBed, signal inputs, HttpTestingController and vi.fn mocks.
 tags:

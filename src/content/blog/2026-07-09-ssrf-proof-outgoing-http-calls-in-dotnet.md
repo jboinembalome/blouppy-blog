@@ -5,11 +5,8 @@ date: 2026-07-09T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Security'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/ssrf-proof-outgoing-http-calls-in-dotnet.jpg
 description: >-
   Learn how to call URLs your users type (webhooks, imports, metadata documents) without letting them reach your own network, with a SocketsHttpHandler that checks the address it actually connects to.

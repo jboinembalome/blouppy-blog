@@ -5,11 +5,8 @@ date: 2023-05-28T18:24:10.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Architecture'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/introduction-to-clean-architecture.jpg
 description: Learn the four rings of Clean Architecture and how to apply them in a small .NET 10 Web API, with use cases, a repository port and request records.
 tags:

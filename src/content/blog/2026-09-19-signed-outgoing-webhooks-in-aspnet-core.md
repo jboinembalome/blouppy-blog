@@ -5,11 +5,8 @@ date: 2026-09-19T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Messaging'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/signed-outgoing-webhooks-in-aspnet-core.jpg
 description: >-
   Learn how to send signed outgoing webhooks from ASP.NET Core: a stable envelope, an HMAC signature a subscriber can verify, durable retries, delivery history and redelivery.

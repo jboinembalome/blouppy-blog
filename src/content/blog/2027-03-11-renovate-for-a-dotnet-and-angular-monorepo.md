@@ -4,11 +4,8 @@ title: 'Renovate for a .NET and Angular monorepo'
 date: 2027-03-11T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Keep a .NET and Angular monorepo current with Renovate: groups, schedules, patch automerge behind green CI, version caps for licences, and what to leave manual.
 tags:

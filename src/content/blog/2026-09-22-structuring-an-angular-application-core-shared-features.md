@@ -4,11 +4,8 @@ title: 'Structuring an Angular application: core, shared, features and api'
 date: 2026-09-22T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Architecture'
 illustration: 1
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Learn how to lay out a large Angular app in core, shared, features and api folders, keep URLs in one typed map, enforce boundaries with ESLint, and decide whether you need a store.
 tags:

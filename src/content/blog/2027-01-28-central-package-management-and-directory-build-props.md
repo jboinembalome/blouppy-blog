@@ -4,11 +4,8 @@ title: 'Keeping a 105-project .NET solution consistent with Central Package Mana
 date: 2027-01-28T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how Directory.Packages.props, Directory.Build.props and global.json keep package versions, compiler settings and the SDK identical across every project of a large .NET solution.
 tags:

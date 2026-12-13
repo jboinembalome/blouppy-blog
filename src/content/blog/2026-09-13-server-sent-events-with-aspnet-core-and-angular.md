@@ -5,11 +5,9 @@ date: 2026-09-13T09:00:00.000Z
 updated: 2026-12-03T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Messaging'
+series: 'Real time'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/server-sent-events-with-aspnet-core-and-angular.jpg
 description: >-
   Learn how to push real-time updates from ASP.NET Core to Angular with server-sent events, across several replicas, without a dropped frame ever showing a wrong screen.

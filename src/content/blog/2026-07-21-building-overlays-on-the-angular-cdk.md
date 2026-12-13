@@ -5,11 +5,8 @@ date: 2026-07-21T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 featuredimage: /img/building-overlays-on-the-angular-cdk.jpg
 description: >-
   Learn how to build accessible, well-positioned and themeable tooltips, drawers and menus on the Angular CDK, and which CDK primitive fits each one.

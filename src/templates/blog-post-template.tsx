@@ -12,8 +12,8 @@ export const BlogPostTemplate = (props: BlogPostTemplateProps) => {
       date={props.date}
       updated={props.updated}
       description={props.description}
-      category={props.category}
       topic={props.topic}
+      series={props.series}
       tags={props.tags}
       imageLink={props.imageLink}
       imageCreator={props.imageCreator}

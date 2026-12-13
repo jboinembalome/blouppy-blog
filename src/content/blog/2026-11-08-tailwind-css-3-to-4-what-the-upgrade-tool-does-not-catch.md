@@ -4,11 +4,9 @@ title: 'Tailwind CSS 3 to 4: what the upgrade tool does not catch'
 date: 2026-11-08T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: CSS
 topic: 'Front end'
+series: 'Building this blog'
 illustration: 3
-categorycolor: bg-blue-100 text-blue-800
-featuredpost: true
 description: >-
   Twelve differences found by comparing a site pixel by pixel before and after moving to Tailwind CSS 4: borders, line heights, cascade layers, table cells, stacking, colours.
 tags:

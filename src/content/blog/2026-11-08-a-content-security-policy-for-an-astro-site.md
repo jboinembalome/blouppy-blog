@@ -4,11 +4,9 @@ title: 'A Content Security Policy for an Astro site'
 date: 2026-11-08T14:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Astro
 topic: 'Security'
+series: 'Building this blog'
 illustration: 1
-categorycolor: bg-orange-100 text-orange-800
-featuredpost: true
 description: >-
   Add a Content Security Policy to a static Astro site with security.csp: hashed inline scripts, third parties, why strict-dynamic broke the islands, and tests that fail on any violation.
 tags:

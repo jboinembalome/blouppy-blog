@@ -4,11 +4,8 @@ title: 'Functional route guards and resolvers in Angular'
 date: 2026-08-05T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Learn to write Angular route guards and resolvers as functions: CanActivateFn, CanMatchFn, CanDeactivateFn, RedirectCommand, inject(), composition, tests, and why a guard is never security.
 tags:

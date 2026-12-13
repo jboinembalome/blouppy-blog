@@ -4,11 +4,8 @@ title: 'Zoneless Angular: what changes and what breaks'
 date: 2027-02-16T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 3
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Learn what zone.js did for Angular, what schedules change detection without it, which code breaks when it goes, how to migrate an app and its tests, and what we gain.
 tags:

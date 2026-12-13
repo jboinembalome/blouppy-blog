@@ -4,11 +4,8 @@ title: 'Share an Angular library from source, or publish it'
 date: 2026-09-28T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Tooling'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Share one Angular library between several apps: consume it as source through an npm workspace, or build it with ng-packagr and publish it, and what each choice costs.
 tags:

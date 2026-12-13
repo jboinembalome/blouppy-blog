@@ -4,11 +4,9 @@ title: 'Coalescing on the server: one re-read for a burst of real-time signals'
 date: 2027-01-14T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Messaging'
+series: 'Real time'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how to coalesce bursts of real-time signals in ASP.NET Core: debounce vs throttle, a small keyed coalescer on TimeProvider, its tests with FakeTimeProvider, and when to skip it.
 tags:

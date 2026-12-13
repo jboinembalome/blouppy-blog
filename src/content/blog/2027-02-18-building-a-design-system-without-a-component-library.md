@@ -4,11 +4,8 @@ title: 'Building an Angular design system without a component library'
 date: 2027-02-18T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 1
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Learn what goes into an in-house Angular design system built on the CDK and CSS tokens, what stays in the app, and when Angular Material or PrimeNG is still the better choice.
 tags:

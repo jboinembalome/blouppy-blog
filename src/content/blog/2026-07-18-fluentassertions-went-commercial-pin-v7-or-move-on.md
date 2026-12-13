@@ -4,11 +4,8 @@ title: 'FluentAssertions went commercial: pin v7, or move on?'
 date: 2026-07-18T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Testing'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn what the FluentAssertions v8 licence change means for a .NET test suite, how to pin v7 safely, and which features BeEquivalentTo users lose when moving to Shouldly or plain xUnit.
 tags:

@@ -4,11 +4,8 @@ title: 'Cursor pagination with EF Core: why OFFSET gets slow and wrong'
 date: 2026-06-24T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Data'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn why Skip/Take pagination slows down and repeats rows on a moving list, and how to build keyset pagination in EF Core with a tiebreaker, a matching index and an opaque cursor.
 tags:

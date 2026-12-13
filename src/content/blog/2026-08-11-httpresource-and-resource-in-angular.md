@@ -4,11 +4,8 @@ title: 'httpResource, rxResource and resource in Angular: loading data as signal
 date: 2026-08-11T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 3
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Learn how resource(), rxResource() and httpResource() load data as signals in Angular 22: status, errors, reloading, cancellation, and when toSignal or your own cache is still the better fit.
 tags:

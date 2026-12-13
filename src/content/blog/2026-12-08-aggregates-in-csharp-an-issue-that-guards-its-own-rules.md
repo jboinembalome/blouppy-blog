@@ -4,11 +4,9 @@ title: 'Aggregates in C#: an issue that guards its own rules'
 date: 2026-12-08T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'DDD in C#'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn the DDD aggregate in C#: methods instead of setters, a boundary drawn by id, what it costs in tests and EF Core, and when plain getters and setters are enough.
 tags:

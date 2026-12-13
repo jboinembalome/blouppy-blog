@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { PageHeader } from "../../components/page-header/PageHeader";
+import { Link } from "../../components/link/Link";
+import { series } from "../../constants/series";
+import { getSeriesPosts } from "../../lib/posts";
+
+// A series shows once one of its articles is out.
+const listed = series
+  .map((item) => ({ ...item, parts: getSeriesPosts(item.name) }))
+  .filter((item) => item.parts.length > 0);
+---
+
+<Layout title="Series" description="Articles meant to be read in order, grouped by series.">
+  <PageHeader kicker="Blog" title="Series" subtitle="Articles meant to be read in order." />
+  <ul class="grid gap-6 md:grid-cols-2">
+    {listed.map((item) => (
+      <li>
+        <Link
+          to={`/series/${item.slug}/`}
+          className="group flex h-full flex-col gap-3 rounded-xl border border-line bg-card p-6 transition duration-200 hover:-translate-y-0.5 hover:border-accent-border hover:shadow-xs"
+        >
+          <span class="text-xs font-semibold text-accent">
+            {item.parts.length} article{item.parts.length === 1 ? "" : "s"}
+          </span>
+          <h2 class="text-xl font-semibold leading-snug text-heading group-hover:text-accent">{item.name}</h2>
+          <p class="text-sm leading-relaxed text-muted">{item.description}</p>
+          <ol class="mt-auto space-y-1 pt-2 text-sm text-body">
+            {item.parts.slice(0, 3).map((part, index) => (
+              <li class="flex gap-2">
+                <span class="shrink-0 font-semibold text-accent">{index + 1}.</span>
+                <span class="truncate">{part.frontmatter.title}</span>
+              </li>
+            ))}
+            {item.parts.length > 3 && <li class="pl-5 text-muted">and {item.parts.length - 3} more</li>}
+          </ol>
+        </Link>
+      </li>
+    ))}
+  </ul>
+</Layout>

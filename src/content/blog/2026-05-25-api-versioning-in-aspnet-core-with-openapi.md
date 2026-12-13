@@ -4,11 +4,8 @@ title: 'API versioning in ASP.NET Core, with an OpenAPI document per version'
 date: 2026-05-25T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn when an ASP.NET Core API needs versions, how to read them with Asp.Versioning, how to deprecate one, and how to publish one OpenAPI document per version without Swashbuckle.
 tags:

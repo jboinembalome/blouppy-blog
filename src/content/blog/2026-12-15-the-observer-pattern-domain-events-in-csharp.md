@@ -4,11 +4,9 @@ title: 'The Observer pattern in C#: domain events and their handlers'
 date: 2026-12-15T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Architecture'
+topic: 'Patterns'
+series: 'Design patterns in C#'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn the Observer pattern in C#: its classic shape, how domain events and their handlers apply it, how it compares to C# events and IObservable, and what it costs.
 tags:

@@ -5,11 +5,8 @@ date: 2022-02-28T18:04:10.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Best Practices
-topic: 'Architecture'
+topic: 'Patterns'
 illustration: 1
-categorycolor: bg-green-100 text-green-800
-featuredpost: true
 featuredimage: /img/introduction_to_solid_principles.jpg
 description: >-
   The five SOLID principles of object-oriented design, applied one after the other to a single C# example: a product catalog that computes prices with VAT.

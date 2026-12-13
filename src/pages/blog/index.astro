@@ -5,7 +5,7 @@ import { PageHeader } from "../../components/page-header/PageHeader";
 import { getPosts, summarizeAll } from "../../lib/posts";
 
 const description =
-  "Every article, newest first: architecture, security, messaging, data, testing, front end, C# & .NET and tooling.";
+  "Every article, newest first: architecture, patterns, security, messaging, data, testing, front end, back end and tooling.";
 const articles = (await summarizeAll(getPosts())).map((node) => ({ node }));
 ---
 

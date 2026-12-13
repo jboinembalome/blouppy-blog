@@ -4,11 +4,8 @@ title: 'AutoFixture in a DDD code base: customizations for strongly typed IDs an
 date: 2027-03-02T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Testing'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn where AutoFixture helps and where it fights a domain model in C#, and how ICustomization and ISpecimenBuilder make it build strongly typed IDs and value objects that hold.
 tags:

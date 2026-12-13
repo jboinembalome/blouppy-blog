@@ -4,11 +4,8 @@ title: 'HybridCache and Redis behind a port in .NET'
 date: 2027-02-09T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how HybridCache combines an in-memory cache with Redis in .NET 10, with tags, expirations and stampede protection, and how to hide it behind a small port that survives a Redis outage.
 tags:

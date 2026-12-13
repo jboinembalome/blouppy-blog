@@ -4,11 +4,8 @@ title: 'Mutation testing in .NET with Stryker'
 date: 2027-03-04T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Testing'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn what mutation testing measures that line coverage cannot, how to run Stryker.NET on one project with the Microsoft.Testing.Platform runner, and how to read its report.
 tags:

@@ -5,11 +5,9 @@ date: 2023-01-29T18:24:10.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Tooling'
+series: 'Angular tooling'
 illustration: 1
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 featuredimage: /img/configure-prettier-with-angular.jpg
 description: Configure the Prettier that the Angular CLI installs, format Angular templates with the angular parser, ignore files and add format scripts.
 tags:

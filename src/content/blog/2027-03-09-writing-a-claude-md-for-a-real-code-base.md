@@ -4,11 +4,8 @@ title: 'Writing a CLAUDE.md for a real code base'
 date: 2027-03-09T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn what to put in the CLAUDE.md of a full-stack code base, what to leave to the code and its tests, and how skills, agents and architecture tests keep the instructions honest.
 tags:

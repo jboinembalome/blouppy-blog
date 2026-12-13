@@ -4,11 +4,8 @@ title: 'Scoped, transient, singleton: DI lifetimes in .NET and the captive depen
 date: 2026-05-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn what transient, scoped and singleton mean in .NET, how a singleton captures a DbContext, how scope validation catches it, and how to open a scope in a consumer or a job.
 tags:

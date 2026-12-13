@@ -4,11 +4,9 @@ title: 'How two modules talk in a modular monolith'
 date: 2027-01-19T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Architecture'
+series: 'Modular monolith'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn the five ways one module of a .NET modular monolith can ask another for something, what each one costs, and why a small public contract plus integration events wins.
 tags:

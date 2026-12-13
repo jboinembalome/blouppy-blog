@@ -5,11 +5,8 @@ date: 2023-01-01T18:24:10.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 1
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 featuredimage: /img/install-angular-material-in-an-angular-project.jpg
 description: Install Angular Material 22 in a standalone Angular 22 project, understand the Material 3 theme that ng add generates and add your first Material button.
 tags:

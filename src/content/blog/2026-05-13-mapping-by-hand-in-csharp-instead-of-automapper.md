@@ -4,11 +4,8 @@ title: 'Mapping by hand in C#: extension methods instead of AutoMapper'
 date: 2026-05-13T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how to replace AutoMapper with plain static mappers and extension methods in C#, where mapping belongs in a hexagonal app, and when a library like Mapperly still pays off.
 tags:

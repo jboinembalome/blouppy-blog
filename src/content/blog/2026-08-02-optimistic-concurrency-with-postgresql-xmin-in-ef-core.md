@@ -5,11 +5,8 @@ date: 2026-08-02T09:00:00.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Data'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/optimistic-concurrency-with-postgresql-xmin-in-ef-core.jpg
 description: >-
   Learn how to let exactly one of several writers win the same row, without locks, using PostgreSQL's xmin column as an EF Core concurrency token, plus a claim and a lease.

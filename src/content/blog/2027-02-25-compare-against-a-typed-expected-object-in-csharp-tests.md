@@ -4,11 +4,8 @@ title: 'Compare against a typed expected object in C# tests'
 date: 2027-02-25T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Testing'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn why an equivalency assertion in C# should compare against a typed expected object rather than an anonymous one, with FluentAssertions, justified exclusions and expected-object helpers.
 tags:

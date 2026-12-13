@@ -4,11 +4,8 @@ title: 'ExecuteUpdate and ExecuteDelete in EF Core: bulk changes without loading
 date: 2026-06-30T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Data'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how ExecuteUpdate and ExecuteDelete turn a LINQ query into one SQL statement in EF Core 10, what they skip compared to SaveChanges, and when that trade is worth it.
 tags:

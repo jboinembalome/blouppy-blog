@@ -9,7 +9,7 @@ It is a static site built with [Astro](https://astro.build/), with [React](https
 ## What it does
 
 - Articles written in Markdown (`src/content/blog/`), with a table of contents, syntax highlighting, line numbers and copy buttons.
-- An Articles page filtered by topic, revealed as the reader scrolls; a page per tag.
+- An Articles page filtered by topic, revealed as the reader scrolls; a page per tag and per series, and links to the previous and next parts in an article of a series.
 - Search with [Algolia](https://www.algolia.com/), loaded the first time the dialog opens.
 - Light and dark themes, following the system by default.
 - Comments with [Giscus](https://giscus.app/), on the repository's GitHub Discussions, a contact form handled by [Netlify Forms](https://docs.netlify.com/forms/setup/).

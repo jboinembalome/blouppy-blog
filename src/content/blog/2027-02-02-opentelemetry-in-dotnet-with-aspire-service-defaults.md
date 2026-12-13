@@ -4,11 +4,8 @@ title: 'OpenTelemetry in .NET with Aspire ServiceDefaults: traces, metrics and l
 date: 2027-02-02T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn what Aspire's AddServiceDefaults wires for OpenTelemetry in .NET, how to add your own spans and metrics, and how to send them to a real backend in production.
 tags:

@@ -4,11 +4,8 @@ title: 'Policy-based authorization in ASP.NET Core: requirements, handlers and r
 date: 2026-06-18T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Security'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how to write authorization policies in ASP.NET Core with requirements, handlers and resource checks, answer 403 without revealing what exists, and test the handlers.
 tags:

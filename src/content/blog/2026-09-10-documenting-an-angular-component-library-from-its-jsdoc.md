@@ -4,11 +4,8 @@ title: 'Documenting an Angular component library from its own JSDoc'
 date: 2026-09-10T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Tooling'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Learn how to generate the API reference of an Angular component library from its signal inputs and JSDoc with the TypeScript compiler API, and fail the build on a member nobody documented.
 tags:

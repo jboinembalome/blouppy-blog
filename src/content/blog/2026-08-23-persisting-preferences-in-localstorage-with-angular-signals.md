@@ -4,11 +4,8 @@ title: 'Persisting preferences in localStorage with Angular signals'
 date: 2026-08-23T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: Angular
 topic: 'Front end'
 illustration: 2
-categorycolor: bg-red-100 text-red-800
-featuredpost: true
 description: >-
   Keep per-device preferences such as the theme or the language in localStorage with Angular signals: reading, validating, writing back safely, syncing tabs, prerendering, and what never goes there.
 tags:

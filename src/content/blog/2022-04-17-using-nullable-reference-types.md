@@ -5,11 +5,8 @@ date: 2022-04-17T17:28:10.000Z
 updated: 2026-11-07T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 featuredimage: /img/using-nullable-reference-types-in-csharp-projects.jpg
 description: >-
   How nullable reference types let the C# compiler catch null references: enabling them, the ? and ! operators, [NotNullWhen], #nullable and warnings as errors.

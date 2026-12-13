@@ -4,11 +4,8 @@ title: 'Recurring jobs across replicas with Quartz.NET instead of BackgroundServ
 date: 2026-07-06T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn why a BackgroundService loop breaks once an ASP.NET Core app runs on several replicas, and how a clustered Quartz.NET scheduler on PostgreSQL runs each job once, on time.
 tags:

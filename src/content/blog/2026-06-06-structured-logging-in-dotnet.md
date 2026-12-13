@@ -4,11 +4,8 @@ title: 'Structured logging in .NET: message templates, scopes and what never to 
 date: 2026-06-06T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'C# & .NET'
+topic: 'Back end'
 illustration: 3
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how to write structured logs in .NET with ILogger: message templates, levels and categories, scopes, the LoggerMessage source generator, OpenTelemetry, and what never to log.
 tags:

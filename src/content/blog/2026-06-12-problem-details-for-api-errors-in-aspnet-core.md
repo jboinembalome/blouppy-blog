@@ -4,11 +4,8 @@ title: 'Problem Details everywhere: API errors in ASP.NET Core that leak nothing
 date: 2026-06-12T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
-topic: 'Security'
+topic: 'Back end'
 illustration: 1
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn how to answer every ASP.NET Core API error with RFC 9457 problem details, using chained exception handlers, status code pages and error codes that an Angular client can map.
 tags:

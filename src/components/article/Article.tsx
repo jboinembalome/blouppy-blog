@@ -8,6 +8,7 @@ import { ArticleToc } from "./ArticleToc";
 import { TopicIcon } from "../topic/TopicIcon";
 import { topicByName } from "../../constants/topics";
 import { CompactArticleCard } from "../article-card/ArticleCard";
+import { ArticleSeriesBanner, ArticleSeriesNav, type ArticleSeriesInfo } from "./ArticleSeries";
 import type { ArticleSummaryEdge } from "../../lib/posts";
 import type { ImageSource } from "../../lib/images";
 
@@ -17,8 +18,9 @@ export interface ArticleProps {
   date?: string;
   updated?: string;
   description?: string;
-  category?: string;
   topic?: string;
+  // Set when the article is part of a series.
+  series?: ArticleSeriesInfo;
   tags?: string[];
   author?: string;
   authorimage?: ImageSource;
@@ -87,6 +89,7 @@ export const Article = (props: ArticleProps) => {
               link={props.link}
             />
           )}
+          {props.series && <ArticleSeriesBanner series={props.series} />}
         </header>
 
         <div className="mt-10">
@@ -98,6 +101,8 @@ export const Article = (props: ArticleProps) => {
         </div>
 
         {props.tags && props.tags.length > 0 && <ArticleTags tags={props.tags} />}
+
+        {props.series && <ArticleSeriesNav series={props.series} />}
 
         {props.related && props.related.length > 0 && (
           <section aria-labelledby="related-title" className="mt-14 border-t border-line pt-10">

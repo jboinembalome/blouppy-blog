@@ -4,11 +4,8 @@ title: 'Code comments that say why'
 date: 2027-03-16T09:00:00.000Z
 author: Jimmy Boinembalome
 authorimage: /img/jimmy.jpg
-category: C#
 topic: 'Tooling'
 illustration: 2
-categorycolor: bg-purple-100 text-purple-800
-featuredpost: true
 description: >-
   Learn a comment policy for C# and TypeScript: write one only for a non-obvious why, keep the documentation that feeds a contract, and prefer a name, a test or a rule to a comment.
 tags:
