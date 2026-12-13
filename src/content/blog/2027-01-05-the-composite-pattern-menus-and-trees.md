@@ -10,11 +10,8 @@ illustration: 1
 description: >-
   Learn the Composite pattern with a C# bundle price and a real Angular menu: one interface for leaves and groups, the safety and transparency trade-off, recursion and depth.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - Angular
-  - TypeScript
 ---
 
 Some data is a tree. A product bundle contains products and other bundles. A folder contains files and other folders. A menu contains actions and groups of actions. Code that walks such a tree tends to ask the same question on every node: is this a leaf or a container? And that question gets copied into every function that touches the tree.

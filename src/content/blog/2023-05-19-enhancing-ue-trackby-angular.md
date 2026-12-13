@@ -10,8 +10,8 @@ illustration: 2
 featuredimage: /img/enhancing-ue-trackby-angular.jpg
 description: Choose the right track expression for Angular's @for block, measured in the DOM, to avoid recreating list rows and losing their state.
 tags:
-  - Development
   - Angular
+  - Performance
 ---
 
 > **Updated November 2026:** rewritten for Angular 22: `*ngFor` and its `trackBy` function became the built-in `@for` block, where `track` is mandatory. I also measured the DOM work for real, and corrected what I wrote about "re-rendering the entire list".

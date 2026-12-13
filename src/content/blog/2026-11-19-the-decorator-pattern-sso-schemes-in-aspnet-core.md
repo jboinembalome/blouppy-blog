@@ -10,10 +10,9 @@ illustration: 1
 description: >-
   Learn the Decorator pattern in C# by wrapping ASP.NET Core's IAuthenticationSchemeProvider, register it with the plain Microsoft DI container, and avoid the infinite-recursion trap.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - ASP.NET Core
+  - Dependency injection
 ---
 
 Sooner or later, a service has to behave a little differently, and the service is not ours. It comes from ASP.NET Core or a NuGet package. We cannot edit it, a subclass ties us to one concrete class, and a copy is a fork to maintain.

@@ -9,10 +9,8 @@ illustration: 1
 description: >-
   Learn when to write type or interface in an Angular code base: declaration merging, extends versus intersections, unions and mapped types, implements, and the lint rule that decides.
 tags:
-  - Development
-  - TypeScript
   - Angular
-  - ESLint
+  - TypeScript
 ---
 
 Every TypeScript code base ends up with both. A model is an `interface` in one file and a `type` in the next, and a review asks "why not an interface here?". Usually the answer is "it does not matter", and it is right. A few times it is not.

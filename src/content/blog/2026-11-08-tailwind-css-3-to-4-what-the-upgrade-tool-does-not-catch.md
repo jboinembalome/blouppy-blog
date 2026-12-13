@@ -10,10 +10,7 @@ illustration: 3
 description: >-
   Twelve differences found by comparing a site pixel by pixel before and after moving to Tailwind CSS 4: borders, line heights, cascade layers, table cells, stacking, colours.
 tags:
-  - Development
   - CSS
-  - Tailwind CSS
-  - Testing
 ---
 
 Tailwind CSS 4 comes with an upgrade tool that rewrites the configuration and renames classes. On this blog, it ran without an error, the build passed, and most pages looked the same. Then a screenshot diff showed that **every page** was a few pixels shorter, and a browser test showed that the search results could no longer be clicked.

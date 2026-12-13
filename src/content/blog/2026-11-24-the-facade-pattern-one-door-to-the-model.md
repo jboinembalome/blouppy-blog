@@ -10,10 +10,7 @@ illustration: 2
 description: >-
   Learn the Facade pattern in C#: what it hides from its callers, how an architecture test makes it the only door to a subsystem, and how it differs from an adapter, a mediator and a god service.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - Architecture
 ---
 
 Some operations need several collaborators to do one thing. Placing an order touches the stock, the payment and the shipping. When every caller wires those collaborators itself, each one gets the order of the steps slightly wrong, and the next caller copies the closest example it can find.

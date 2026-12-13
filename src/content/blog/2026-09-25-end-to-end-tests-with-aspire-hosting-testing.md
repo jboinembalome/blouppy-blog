@@ -11,12 +11,9 @@ featuredimage: /img/end-to-end-tests-with-aspire-hosting-testing.jpg
 description: >-
   Learn how to run Gherkin scenarios against your real Aspire graph, gateway, identity server and RabbitMQ included, in a couple of minutes and without a browser.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - Aspire
-  - Testing
-  - Reqnroll
 ---
 
 Our integration tests are fast, but they lie a little: `WebApplicationFactory` hosts the API alone, the current user is a mock, and the bus runs in process. They never see the gateway exchanging its session cookie for an access token, the API accepting that token, or an event crossing RabbitMQ before a consumer writes a row. That is exactly where a distributed application breaks.

@@ -9,10 +9,10 @@ illustration: 1
 description: >-
   Learn how ExecuteUpdate and ExecuteDelete turn a LINQ query into one SQL statement in EF Core 10, what they skip compared to SaveChanges, and when that trade is worth it.
 tags:
-  - Development
   - C#
   - EF Core
   - PostgreSQL
+  - Performance
 ---
 
 The usual way to change rows with EF Core is to load the entities, change their properties and call `SaveChanges`. For one aggregate, that is exactly right. For "mark the 800 unread notifications of this person as read", it means reading 800 rows, building 800 objects and sending 800 `UPDATE` statements. All that to change one column the database could have changed in one statement.

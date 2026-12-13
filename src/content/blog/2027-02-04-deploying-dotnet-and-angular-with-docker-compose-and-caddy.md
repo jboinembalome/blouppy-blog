@@ -9,9 +9,9 @@ illustration: 3
 description: >-
   Learn how to run a .NET and Angular SaaS on one server with Docker Compose and Caddy: automatic TLS, one Dockerfile for every host, gated migrations, health checks and backups.
 tags:
-  - Development
   - ASP.NET Core
   - PostgreSQL
+  - CI/CD
 ---
 
 A SaaS made of an Angular SPA, an API, an identity host and a gateway runs fine under Aspire on a laptop. To put it online, the options look either too small (`dotnet run` behind nginx, certificates renewed by hand) or too large (a Kubernetes cluster for four processes). In between sits one virtual machine with Docker Compose. For many products, it is enough for a long time.

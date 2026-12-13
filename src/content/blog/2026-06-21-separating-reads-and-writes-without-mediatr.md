@@ -11,11 +11,9 @@ featuredimage: /img/separating-reads-and-writes-without-mediatr.jpg
 description: >-
   Learn how to split an ASP.NET Core API into a read side and a write side with plain interfaces, projections and a result type, chosen by HTTP verb, with no mediator in between.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - EF Core
-  - Architecture
 ---
 
 Separating reads from writes, a "CQRS-lite", is usually explained with **MediatR**. The idea needs no library: a screen that lists members with their names and avatars has little in common with a request that creates a workspace, and two plain sets of interfaces are enough to keep them apart.

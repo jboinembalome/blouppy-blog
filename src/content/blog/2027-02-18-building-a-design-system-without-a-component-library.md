@@ -9,11 +9,10 @@ illustration: 1
 description: >-
   Learn what goes into an in-house Angular design system built on the CDK and CSS tokens, what stays in the app, and when Angular Material or PrimeNG is still the better choice.
 tags:
-  - Development
   - Angular
-  - Tailwind CSS
-  - TypeScript
+  - CSS
   - Accessibility
+  - Design system
 ---
 
 A component library is the fastest way to get an Angular app on screen. A year later, the look lives in two places: the library's theme and a pile of overrides. A dark theme needs a preset that maps our colours onto the library's variables. A major upgrade renames the classes we were overriding.

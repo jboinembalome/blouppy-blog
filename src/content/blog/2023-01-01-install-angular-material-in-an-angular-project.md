@@ -10,9 +10,7 @@ illustration: 1
 featuredimage: /img/install-angular-material-in-an-angular-project.jpg
 description: Install Angular Material 22 in a standalone Angular 22 project, understand the Material 3 theme that ng add generates and add your first Material button.
 tags:
-  - Development
   - Angular
-  - Angular Material
 ---
 
 > **Updated November 2026:** rewritten for Angular 22 and Angular Material 22: standalone components instead of `app.module.ts`, the new welcome page, the Material 3 theme `ng add` writes for you, and the new `matButton` API.

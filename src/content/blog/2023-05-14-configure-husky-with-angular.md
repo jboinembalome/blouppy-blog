@@ -11,11 +11,8 @@ illustration: 3
 featuredimage: /img/configure-husky-with-angular.jpg
 description: Run lint-staged (ESLint and Prettier) and commitlint before every commit in an Angular 22 project with Husky 9 Git hooks.
 tags:
-  - Development
   - Angular
-  - Husky
-  - Commitlint
-  - Lint-staged
+  - Code quality
 ---
 
 > **Updated November 2026:** rewritten for Angular 22 and Husky 9. `husky install` and `husky add` are gone, so the hooks are now plain files that we write ourselves. I also fixed the lint-staged configuration (its `.html` pattern never matched), and every output below comes from real commits.

@@ -10,9 +10,6 @@ illustration: 3
 description: >-
   Move a blog's comments from Disqus to Giscus and GitHub Discussions: why, the setup, a React component that loads on demand and follows the site's theme, the Content Security Policy and a test.
 tags:
-  - Development
-  - React
-  - Giscus
   - GitHub
   - Privacy
 ---

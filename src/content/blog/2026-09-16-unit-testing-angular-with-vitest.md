@@ -9,10 +9,7 @@ illustration: 3
 description: >-
   Learn how to run Angular 22 unit tests on Vitest with the CLI's unit-test builder: jsdom, a zoneless TestBed, signal inputs, HttpTestingController and vi.fn mocks.
 tags:
-  - Development
   - Angular
-  - Testing
-  - Vitest
 ---
 
 For years, `ng test` meant Karma launching a real Chrome and Jasmine running the specs inside it. Karma is deprecated, the browser makes the suite slow to start, and an app without zone.js has no use for `fakeAsync`. The Angular CLI now ships a builder that runs the same specs on [Vitest](https://vitest.dev/), in Node, against a DOM emulated by [jsdom](https://github.com/jsdom/jsdom).

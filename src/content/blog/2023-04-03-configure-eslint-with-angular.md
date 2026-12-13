@@ -11,9 +11,8 @@ illustration: 2
 featuredimage: /img/configure-eslint-with-angular.jpg
 description: Add ESLint to an Angular 22 project with ng add angular-eslint, understand the generated flat config and lint and fix your TypeScript and templates.
 tags:
-  - Development
   - Angular
-  - ESLint
+  - Code quality
 ---
 
 > **Updated November 2026:** rewritten for Angular 22. The package is now simply `angular-eslint`, and `ng add` generates an ESLint flat config (`eslint.config.js`) instead of `.eslintrc.json`, so I explain that new file below.

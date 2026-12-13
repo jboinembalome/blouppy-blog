@@ -11,11 +11,8 @@ featuredimage: /img/http-file-generator.jpg
 description: >-
   Turn an OpenAPI specification into ready-to-run .http files in the browser: what the tool generates, how to use it and how to run it locally.
 tags:
-  - Development
   - TypeScript
-  - Next.js
-  - OpenAPI
-  - REST API
+  - Web API
 ---
 
 Testing a REST API is a daily task. Postman and Insomnia are popular, but a plain-text `.http` file does the same job and lives in the repository, next to the code it calls. Visual Studio, Rider and the REST Client extension for VS Code all run it.

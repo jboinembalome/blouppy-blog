@@ -9,10 +9,9 @@ illustration: 1
 description: >-
   Learn when an ASP.NET Core API needs versions, how to read them with Asp.Versioning, how to deprecate one, and how to publish one OpenAPI document per version without Swashbuckle.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - OpenAPI
+  - Web API
 ---
 
 An API has clients we do not control. The day we rename a field or remove an endpoint, a mobile app released six months ago starts failing, and its users cannot fix it. Versioning lets the contract change while the old one keeps answering.

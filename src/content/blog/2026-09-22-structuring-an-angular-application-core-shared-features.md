@@ -9,10 +9,7 @@ illustration: 1
 description: >-
   Learn how to lay out a large Angular app in core, shared, features and api folders, keep URLs in one typed map, enforce boundaries with ESLint, and decide whether you need a store.
 tags:
-  - Development
   - Angular
-  - Architecture
-  - TypeScript
 ---
 
 A new Angular app starts with a few pages, and any layout works. Two years and forty pages later, a component in `shared/` imports a feature service. Three pages call `HttpClient` with slightly different query strings. Renaming a URL segment means searching the whole app for `'/workspaces/'`. Nothing was wrong on the day each line was written. The app simply had no rule saying where things go.

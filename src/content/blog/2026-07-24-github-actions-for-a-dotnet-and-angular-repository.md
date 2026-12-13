@@ -9,10 +9,8 @@ illustration: 2
 description: >-
   Run only the CI jobs a change touches in a .NET and Angular repository, keep one required check that never blocks, trigger slow suites by label and cache NuGet and npm.
 tags:
-  - Development
   - GitHub
-  - GitHub Actions
-  - CI
+  - CI/CD
 ---
 
 A repository that holds an ASP.NET Core back end and several Angular apps has a CI problem as soon as it grows. The .NET solution takes minutes to build and test, and each Angular app has its own lint, tests and build. A typo fixed in the documentation site should not wait for the API's integration tests. Running less is easy to get wrong, though: a required check that never starts blocks the pull request forever.

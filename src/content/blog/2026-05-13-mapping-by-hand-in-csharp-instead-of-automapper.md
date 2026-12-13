@@ -9,10 +9,8 @@ illustration: 2
 description: >-
   Learn how to replace AutoMapper with plain static mappers and extension methods in C#, where mapping belongs in a hexagonal app, and when a library like Mapperly still pays off.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Architecture
 ---
 
 Most ASP.NET Core projects reach for a mapping library on day one. A controller returns a `ProductDto`, the domain has a `Product`, and copying ten properties by hand feels like a waste. So we add AutoMapper, write a profile and call `mapper.Map<ProductDto>(product)`. A year later, a property renamed in the domain shows up as `null` in the API, and nobody notices until a client does.

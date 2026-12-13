@@ -11,11 +11,9 @@ featuredimage: /img/an-ai-gateway-for-your-saas.jpg
 description: >-
   Learn how to route every AI call of an ASP.NET Core application through one gateway that checks the organization's switch, the person's allowance and writes a usage ledger.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - AI
-  - Architecture
 ---
 
 The first AI feature of a product is usually a few lines: inject the provider's SDK, send a prompt, return the answer. A few features later, the questions arrive: can an organization turn AI off? How much may one person use per month? Can a customer bring their own key? What did each feature cost? There is no single place to answer them, because there is no single path to the model.

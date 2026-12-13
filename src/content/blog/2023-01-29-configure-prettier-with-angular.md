@@ -11,9 +11,8 @@ illustration: 1
 featuredimage: /img/configure-prettier-with-angular.jpg
 description: Configure the Prettier that the Angular CLI installs, format Angular templates with the angular parser, ignore files and add format scripts.
 tags:
-  - Development
   - Angular
-  - Prettier
+  - Code quality
 ---
 
 > **Updated November 2026:** rewritten for Angular 22 and Prettier 3. The Angular CLI now installs Prettier for you, so this article is about configuring it. I also fixed two option names that Prettier was silently ignoring (`useTabs` and `semi`) and added the `angular` parser for templates.

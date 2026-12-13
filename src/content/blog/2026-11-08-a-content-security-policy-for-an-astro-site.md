@@ -10,10 +10,7 @@ illustration: 1
 description: >-
   Add a Content Security Policy to a static Astro site with security.csp: hashed inline scripts, third parties, why strict-dynamic broke the islands, and tests that fail on any violation.
 tags:
-  - Development
   - Astro
-  - Security
-  - CSP
   - Playwright
 ---
 

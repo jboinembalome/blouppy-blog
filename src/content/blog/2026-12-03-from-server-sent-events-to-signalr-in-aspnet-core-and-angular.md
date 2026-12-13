@@ -10,12 +10,11 @@ illustration: 1
 description: >-
   Learn how to move a server-sent events stream to one SignalR hub in ASP.NET Core and Angular: groups as topics, the fan-out kept on the bus, the gateway, expiring tokens, a 401 that hides, and tests on every transport.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - Angular
-  - SignalR
   - RabbitMQ
+  - Real time
 ---
 
 [A previous article](https://www.blouppy.com/blog/2026-09-13-server-sent-events-with-aspnet-core-and-angular/) built real-time updates on one server-sent events stream, around one rule: **a frame is a signal, never the data**. The design held. What wore thin was the plumbing around it: a hand-written `text/event-stream` writer, a hand-rolled registry of connections, and a stream that had to be reopened every time the client wanted one more topic.

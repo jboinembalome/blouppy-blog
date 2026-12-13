@@ -10,11 +10,9 @@ illustration: 1
 description: >-
   Learn what the Repository pattern adds on top of EF Core's DbContext, why the generic repository usually fails, and when a specific port per aggregate is worth its cost.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - EF Core
+  - DDD
 ---
 
 Every few months, the same discussion comes back: "EF Core already is a repository, so wrapping it in another one is pointless." The other camp answers that a domain should never see `DbContext`. Both are right about something. Most of the disagreement comes from talking about two different repositories: the generic one that wraps a table, and the specific one a domain declares for an aggregate.

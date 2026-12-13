@@ -9,9 +9,8 @@ illustration: 3
 description: >-
   Pick the right signal primitive in Angular 22: signal, computed, linkedSignal or effect, when an effect is the wrong tool, untracked, component signals and equality.
 tags:
-  - Development
   - Angular
-  - TypeScript
+  - Signals
 ---
 
 Angular gives us four ways to hold or react to state with signals: `signal`, `computed`, `linkedSignal` and `effect`. All four compile, and all four can show the right value on the first try. The difference shows later. A value lags one render behind. An effect loops because it reads what it writes. A switch cannot be put back after a failed save.

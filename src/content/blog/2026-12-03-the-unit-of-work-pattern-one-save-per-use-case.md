@@ -10,11 +10,9 @@ illustration: 2
 description: >-
   Learn the Unit of Work pattern in .NET: why EF Core's DbContext already is one, when to wrap it in a port, and what one commit does, from domain events to the outbox.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - EF Core
+  - DDD
 ---
 
 A use case rarely changes one row. Creating a workspace also creates its first team, stamps who did it and writes a message for the other modules. When each repository saves its own changes, a failure halfway leaves a workspace without a team, or a message announcing a workspace that was never committed.

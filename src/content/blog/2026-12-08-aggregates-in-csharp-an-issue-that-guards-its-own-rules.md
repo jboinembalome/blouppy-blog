@@ -10,11 +10,9 @@ illustration: 3
 description: >-
   Learn the DDD aggregate in C#: methods instead of setters, a boundary drawn by id, what it costs in tests and EF Core, and when plain getters and setters are enough.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - EF Core
+  - DDD
 ---
 
 An issue tracker starts with a class full of `{ get; set; }`. A controller sets `Status`, a background job sets `Progress`, an import sets `ParentIssueId`. Each of them remembers, or forgets, to write the activity line, notify the assignee and refuse an issue that is its own parent. The rules exist, but they live in every caller, and the next caller copies the closest one.

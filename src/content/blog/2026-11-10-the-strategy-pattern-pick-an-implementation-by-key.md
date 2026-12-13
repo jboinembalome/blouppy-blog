@@ -10,9 +10,8 @@ illustration: 3
 description: >-
   The usual shape of the Strategy pattern in .NET: one class per variant, a discriminant, IEnumerable injection, what to do when no strategy matches, and keyed services.
 tags:
-  - Development
   - C#
-  - Design Patterns
+  - Dependency injection
 ---
 
 A report can be downloaded as CSV, Excel or PDF. The first version is one method with a `switch` on the format:

@@ -9,10 +9,9 @@ illustration: 1
 description: >-
   Learn how HybridCache combines an in-memory cache with Redis in .NET 10, with tags, expirations and stampede protection, and how to hide it behind a small port that survives a Redis outage.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Redis
+  - Performance
 ---
 
 Caching in .NET used to mean choosing between two interfaces. `IMemoryCache` is fast but lives in one process, so two replicas disagree. `IDistributedCache` is shared but deals in bytes, keeps no in-memory copy and cannot drop a group of entries at once. Most teams wrote the same glue on top of the second one.

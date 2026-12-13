@@ -9,10 +9,9 @@ illustration: 2
 description: >-
   Learn how to write authorization policies in ASP.NET Core with requirements, handlers and resource checks, answer 403 without revealing what exists, and test the handlers.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Security
+  - Auth
 ---
 
 Most APIs start with `[Authorize]` on every controller and a role check here and there. That holds until the question becomes *"may this person edit **this** workspace?"*. A role is a property of the user. The answer now depends on the user **and** the data, so the check moves into the action as an `if` that reads the database. Soon every controller has its own slightly different copy.

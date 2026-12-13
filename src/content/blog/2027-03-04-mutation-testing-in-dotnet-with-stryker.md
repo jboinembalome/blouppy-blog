@@ -9,10 +9,9 @@ illustration: 2
 description: >-
   Learn what mutation testing measures that line coverage cannot, how to run Stryker.NET on one project with the Microsoft.Testing.Platform runner, and how to read its report.
 tags:
-  - Development
   - C#
-  - Testing
   - xUnit
+  - Code quality
 ---
 
 A method can be fully covered by green tests and still hide a bug the tests would never notice. Line coverage says that a line **ran** during the tests, not that any test would fail if that line were wrong. A test with no assertion covers as many lines as a test with ten.

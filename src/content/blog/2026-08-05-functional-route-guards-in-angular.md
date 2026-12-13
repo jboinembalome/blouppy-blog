@@ -9,10 +9,7 @@ illustration: 2
 description: >-
   Learn to write Angular route guards and resolvers as functions: CanActivateFn, CanMatchFn, CanDeactivateFn, RedirectCommand, inject(), composition, tests, and why a guard is never security.
 tags:
-  - Development
   - Angular
-  - TypeScript
-  - Testing
 ---
 
 Every Angular application decides things during a navigation. The visitor is not signed in. The URL names an organization they do not belong to. A form still holds unsaved text. The router takes plain functions for all of them.

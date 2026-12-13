@@ -10,10 +10,9 @@ illustration: 1
 description: >-
   Learn how to coalesce bursts of real-time signals in ASP.NET Core: debounce vs throttle, a small keyed coalescer on TimeProvider, its tests with FakeTimeProvider, and when to skip it.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - ASP.NET Core
+  - Real time
 ---
 
 A real-time board tells every reader when something changes, and the reader re-reads. That works well for one write. It works less well when someone reorders a column card by card, or an import commits forty issues in a row. Every reader then receives forty signals and fires forty reads, each returning almost the same page as the one before.

@@ -10,11 +10,9 @@ illustration: 1
 description: >-
   Learn when a C# service should return a result instead of throwing, how a validation result becomes a 400 in ASP.NET Core, and what the libraries and unions offer.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - ASP.NET Core
+  - DDD
 ---
 
 A service that creates a workspace can fail in several ways. The name is empty. The organization has reached its plan's limit. The database is down. A bug passes a `null` owner. If all of these throw, the controller needs a `try`/`catch` for the expected ones, and the signature says nothing about them. If none of them throws, every caller checks for failures that should never happen.

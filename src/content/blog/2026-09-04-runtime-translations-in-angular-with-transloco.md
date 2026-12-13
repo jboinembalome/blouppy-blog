@@ -9,10 +9,7 @@ illustration: 1
 description: >-
   Learn when to translate an Angular app at runtime with Transloco instead of @angular/localize, and how to switch language, dates and a component library without a reload.
 tags:
-  - Development
   - Angular
-  - TypeScript
-  - Transloco
 ---
 
 Angular ships its own internationalization, and it builds **one application per locale**. That is fast at runtime and checked at build time. It also means that changing language loads another build, and adding a locale means a new deployment target. A person who picks French on their account page gets a full reload.

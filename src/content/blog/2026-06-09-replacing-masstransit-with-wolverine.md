@@ -11,12 +11,10 @@ featuredimage: /img/replacing-masstransit-with-wolverine.jpg
 description: >-
   Learn how to put your message bus behind ports and adapters, so that replacing MassTransit with Wolverine means rewriting one adapter instead of every domain.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Architecture
-  - Wolverine
   - RabbitMQ
+  - Events
 ---
 
 MassTransit's v9 is a [commercial release](https://masstransit.massient.com/), so staying free means staying on the 8.x line. For many .NET teams, that raises an uncomfortable question: how many projects actually know which message bus we use? If the answer is "most of them", switching library means touching every consumer, every publisher and every test that sends a message.

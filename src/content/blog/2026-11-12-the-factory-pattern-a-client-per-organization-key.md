@@ -10,10 +10,9 @@ illustration: 2
 description: >-
   Learn when a factory earns its place in .NET: building an object from a value known only at call time, keeping what DI provides, testing it, and when new or Func<T> is enough.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - ASP.NET Core
+  - Dependency injection
 ---
 
 Dependency injection builds most of our objects, as long as everything they need is known when the container builds them. Sometimes one argument only exists later. An app where each organization can bring its own API key for a language model is a good example: the key is read from the database and decrypted in the middle of a request, so the container cannot inject it.

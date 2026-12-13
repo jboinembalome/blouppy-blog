@@ -9,10 +9,9 @@ illustration: 2
 description: >-
   Learn what minimal APIs and controllers each bring in .NET 10, see the same endpoint written both ways, and decide which style fits an API, a gateway or a single endpoint.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Minimal API
+  - Web API
 ---
 
 When minimal APIs arrived in .NET 6, they looked like a feature for demos: a `MapGet` in `Program.cs`, a lambda, no class. Four versions later, they have route groups, filters, typed results, OpenAPI metadata and, since .NET 10, built-in validation. Controllers have not gone anywhere either. A new project now starts with a real choice.

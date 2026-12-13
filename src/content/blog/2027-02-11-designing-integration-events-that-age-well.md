@@ -10,10 +10,8 @@ illustration: 2
 description: >-
   Learn how to design integration events as a public contract in .NET: past-tense facts, thin or fat payloads, the actor, safe versioning and consumers that survive redelivery.
 tags:
-  - Development
   - C#
-  - Wolverine
-  - Architecture
+  - Events
 ---
 
 The first integration event of a project is easy to write: a record with an id, a publisher, a handler. A year later, the same record has three consumers in two processes. Messages from last week's version still sit in the outbox during a deploy. Renaming one property breaks a host nobody redeployed.

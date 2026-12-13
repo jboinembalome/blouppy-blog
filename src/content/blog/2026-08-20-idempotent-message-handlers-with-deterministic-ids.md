@@ -11,12 +11,10 @@ featuredimage: /img/idempotent-message-handlers-with-deterministic-ids.jpg
 description: >-
   Learn how to make a .NET message handler idempotent by deriving the ids of the rows it writes from the id of the message it consumes.
 tags:
-  - Development
   - C#
-  - .NET
-  - Messaging
   - EF Core
   - PostgreSQL
+  - Events
 ---
 
 A message broker promises **at least once**, not exactly once: if a handler throws, the message comes back, and a failure in *any* of its handlers replays *all* of them. A handler that inserts a row with `Guid.NewGuid()` writes a duplicate on every retry, even though it succeeded the first time.

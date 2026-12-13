@@ -11,11 +11,10 @@ featuredimage: /img/strongly-typed-ids-with-ef-core.jpg
 description: >-
   Learn how to replace primitive int keys with strongly typed IDs in C#, and wire them into EF Core, HiLo sequences on PostgreSQL and your API controllers.
 tags:
-  - Development
   - C#
+  - ASP.NET Core
   - EF Core
   - PostgreSQL
-  - ASP.NET Core
 ---
 
 Most of us have written this signature: `Task AddTeamAsync(int workspaceId, int organizationId)`. Swap the two arguments at the call site and the compiler is happy. The bug shows up later, as a team attached to the wrong workspace or a permission check that passes for the wrong organization.

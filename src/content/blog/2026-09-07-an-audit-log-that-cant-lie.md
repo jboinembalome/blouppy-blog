@@ -11,12 +11,10 @@ featuredimage: /img/an-audit-log-that-cant-lie.jpg
 description: >-
   Learn how to build an ASP.NET Core audit log that records a change if and only if it committed, and an architecture test that keeps it complete as the product grows.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - EF Core
-  - Architecture
-  - Testing
+  - Events
 ---
 
 Sooner or later, a B2B customer asks: *who changed this member's role, when, and from where?* The first audit log usually lies in one of three ways: it records a change that was rolled back, misses one that was committed, or never hears about the feature shipped last month. The first two are a transaction problem; the third is a process problem no code review reliably catches.

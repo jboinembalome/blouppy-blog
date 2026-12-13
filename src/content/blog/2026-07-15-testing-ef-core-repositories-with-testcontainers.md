@@ -11,12 +11,9 @@ featuredimage: /img/testing-ef-core-repositories-with-testcontainers.jpg
 description: >-
   Learn how to test EF Core repositories against a real PostgreSQL started by Testcontainers, with the real migrations and one DbContext each to arrange, act and assert.
 tags:
-  - Development
   - C#
   - EF Core
   - PostgreSQL
-  - Testing
-  - Testcontainers
 ---
 
 A repository is mostly a conversation with the database: translated SQL, constraints, collations, sequences, transactions. The EF Core [in-memory provider](https://learn.microsoft.com/ef/core/providers/in-memory/) has none of those, and [Microsoft's own testing guidance](https://learn.microsoft.com/ef/core/testing/choosing-a-testing-strategy) discourages it: a test can be green on it and fail on PostgreSQL, and `ExecuteUpdateAsync` does not even run on it.

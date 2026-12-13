@@ -10,10 +10,9 @@ illustration: 1
 description: >-
   Learn the five ways one module of a .NET modular monolith can ask another for something, what each one costs, and why a small public contract plus integration events wins.
 tags:
-  - Development
   - C#
-  - Architecture
   - DDD
+  - Events
 ---
 
 A modular monolith splits one deployable into modules that are supposed to stay apart. Sooner or later, one of them needs something another owns. The AI module must know which organization pays for a workspace. The workspaces domain must take a person off its teams when that person leaves the organization. How we write that one line decides whether the modules stay modules.

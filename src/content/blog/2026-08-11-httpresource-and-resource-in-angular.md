@@ -9,11 +9,8 @@ illustration: 3
 description: >-
   Learn how resource(), rxResource() and httpResource() load data as signals in Angular 22: status, errors, reloading, cancellation, and when toSignal or your own cache is still the better fit.
 tags:
-  - Development
   - Angular
-  - TypeScript
   - Signals
-  - RxJS
 ---
 
 A zoneless Angular component reads its state from signals, and data from the server arrives as an `Observable`. Between the two, every component writes the same glue. A flag for loading, another for failure, a counter to retry, and a `switchMap` so that a stale answer never overwrites a fresh one. Each copy is slightly different, and each one is a place to forget the error case.

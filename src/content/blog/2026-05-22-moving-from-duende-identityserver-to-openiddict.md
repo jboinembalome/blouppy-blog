@@ -11,12 +11,10 @@ featuredimage: /img/moving-from-duende-identityserver-to-openiddict.jpg
 description: >-
   Learn how to replace Duende IdentityServer with OpenIddict while keeping the same OpenID Connect shape for your gateway, your API and your other clients.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - OpenIddict
-  - Security
   - EF Core
+  - Auth
 ---
 
 Duende IdentityServer works well, but it needs a [commercial licence](https://duendesoftware.com/license) in production, and its [Community Edition](https://duendesoftware.com/products/communityedition) only covers small companies. If you ship a product, or a template that other people deploy, you hand that licence question to every user. [OpenIddict](https://documentation.openiddict.com/introduction) is Apache 2.0, runs inside your own ASP.NET Core host and speaks the same protocol.

@@ -10,7 +10,6 @@ illustration: 2
 description: >-
   Learn how to give a .NET module its own EF Core DbContext, PostgreSQL schema and migrations history, and what it costs: no cross-context joins, a shared transaction and one outbox.
 tags:
-  - Development
   - C#
   - EF Core
   - PostgreSQL

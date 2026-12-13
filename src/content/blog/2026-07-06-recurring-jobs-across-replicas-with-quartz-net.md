@@ -9,10 +9,8 @@ illustration: 2
 description: >-
   Learn why a BackgroundService loop breaks once an ASP.NET Core app runs on several replicas, and how a clustered Quartz.NET scheduler on PostgreSQL runs each job once, on time.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Quartz.NET
 ---
 
 Every SaaS ends up with work nobody asks for: purge old notifications, delete expired exports, re-queue webhook deliveries whose backoff has elapsed. The first version is nearly always a `BackgroundService` with a `while` loop and a `Task.Delay`. It works on a laptop, and it keeps working in production until the API runs on a second replica.

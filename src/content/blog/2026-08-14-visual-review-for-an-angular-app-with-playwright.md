@@ -11,11 +11,9 @@ featuredimage: /img/visual-review-for-an-angular-app-with-playwright.jpg
 description: >-
   Learn how to build a Playwright gallery that photographs every route of an Angular app, in both themes and three widths, so a human can review the layout unit tests never see.
 tags:
-  - Development
   - Angular
-  - Playwright
-  - Testing
   - CSS
+  - Playwright
 ---
 
 Our unit specs are green, and yet the dark theme ships washed out, or a page stops scrolling inside the shell: specs in **jsdom** render one component at a time and never look at the layout. A pixel-diff [snapshot suite](https://playwright.dev/docs/test-snapshots) asks the wrong question, "is this the same as yesterday?", when most changes are *meant* to change pixels.

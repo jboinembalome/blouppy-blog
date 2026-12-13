@@ -9,10 +9,9 @@ illustration: 3
 description: >-
   Learn how to collect code coverage in .NET 10 with coverlet or Microsoft.Testing.Platform, merge it with ReportGenerator, show it in a pull request, and read what the number hides.
 tags:
-  - Development
   - C#
-  - Testing
-  - GitHub Actions
+  - GitHub
+  - Code quality
 ---
 
 Most .NET test projects created from a template reference `coverlet.collector`. Few of them ever produce a coverage report, and the ones that do often show one percentage on a badge nobody reads twice. When somebody does read it, the question is usually the wrong one: "is 80% enough?".

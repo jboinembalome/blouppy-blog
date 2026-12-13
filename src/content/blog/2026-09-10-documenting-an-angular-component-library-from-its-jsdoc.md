@@ -9,9 +9,8 @@ illustration: 2
 description: >-
   Learn how to generate the API reference of an Angular component library from its signal inputs and JSDoc with the TypeScript compiler API, and fail the build on a member nobody documented.
 tags:
-  - Development
   - Angular
-  - TypeScript
+  - Design system
 ---
 
 A component library gets a documentation page, and the page gets an API table: name, type, default, description. Then someone adds an input, renames a union member, or changes a default from `'md'` to `'sm'`. The table keeps the old answer. A drifted API table is worse than none, because readers trust it.

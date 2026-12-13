@@ -10,10 +10,7 @@ illustration: 2
 description: >-
   How this blog moved from Gatsby to Astro with the same URLs, HTML and behaviour, and how we proved it: an HTML oracle, pixel diffs and interaction tests on both builds.
 tags:
-  - Development
   - Astro
-  - Gatsby
-  - Testing
   - Playwright
 ---
 

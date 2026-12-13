@@ -9,9 +9,8 @@ illustration: 1
 description: >-
   Learn how to measure an Angular bundle with the build's stats, hold it with budgets, and keep heavy code such as an editor or a diagram library out of the first load with lazy routes and @defer.
 tags:
-  - Development
   - Angular
-  - TypeScript
+  - Performance
 ---
 
 An Angular app rarely gets heavy in one commit. A markdown editor arrives for one form, a charting library for one page, a diagram renderer because the editor can show diagrams. Each import is a single line, and the build stays green. One day the first page takes three seconds on a phone. Nobody chose that: nothing measured it.

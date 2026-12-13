@@ -9,10 +9,10 @@ illustration: 2
 description: >-
   Learn how to route incoming webhooks in C# to one handler class per event with a dictionary built from DI, how to test it, and when a plain switch stays the better choice.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - ASP.NET Core
+  - GitHub
+  - Webhooks
 ---
 
 A webhook endpoint starts with one event. GitHub tells us an issue was opened, we write a method for it, and the controller calls it. Then come pull requests, reviews, pushes, the app being installed or suspended. Each event becomes a `case` in a `switch` on the event name:

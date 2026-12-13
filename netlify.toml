@@ -44,6 +44,293 @@
   to = "/"
   status = 301
 
+# Tags merged or dropped in the tag clean-up: their pages point to the list
+# (Netlify matches the path with or without its trailing slash).
+[[redirects]]
+  from = "/tags/angular-cdk"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/angular-material"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/architecture"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/benchmark"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/caching"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/ci"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/commitlint"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/concurrency"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/const"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/csp"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/design-patterns"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/development"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/docker"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/es-lint"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/features"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/fluent-validation"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/forms"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/gatsby"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/gdpr"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/giscus"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/git-hub-actions"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/husky"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/lint-staged"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/logging"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/mcp"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/messaging"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/minimal-api"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/net"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/net-10"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/net-aspire"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/next-js"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/o-auth"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/oop"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/open-api"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/open-id-connect"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/open-iddict"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/prettier"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/quartz-net"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/react"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/readonly"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/redis"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/reqnroll"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/resilience"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/rest-api"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/rx-js"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/security"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/server-sent-events"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/signal-r"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/stripe"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/tailwind-css"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/testcontainers"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/testing"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/tips"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/transloco"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/vitest"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/wolverine"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/yarp"
+  to = "/tags/"
+  status = 301
+
 # No caching of the pages themselves, a year for the fingerprinted assets. The
 # Content Security Policy is in each page's <meta> (astro.config.mjs), built from
 # the hashes of its scripts; X-XSS-Protection is gone, as browsers dropped the

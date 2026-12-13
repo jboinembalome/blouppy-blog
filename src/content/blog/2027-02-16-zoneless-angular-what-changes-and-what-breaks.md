@@ -9,9 +9,8 @@ illustration: 3
 description: >-
   Learn what zone.js did for Angular, what schedules change detection without it, which code breaks when it goes, how to migrate an app and its tests, and what we gain.
 tags:
-  - Development
   - Angular
-  - TypeScript
+  - Signals
 ---
 
 For years, an Angular template refreshed "by magic": a timer fired, a promise resolved, an HTTP response arrived, and the screen followed. The magic was zone.js, a library that patches the browser's asynchronous APIs so that Angular knows when our code might have changed something.

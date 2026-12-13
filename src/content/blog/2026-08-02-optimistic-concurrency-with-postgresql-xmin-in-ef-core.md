@@ -11,11 +11,9 @@ featuredimage: /img/optimistic-concurrency-with-postgresql-xmin-in-ef-core.jpg
 description: >-
   Learn how to let exactly one of several writers win the same row, without locks, using PostgreSQL's xmin column as an EF Core concurrency token, plus a claim and a lease.
 tags:
-  - Development
   - C#
   - EF Core
   - PostgreSQL
-  - Concurrency
 ---
 
 Some rows have more than one writer. A webhook delivery waiting for its next attempt can be re-queued by a scheduled sweep while a person clicks **Redeliver**: if both win, the subscriber receives the event twice. Rather than a `SELECT ... FOR UPDATE` lock every writer must remember, we let everyone try and make the database refuse every commit but the first.

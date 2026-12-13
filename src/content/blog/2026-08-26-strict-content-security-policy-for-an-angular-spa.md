@@ -11,11 +11,9 @@ featuredimage: /img/strict-content-security-policy-for-an-angular-spa.jpg
 description: >-
   Learn how to send a real Content Security Policy from ASP.NET Core in front of an Angular application, and which concessions you cannot avoid.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - Angular
-  - Security
 ---
 
 A [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) (CSP) is the header that tells the browser what a page may load and run. Done well, it turns an injected `<script>` into a console error instead of a breach. Done badly, it is `default-src *`, or a strict policy copied from a blog post that leaves the Angular app blank on the first deploy.

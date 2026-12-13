@@ -9,10 +9,9 @@ illustration: 1
 description: >-
   Learn how to answer every ASP.NET Core API error with RFC 9457 problem details, using chained exception handlers, status code pages and error codes that an Angular client can map.
 tags:
-  - Development
   - C#
   - ASP.NET Core
-  - Security
+  - Web API
 ---
 
 Most APIs start with three error formats. A validation failure returns a dictionary, a missing resource returns an empty `404`, and an unhandled exception returns whatever the framework prints, sometimes with a stack trace and a SQL error naming a table. The client guesses from the status code, and an attacker learns the shape of the database.

@@ -10,9 +10,7 @@ illustration: 1
 description: >-
   A less usual shape of the Strategy pattern in C#: an issue activity log where one strategy per field runs on every change, selected by generic type rather than by key.
 tags:
-  - Development
   - C#
-  - Design Patterns
   - DDD
 ---
 

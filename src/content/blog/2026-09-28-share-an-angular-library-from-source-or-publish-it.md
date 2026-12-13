@@ -9,10 +9,8 @@ illustration: 2
 description: >-
   Share one Angular library between several apps: consume it as source through an npm workspace, or build it with ng-packagr and publish it, and what each choice costs.
 tags:
-  - Development
   - Angular
-  - TypeScript
-  - Architecture
+  - Design system
 ---
 
 A second Angular app always arrives: a marketing site, a documentation site, a harness for the components. The first app already has a button, a dialog and a theme, and nobody wants to copy them. So they move into a library, and a question comes with it. Does each app read the library's source, or does the library get built and published like any package from npm?

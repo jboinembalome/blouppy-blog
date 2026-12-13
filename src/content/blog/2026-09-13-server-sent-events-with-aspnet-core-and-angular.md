@@ -12,12 +12,11 @@ featuredimage: /img/server-sent-events-with-aspnet-core-and-angular.jpg
 description: >-
   Learn how to push real-time updates from ASP.NET Core to Angular with server-sent events, across several replicas, without a dropped frame ever showing a wrong screen.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - Angular
-  - Server-Sent Events
   - RabbitMQ
+  - Real time
 ---
 
 > **Updated December 2026:** Blouppy Starter has since moved this stream to a SignalR hub, keeping the topics, the authorizers, the fan-out over RabbitMQ and the rule this article is built on. [From server-sent events to SignalR](https://www.blouppy.com/blog/2026-12-03-from-server-sent-events-to-signalr-in-aspnet-core-and-angular/) tells that move. Everything below still holds for a server-sent events stream.

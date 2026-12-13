@@ -9,7 +9,6 @@ illustration: 2
 description: >-
   Build a product documentation site in Angular: markdown compiled into one component per page, Mermaid diagrams as committed SVGs, every route prerendered and a Pagefind index.
 tags:
-  - Development
   - Angular
   - Playwright
 ---

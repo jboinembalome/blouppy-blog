@@ -11,10 +11,8 @@ featuredimage: /img/difference_between_const_and_readonly_in_csharp.jpg
 description: >-
   What really separates const from readonly in C#: which types each accepts, where it can be declared, and why a public const can go stale across assemblies.
 tags:
-  - Development
   - C#
-  - Const
-  - Readonly
+  - Language features
 ---
 
 > **Updated November 2026:** I checked everything again on .NET 10 with two real projects, fixed the list of types a `const` accepts and a sample that no longer compiled, and switched to file-scoped namespaces and top-level statements.

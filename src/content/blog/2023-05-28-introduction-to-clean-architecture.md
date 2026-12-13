@@ -10,9 +10,7 @@ illustration: 2
 featuredimage: /img/introduction-to-clean-architecture.jpg
 description: Learn the four rings of Clean Architecture and how to apply them in a small .NET 10 Web API, with use cases, a repository port and request records.
 tags:
-  - Development
   - C#
-  - Architecture
 ---
 
 > **Updated November 2026:** the sample now targets .NET 10 and C# 14 (primary constructors, records), and the API no longer accepts the entity as its request body, so a client cannot over-post fields it should not set.

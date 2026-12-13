@@ -10,11 +10,10 @@ illustration: 3
 description: >-
   Learn the Value Object pattern in C#: records for equality by value, the with expression and collection traps, mapping with EF Core 10 complex types and JSON, and when a string is enough.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - DDD
   - EF Core
+  - DDD
+  - Language features
 ---
 
 A price is a `decimal`, a currency is a `string`, and a plan has both. Nothing stops a method from adding euros to dollars, from storing `"usd "` with a trailing space, or from accepting `-5` as a monthly amount. Each rule becomes an `if` repeated across callers, and the one that forgets it writes bad data.

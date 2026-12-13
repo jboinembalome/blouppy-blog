@@ -10,10 +10,7 @@ illustration: 2
 description: >-
   Learn the Adapter pattern in C# on an SMS client and a real model client, and weigh three places to put the interface it implements: the domain, a shared port project, or nowhere.
 tags:
-  - Development
   - C#
-  - Design Patterns
-  - Architecture
 ---
 
 A library rarely has the interface our code wants. The SDK names things its own way, throws its own exceptions and changes them between versions. When our services call it directly, those choices spread into code that should not care which vendor answers.

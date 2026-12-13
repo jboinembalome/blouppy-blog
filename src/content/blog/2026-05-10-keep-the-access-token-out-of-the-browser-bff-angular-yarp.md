@@ -11,12 +11,10 @@ featuredimage: /img/keep-the-access-token-out-of-the-browser.jpg
 description: >-
   Learn how to build a Backend-for-Frontend with ASP.NET Core and YARP so that your Angular application never holds an access token.
 tags:
-  - Development
   - C#
   - ASP.NET Core
   - Angular
-  - Security
-  - YARP
+  - Auth
 ---
 
 Most Angular applications sign the user in with OpenID Connect and keep the access token (often a refresh token too) where JavaScript can read it, in memory or in `localStorage`. Any script in the page can read it, including an injected one, and a stolen refresh token outlives the session it came from.

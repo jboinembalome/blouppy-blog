@@ -11,10 +11,7 @@ featuredimage: /img/introduction_to_solid_principles.jpg
 description: >-
   The five SOLID principles of object-oriented design, applied one after the other to a single C# example: a product catalog that computes prices with VAT.
 tags:
-  - Development
-  - OOP
   - C#
-  - Tips
 ---
 
 > **Updated November 2026:** the C# samples are now modern C# 14 on .NET 10 and follow one running example from the first principle to the last, with dependency injection at the end. I also fixed a few mistakes that slipped into the first version. The principles themselves have not changed.
