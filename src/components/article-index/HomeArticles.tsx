@@ -4,6 +4,7 @@ import { ArticleCard, FeaturedArticleCard } from "../article-card/ArticleCard";
 import type { ArticleSummaryEdge } from "../../lib/posts";
 import { topics } from "../../constants/topics";
 import { TopicIcon } from "../topic/TopicIcon";
+import { TopicIllustration } from "../topic/TopicIllustration";
 
 // Two full rows of three under the featured card.
 const RECENT_COUNT = 6;
@@ -58,22 +59,29 @@ export const HomeArticles = ({ articles }: HomeArticlesProps) => {
         <h2 id="topics-title" className="mb-6 text-3xl font-extrabold tracking-tight text-heading">
           Browse by topic
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {topics
             .filter((topic) => counts.has(topic.name))
-            .map((topic) => (
+            .map((topic, index) => (
               <li key={topic.slug}>
                 <Link
                   to={`/blog/?topic=${topic.slug}`}
-                  className="group flex h-full flex-col gap-3 rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent-border"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent-border"
                 >
-                  <span className="flex items-center gap-3">
-                    <TopicIcon topic={topic} size="sm" />
-                    <span className="font-semibold text-heading group-hover:text-accent">{topic.name}</span>
-                  </span>
-                  <span className="text-sm leading-relaxed text-muted">{topic.description}</span>
-                  <span className="mt-auto text-sm font-medium text-faint">
-                    {counts.get(topic.name)} article{counts.get(topic.name) === 1 ? "" : "s"}
+                  <TopicIllustration
+                    topic={topic.name}
+                    variant={(index % 3) + 1}
+                    className="h-24 border-b border-line p-3 sm:h-36 sm:p-4"
+                  />
+                  <span className="flex flex-1 flex-col gap-2 p-3 sm:p-5">
+                    <span className="flex items-center gap-3">
+                      <TopicIcon topic={topic} size="sm" className="max-sm:hidden" />
+                      <span className="font-semibold text-heading group-hover:text-accent">{topic.name}</span>
+                    </span>
+                    <span className="hidden text-sm leading-relaxed text-muted sm:block">{topic.description}</span>
+                    <span className="mt-auto pt-1 text-sm font-medium text-faint">
+                      {counts.get(topic.name)} article{counts.get(topic.name) === 1 ? "" : "s"}
+                    </span>
                   </span>
                 </Link>
               </li>
