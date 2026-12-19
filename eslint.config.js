@@ -1,4 +1,5 @@
 // @ts-check
+import { fixupPluginRules } from "@eslint/compat";
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import astro from "eslint-plugin-astro";
@@ -26,7 +27,13 @@ export default tseslint.config(
     files: ["src/**/*.{ts,tsx}"],
     ...react.configs.flat.recommended,
     ...react.configs.flat["jsx-runtime"],
-    plugins: { react, "react-hooks": reactHooks, "jsx-a11y": jsxA11y },
+    // eslint-plugin-react and eslint-plugin-jsx-a11y still call the context
+    // methods ESLint 10 removed (getFilename, getScope…): the shim adds them back.
+    plugins: {
+      react: fixupPluginRules(react),
+      "react-hooks": reactHooks,
+      "jsx-a11y": fixupPluginRules(jsxA11y),
+    },
     languageOptions: { globals: globals.browser },
     settings: { react: { version: "detect" } },
     rules: {
