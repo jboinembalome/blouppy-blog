@@ -57,6 +57,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@emnapi/runtime": "^1.11.3",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "~1.66.0",
     "@types/lodash": "^4.17.27",
