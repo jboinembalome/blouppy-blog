@@ -44,7 +44,7 @@
     "prismjs": "^1.29.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-instantsearch": "^7.54.0",
+    "react-instantsearch": "^8.0.0",
     "remark": "13.0.0",
     "remark-footnotes": "3.0.0",
     "remark-gfm": "1.0.0",
